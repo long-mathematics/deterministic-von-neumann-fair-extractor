@@ -44,6 +44,13 @@ jobs:
           python3 scripts/supplementary_checks.py > /tmp/supplementary_output.txt
           diff -u scripts/supplementary_verification_output.txt /tmp/supplementary_output.txt
 
+      - name: Check companion research bounds
+        run: |
+          python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 4 16 64 256
+          python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
+          python3 scripts/check_capacity_bracket.py
+          python3 scripts/check_global_domain.py
+
   paper:
     name: Build manuscript
     runs-on: ubuntu-24.04
@@ -62,3 +69,8 @@ jobs:
           if grep -E 'undefined|LaTeX Warning:|Overfull' build/deterministic_von_neumann_fair_extractor.log; then
             exit 1
           fi
+      - name: Compile companion notes
+        run: |
+          for note in notes/*.tex; do
+            latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build "$note"
+          done
