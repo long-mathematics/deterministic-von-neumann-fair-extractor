@@ -33,6 +33,17 @@ The argument is uniform for dyadic `N >= 128`; the six smaller blocks have exact
 
 The manuscript is a research draft dated September 20, 2026. It has been model-assisted and internally audited, but is not yet independently peer reviewed or formally verified.
 
+## Follow-up research on the unrestricted affine constant
+
+For a pathwise deadline `T(L) <= C L + D` with finite additive constant `D`, a separate research note brackets the unrestricted infimum between **1.375 and 1.380** and characterizes it by logarithmic capacity. The construction at `C = 1.380` is an existence result with an unspecified startup allowance. For rules that must separately balance every group `[N,4N)`, the note proves an irrational lower bound of **1.550520198955…**. Its sharpness for that class remains open. These are model-assisted research results awaiting independent review. [Proof (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex)
+
+The upper and lower numerical bounds use rational polynomials and outward-rounded interval arithmetic. The second command checks a smaller certificate for the unrestricted coefficient 1.4.
+
+```sh
+python3 scripts/check_capacity_bracket.py
+python3 scripts/check_global_domain.py
+```
+
 ## Follow-up research on grouped blocks
 
 A separate research note gives a deterministic extractor with `T(L) <= ceil(317 L / 200)` for every positive run length. It balances pairs of consecutive dyadic blocks and gives the unrestricted lower bound `16/13 <= C_opt` for the infimum of affine coefficients. These results are model-assisted research drafts. [Proof (PDF)](notes/grouped-extractor.pdf) · [LaTeX source](notes/grouped-extractor.tex) · [Exact checker](scripts/check_grouped_extractor.py)

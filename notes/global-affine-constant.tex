@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Deterministic fair extraction}\fancyhead[R]{\small Follow-up research note}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={The unrestricted affine constant for Glazer's fair-coin problem}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\old}{\href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/66de5097f5d23d9167ff66ed4bb9c8967a9fbf94/notes/grouped-extractor.pdf}{the grouped-block note}}
+\title{The unrestricted affine constant for Glazer's fair-coin problem}
+\author{}\date{December 1, 2026}
+\begin{document}
+\maketitle\vspace{-1.6em}
+Let $p$ be the unknown zero probability, $q=1-p$, and $L$ the length of the initial constant run. A deterministic extractor must stop on every nonconstant input and be fair for every $0<p<1$. Define $C_{\rm opt}$ as the infimum of $C$ for which some such rule satisfies $T(L)\le CL+D$ at all run lengths with a finite constant $D$.
+
+\begin{theorem}\label{th:main}
+An unrestricted rule exists with $T(L)\le(69/50)L+D$. No unrestricted rule satisfies $T(L)\le(11/8)L+D$. In particular
+\[
+ \boxed{1.375\ \le C_{\rm opt}\le\ 1.380.}
+\]
+There is an exact geometric characterization of this infimum. Put $S(p)=|p|+|1-p|$, and for $b>0$ let
+\[
+ K_b=\{0\}\cup\left\{\frac1{p(1-p)}:\min(|p|,|1-p|)S(p)^b\ge1\right\}.
+\]
+Then $C_{\rm opt}=1+\inf\{b>0:\capc(K_b)\ge1\}$, where $\capc$ is logarithmic capacity.
+\end{theorem}
+The additive constant in this construction is existential. The theorem implies $T(L)\le\lceil3L/2\rceil$ for all sufficiently large $L$. The explicit ceiling $\lceil317L/200\rceil$ at every $L$ remains available from \old. The capacity formula characterizes the infimum; its arithmetic nature and attainment at the endpoint remain undetermined.
+
+\begin{theorem}\label{th:four}
+If a rule separately balances each sufficiently large group $[N,4N)$, with $N$ running through powers of four, then every affine coefficient is at least
+\[
+ C_4^{\rm lb}=1+\frac{\log(1/v)}{\log(v+1/v)}
+              =1.550520198955\ldots,\qquad
+ v+v^{-1}=\sqrt{(5+\sqrt{21})/2},\quad 0<v<1.
+\]
+This lower bound is irrational and applies for arbitrary finite deadlines in each group. Its sharpness in the grouped class is open.
+\end{theorem}
+
+\section{What the block multiplier determines}
+At a finite horizon, pad all decisions to the same degree. Modulo two the signed and unsigned probabilities coincide. Separate balance on $[N,kN)$ with dyadic $N$ therefore requires $p^N+q^N=p^{kN}+q^{kN}$ in $\F_2[p]$. Substituting $x=p^N$ gives $x^k+(1+x)^k=1$. Writing $k=2^e u$ with $u$ odd, the left side has degree $2^e(u-1)$ when $u>1$, since the coefficient of $x^{u-1}$ before taking the $2^e$th power is odd. Thus only powers of two occur. They are all admissible by concatenating the original dyadic rules. The odd/even distinction relevant to the golden-ratio obstruction is in the exponent of two.
+
+For $k=2^e$ the zero-run signed mass $J(p)\in\Z[p]$ on the group satisfies $J(p)\equiv p^N-p^{2^eN}\pmod2$. At a root of $p^2-p-1$ its reduction lies at a primitive element of $\F_4$, so the residue is nonzero when $e$ is odd. The norm argument in \old\ gives the original dyadic lower bound $C_*$ in this case.
+
+For $e=2$ let $s$ be a primitive complex cube root of unity and take $a(1-a)=s$. Every conjugate of $a$ comes from one of the two values of $s$ and the two choices of root; $a$ is an algebraic integer. At a prime above two the reduction of $s$ belongs to $\F_4\setminus\F_2$. Its trace to $\F_2$ is one, so $x^2+x=s$ has no solution in $\F_4$ (the image of $x^2+x$ there is $\F_2$). Its solutions lie in $\F_{16}\setminus\F_4$. In particular the reduction of $a$ is not fixed by the square of Frobenius. The dyadic power $N$ preserves this inequality, making $J(a)$ nonzero. More generally this witness survives whenever $4\nmid e$.
+
+At every complex embedding the two branch moduli are $v$ and $1/v$ since $|s|=1$. Their sum $S$ satisfies $S^2=(1+|1-4s|)/2+2=(5+\sqrt{21})/2$. Evaluate on the orientation having modulus $v$. Separate balance identifies its signed value, up to sign, with the conjugate of $J(a)$. A tail of length $R$ has total absolute packet mass at most $S^R$. Thus for $T(L)\le(1+b)L+D$ all conjugates are bounded by a fixed multiple of $\sum_{L=N}^{2^eN-1}(vS^b)^L$. If $vS^b<1$ this tends to zero, contradicting the nonzero integer norm of $J(a)$. Finally $S$ has a conjugate of modulus $S^{-1}<1$, since $S=(\sqrt7+\sqrt3)/2$. Under an extension of that embedding, the roots of $z+z^{-1}=S$ map to complex numbers of modulus one. A relation $v^{-n}=S^m$ with positive integers $m,n$ is therefore impossible. This proves Theorem~\ref{th:four}.
+
+\section{The lower test for unrestricted rules}
+Write $D_0=\{p:|p|S(p)^b<1\}$, $D=D_0\cup(1-D_0)$. The signed probability of the zero-run orientation is analytic on $D_0$: its $L$th term is $p^Lq$ times a polynomial bounded by $S(p)^{bL+O(1)}$. The one-run orientation gives an analytic germ in $q$ with the same bound. On the overlap fairness glues the first germ to the negative of the second, yielding a function $f$ on $D$. The overlap is star-shaped about $1/2$ because moving toward $1/2$ decreases both $S$ and $\max(|p|,|1-p|)$.
+
+At either starting orientation the signed Taylor coefficients are integral and reduce to the unsigned mass $p$ in its own local parameter $p$. In the original parameter the two reductions of $f$ are accordingly $p$ at zero and $1-p$ at one. A rational $P/Q$ over $\Q$ in jointly primitive integer form would require both $P\equiv pQ$ and $P\equiv(1-p)Q$ in $\F_2[p]$, impossible. With $s=pq$ the two functions
+\[
+ U(s)=f(p)+f(q),\qquad V(s)=(f(p)-f(q))/(2p-1)
+\]
+descend holomorphically to the image of $D$, including $p=q$ by symmetry. They have integral Taylor series at zero: the inverse germ $p=s+p^2$ is integral and $2p-1$ is a local unit. At least one of $U,V$ lies outside $\Q(s)$, since together they recover $f$. For either function $G$, the germ $G(1/t)$ extends throughout the exterior of $K_b$.
+
+\begin{lemma}\label{lem:lower}
+If a real monic polynomial $Q$ satisfies $\max_{K_b}|Q|<1$, no affine deadline with coefficient $1+b$ exists.
+\end{lemma}
+\begin{proof}
+Choose a Jordan contour around $K_b$ so close that $|Q|\le r<1$ on it. The set contains zero in its interior. For $G(s)=\sum g_js^j$ as above, integration against $G(1/t)\,dt/(2\pi i t)$ on this contour gives the moments $g_j$. If $d=\deg Q$, change the monomial basis to the monic polynomials $t^{j\bmod d}Q(t)^{\lfloor j/d\rfloor}$. The leading $n$-by-$n$ Hankel determinant is unchanged. Its absolute value is at most $n!M^nr^{2\sum_{j<n}\lfloor j/d\rfloor}$ with $M$ independent of $n$. These determinants are integers tending to zero, hence eventually zero. This implies rationality over $\Q$ by the Hankel recurrence argument given in \old, applied to both $U,V$. This is the required contradiction.
+\end{proof}
+
+\section{Constructing a compatible analytic target}
+We will prove the reverse test. Suppose a real monic polynomial $Q$ has all roots in the interior of $K_b$ and $\min_{\partial K_b}|Q|>1$. A sufficiently small monic rational perturbation has the same properties by compactness and continuity of roots.
+
+\begin{lemma}\label{lem:integer}
+There is a monic $P\in\Z[t]$ with the same two properties.
+\end{lemma}
+\begin{proof}
+Write $d=\deg Q$, $A=\min_{\partial K_b}|Q|>1$, and $B=\max_{\partial K_b,\,0\le j<d}|t^j|$. Choose $H$ with $dB\sum_{h\ge H}A^{-h}<1/2$. A large power $Q^n$ can be arranged to have integral top $dH$ coefficients. Indeed if $m$ clears the coefficient denominators, the terms with at most $dH$ nonleading factors in its multinomial expansion have denominator dividing $m^j$ for $j$ such factors. Taking $n$ divisible by $(dH)!m^{dH}$ makes $\binom nj$ divisible by $m^j$ for all $1\le j\le dH$. This gives the assertion by writing $Q=t^d+(Q-t^d)$.
+
+Correct the remaining coefficients from highest degree down by adding multiples of the monic rational basis $t^j Q^k$, $0\le j<d$, each multiple of absolute value at most $1/2$ chosen to round the leading coefficient being corrected. On the boundary the total relative error against $Q^n$ is below $1/2$, by the choice of $H$. For large $n$ the resulting integral polynomial has modulus above one there and all its roots inside by Rouché's theorem.
+\end{proof}
+
+Put $d=\deg P$ and $H(s)=s^dP(1/s)$, so $H(0)=1$. On the closed image in the $s$-plane of $\overline{D_0}$ one has $H(s)\ne0$ and $|s|^d<|H(s)|$. Indeed the reciprocal points are exterior to $K_b$ or on its boundary and $|P|>1$ there by the maximum principle for $1/P$. The assertion at $s=0$ follows directly. Both inequalities persist on a neighborhood, by compactness.
+
+Fix a dyadic $N\ge 16$. Let $p_0(s)$ be the inverse germ with $p_0(0)=0$. Choose $e_m\in\{0,1\}$ for $m\ge N$ successively so that
+\[
+ F_0(s)=\sum_{m\ge N}e_m\frac{s^m}{H(s)^{\lfloor m/d\rfloor}}
+ \equiv p_0(s)^N\pmod2.
+\]
+The basis elements have initial term $s^m$ and integral Taylor coefficients, giving a unique sequence with $e_N=1$. Grouping by $m\bmod d$ proves locally uniform absolute convergence wherever $H\ne0$ and $|s|^d<|H|$. In particular this target and its composition with $s=pq$ are holomorphic on the required neighborhoods.
+
+For a sufficiently large fixed integer $A$ use $F(s)=(1-2s)^AF_0(s)$ and
+\[
+ G(p)=\frac{F(pq)}{p^Nq}=q^{N-1}\frac{F(s)}{s^N}.
+\]
+This is holomorphic near $\overline{D_0}$ with integral Taylor series at zero, $G(0)=1$, $G(1)=0$, and $G\equiv1/q\pmod2$ at zero. We can ensure $G'(0)<-16$ and $0\le G(p)<1$ for $0<p\le1$. Indeed $H$ is positive on $[0,1/4]$, so $F_0\ge0$. Increasing $A$ decreases the derivative at zero by two per step. After achieving a strictly negative derivative, the bound holds in a neighborhood of zero, and already holds near one since $G(1)=0$. On the remaining compact interval the multiplier $1-2pq$ is bounded strictly below one, so increasing $A$ finishes the claim.
+
+\section{From analyticity to real packets}
+At level $L=N+i$ we seek a polynomial $W_i$ realized as the conditional signed expectation after the first change. For a degree-$R$ polynomial written $W=\sum_{j=0}^R u_j p^j q^{R-j}$, define the normalized Bernstein coefficient norm $\max_j |u_j|/\binom Rj$. Multiplication is submultiplicative at the sum of the two degrees by Vandermonde's identity. Degree elevation by $p+q=1$ never increases the norm.
+
+Choose a symmetric positively oriented smooth contour $\Gamma$ given by $|w|S(w)^b=1+\delta$, with $\delta>0$ small enough that $G$ is holomorphic on and within it. On each ray from zero the left side increases strictly, since $S$ is nondecreasing along the ray by convexity and its minimum at zero. This yields a Jordan contour and convergence of its interior to $\overline{D_0}$ as $\delta\downarrow0$. It misses the two foci. Since it encloses $[0,1]$, $S_*=\min_\Gamma S(w)>1$.
+
+For each $w\in\Gamma$ put
+\[
+ \lambda_w=\frac{(1-w)\overline w}{|1-w|\,|w|},\qquad
+ h_w(p)=1-p+\lambda_w p,\qquad l_w(p)=h_w(p)/h_w(w).
+\]
+Then $|h_w(w)|=S(w)$ and $h_w$ has normalized norm one. Write $r_i=M+\lfloor bi\rfloor$ for an integer $M$ to be chosen, and assume $0<b<1$, as suffices for the infimum here. Define $B_0=1$ and $B_{i+1}=(p/w)^{i+1}l_w(p)^{r_i}$. Set
+\begin{equation}\label{eq:digits}
+ W_i(p)=\frac{1}{2\pi i}\int_\Gamma G(w)\,
+          \frac{B_i-B_{i+1}}{p^i(w-p)}\,dw.
+\end{equation}
+Each divided difference is polynomial in $p$, of degree at most $r_i$, by cancellation at $p=w$. Conjugation symmetry makes the coefficients real. Telescoping and Cauchy's formula give $G(p)=\sum_{i\ge0}p^iW_i(p)$ on the real interval $[0,1]$. In fact the remaining kernel tends uniformly to zero there, since $|h_w(p)|\le1$, $|w|S(w)^b=1+\delta$ and $0\le p\le1$.
+
+For $i\ge1$ factor the integrand kernel as
+\[
+ w^{-i}l_w(p)^{r_{i-1}}
+ \frac{1-(p/w)l_w(p)^{r_i-r_{i-1}}}{w-p}.
+\]
+The final quotient is $1/w$ for a zero degree increment. For an increment of one it is $1/w+p(\lambda_w-1)/(w h_w(w))$. It has bounded normalized norm, uniformly on $\Gamma$. Consequently each $W_i$ has normalized norm at most
+\[
+ C\max_{w\in\Gamma}|w|^{-i}S(w)^{-r_{i-1}}
+ \le C' S_*^{-M}(1+\delta)^{-i}.
+\]
+Here $C,C'$ are independent of $i,M$. Choose $M$ so large that all these norms are below $1/8$.
+
+For $i=0$, the same formula gives $W_0(0)=1$. On a fixed complex neighborhood of $[0,1]$ strictly inside $\Gamma$, shrink the neighborhood until $\sup S(p)<S_*$. The error $G-W_0$ is the integral containing $(p/w)l_w(p)^M$ and tends uniformly to zero there. The derivatives converge on $[0,1]$ as well. For large $M$, $W_0'(0)<-12$, $|W_0(1)|<1/8$, and $|W_0(p)|<1$ for $0<p\le1$. For the last inequality use derivative control near zero and a compactness margin away from it.
+
+Now increase all the actual read lengths to $R_i=R+\lfloor bi\rfloor$ with one fixed $R\ge M$, using degree elevation. At row zero write $W_0=\sum_{h=0}^M a_hp^h$. Its normalized weight-$j$ coefficient is $v_j=\sum_h a_h(j)_h/(R)_h$, with falling factorials and zero terms for $h>j$. This converges uniformly to $W_0(j/R)$ as $R\to\infty$ (each fixed factorial ratio differs from $(j/R)^h$ by $O_M(1/R)$). Near $j/R=0$ the sharper expression is
+\[
+ v_j=1+W_0'(0)j/R+O_{W_0}((j/R)^2),
+\]
+because $0\le(j)_h/(R)_h\le(j/R)^h$. Thus, in a sufficiently small fixed interval $0<j/R<\epsilon$, $|v_j|\le1-9j/R$. Every interior binomial coefficient is at least $R$. On $[\epsilon,1]$ compactness supplies a fixed positive margin. For sufficiently large $R$ every interior packet in row zero has absolute reserve greater than eight below its binomial capacity. At positive rows the norm bound $1/8$ gives that reserve as soon as $R$ is large. The two real boundaries have magnitude at most one; all upper boundaries have magnitude below $1/8$.
+
+\section{Rounding infinitely many levels}
+For $0\le j\le R_i$ let $v_{i,j}=p^{i+j}q^{R_i-j}$. We give the argument for the infinite array since finite block balance is unnecessary here. The real packets $u_{i,j}$ in \eqref{eq:digits} represent the formal series $G$. Equality as germs follows from local uniform convergence near zero. An integral preimage $c$ with $c_{i,j}\equiv\binom{R_i}{j}\pmod2$ exists: the all-positive binomial packets represent $1/(1-p)$, which agrees with $G$ modulo two. The lower-boundary columns $v_{i,0}$ have leading term $p^i$ and therefore form a unitriangular basis of formal series. Correct the lower entries by even integers, successively by degree.
+
+For each $j\ge1$ the column $(i,j)$ equals the sum of columns $(i+1,j-1+t)$ with coefficients $\binom{d_i}t$, $0\le t\le d_i=1+R_{i+1}-R_i\in\{1,2\}$. This is multiplication by $(p+q)^{d_i}$. Write $K_{i,j}$ for the parent minus those children. The discrepancy $c-u$ is a unique locally finite linear combination $\sum\gamma_{i,j}K_{i,j}$. Eliminate the nonboundary columns $j\ge1$ one row at a time. The remaining lower entry at each step is forced to zero by the first outstanding coefficient of the zero formal series. Each column operation is locally finite for formal coefficients and for each packet coordinate.
+
+Replace each $\gamma$ by a congruent residual $\Delta\in\gamma+2\Z$ of magnitude at most one, with the following boundary choices. At the lower boundary of row $i+1$ the final packet is $u_{i+1,0}-\Delta_{i,1}$. Choose it to be the nearer of $\pm1$ to $u_{i+1,0}$. At the upper boundary of row $i$ the final packet is $u_{i,R_i}+\Delta_{i,R_i}-\Delta_{i-1,R_{i-1}}$, omitting the predecessor at row zero. Choose the boundary sign nearest to $u_{i,R_i}-\Delta_{i-1,R_{i-1}}$. This is possible with $|\Delta|\le1$ since the latter quantity lies in $[-2,2]$. Each prescribed residual is in the required coset by the same boundary equation for $c-u$ and the odd parity of $c$ on the boundary. The two choices use different variables because $R_i\ge2$. The first lower packet is already one.
+
+The resulting array $u+\sum\Delta K$ is integral with the required parities and still represents $G$. At an interior site the change is bounded by $1+2^{d_{i-1}}\le5$. The real reserves therefore suffice. The construction can also use approximate real arithmetic for choosing nearest signs or even integers. With error less than $1/100$ in the quantity to be rounded, the residual bound $1.1$ is preserved inductively since the upper real boundaries have magnitude below $1/8$; the total rounding error is then at most $5.5$. The Taylor coefficients of $G$ are computed to each finite order from the triangular digit rule. For the rational numerical slopes, the contour integrals are computable by quadrature on the radial contour, with uniformly convergent power series on compact subsets of the stated domain. The constants and the polynomial may be fixed once for the rule.
+
+At level $L=N+i$ use the signed packets to select the lexicographically first $(\binom{R_i}{j}+f_{i,j})/2$ of the weight-$j$ tails for the positive sign, where $f$ denotes the integral array. Complement the output on the opposite orientation. The integer packets have genuine probabilities and give analytic convergence on $D_0$ by their capacities. Formal equality at zero therefore gives signed zero-run mass $F(pq)$ throughout $(0,1)$ by the identity theorem. The complementary mass is $-F(qp)$, proving fairness on the entire tail $L\ge N$. For $L<N$ take the separately fair dyadic construction of the submitted manuscript. We have proved the upper test: the specified monic polynomial on $K_b$ suffices for $T(L)\le(1+b)L+D$, since $L+1+R_i\le(1+b)L+R+1$ on the tail. The finite startup and the choice of $R$ are absorbed into $D$.
+
+\section{Why the tests determine the unrestricted infimum}
+We supply the geometry and the approximation argument. On $\partial K_b$ take $|p|=x\le|q|=y$ and $\Im p\ge0$, adding the conjugate arc. Then $y=x^{-1/b}-x$ and $\Re p=(1+x^2-y^2)/2$. The parameter runs from the unique $x$ satisfying $x(1+2x)^b=1$ up to $2^{-b/(1+b)}$. These endpoints correspond to $y=1+x$ and $y=x$. In between, $\Im p>0$ and $\Re p<1/2$, so $t=1/(pq)$ is strictly in one half-plane. There are no self-intersections since the preimages of $s$ are exactly $p,1-p$. The arc joins a negative and a positive real point. Together with its reflection it forms a Jordan curve. The excluded set is its filled interior and boundary: the strict inequalities persist under the two local inverse branches (and also by continuity and openness at the branch point); $t=0$ lies inside and infinity outside. Also $K_b\subset\operatorname{int} K_{b'}$ for $b'>b$, because $S>1$ on the excluded set at finite $p$.
+
+For a filled Jordan compactum $K$ symmetric about the real axis let $\Phi$ be its normalized exterior conformal map to $|w|>1$ with $\Phi(t)=t/c+O(1)$ at infinity. Then $c=\capc(K)>0$. Capacity is monotone under inclusion (by the Schwarz lemma on the inverse exterior maps) and scales linearly under dilation. The following approximation uses the polynomial parts of powers of the exterior map, the Faber polynomials; see \href{https://mas.ucy.ac.cy/nikos/JAT2014-ip.pdf}{Saff and Stylianopoulos} for the exterior-map convention.
+
+Let $Q_n$ be the polynomial part at infinity of $(c\Phi)^n$. It is real and monic. For fixed $1<r_0<r_1$, on the level curve $|\Phi|=r_1$,
+\[
+ Q_n(t)=(c\Phi(t))^n+O((cr_0)^n).
+\]
+Indeed the discarded negative Laurent part at any exterior point of the $r_0$ curve is its Cauchy integral there, up to sign, and the curves are a positive distance apart. If $c<1$, choose $cr_1<1$. For large $n$, the maximum principle supplies a monic polynomial strictly below one in modulus on $K$. Lemma~\ref{lem:lower} applies.
+
+Conversely suppose $\capc(K_b)\ge1$ and $b'>b$. A small dilation $K'=(1+\epsilon)K_b$ still lies in the interior of $K_{b'}$ and has capacity $c'>1$. Use its exterior map with both level curves close enough to $K'$ that they and the filled $r_1$ curve lie inside $K_{b'}$. Such curves exist since every compact set outside $K'$ has $|\Phi|$ bounded away from one, and the bounded component of a Jordan curve inside a Jordan domain lies inside that domain. The displayed estimate makes $|Q_n|>1$ on the $r_1$ curve for large $n$, with winding number $n$ by comparison to $(c'\Phi)^n$. Its $n$ roots are therefore inside. The minimum principle in the exterior gives $|Q_n|>1$ on $\partial K_{b'}$ as well. The upper test applies at $b'$. This proves the asserted infimum formula, including matching necessary and sufficient conditions away from the critical parameter. It does not require any assumption about endpoint attainment.
+
+\section{Exact bounds from degree-sixteen polynomials}
+The script \texttt{scripts/check\_capacity\_bracket.py} specifies two monic real rational polynomials by listing their roots in millionths, with nonreal roots paired with their conjugates. It proves
+\[
+ \max_{\partial K_{3/8}}|Q_{-}|<1,\qquad
+ \min_{\partial K_{19/50}}|Q_{+}|>1,\qquad
+ \operatorname{zeros}(Q_{+})\subset\operatorname{int}K_{19/50}.
+\]
+The three strict inequalities and the two analytic tests suffice directly for the numerical bounds in Theorem~\ref{th:main}.
+
+For reproducibility, write $b=h/k$, $x=u^h$, $y=u^{-k}-u^h$ on the half-arc above. The parameter satisfies $u^k(1+2u^h)\ge1$, $2u^{h+k}\le1$. Put $a=(1+x^2-y^2)/2$. The real and absolute imaginary parts of $t$ are
+\[
+ \frac{a-2a^2+x^2}{x^2y^2},\qquad
+ \frac{(1-2a)\sqrt{x^2-a^2}}{x^2y^2}.
+\]
+The checker brackets both endpoints by exact powers and uses closed, outward-rounded dyadic intervals at precision $2^{-80}$. It subdivides until the product of squared distances to the listed roots is strictly on the required side of one on the whole interval. For a proposed upper root $t$, put $w=1-4/t$; the squared branch moduli are $(1+|w|\pm 2\sqrt{(|w|+\Re w)/2})/4$. The same arithmetic proves the strict exclusion inequality for each root. Only Python's standard library is required.
+\begin{center}\small\ttfamily python3 scripts/check\_capacity\_bracket.py\end{center}
+The lower test certifies 3,371 subintervals and the upper test 2,833, both to a maximum bisection depth of 18. Interior membership holds for all 16 upper roots. These finite checks establish polynomial inequalities on complete contours; the extractor and its minimality characterization use the preceding analytic arguments.
+
+\paragraph{A smaller upper certificate.}
+For the weaker coefficient $7/5$ the monic integer polynomial $t^{23}(t-1)^7$ already suffices. Its reciprocal is $(1-s)^7$. At the boundary of $D_0$ with $b=2/5$ take $|p|=u^2$, $|q|=u^{-5}-u^2$. Then $|s|=u^{-3}-u^4$, $a=\Re p=(1-u^{-10}+2u^{-3})/2$, and $|1-s|^2=3/4+4(a-1/4)^2-2u^4+|s|^2$. The second checker verifies $|s|^{60}<(|1-s|^2)^7$ on the full parameter interval in 108 rational subintervals. The poles at $s=1$ correspond to $|p|=|q|=1$ and lie outside $\overline{D_0}$. The maximum principle gives the analytic target directly with $H(s)=(1-s)^7$. Run \texttt{python3 scripts/check\_global\_domain.py} to reproduce this comparison.
+\end{document}
