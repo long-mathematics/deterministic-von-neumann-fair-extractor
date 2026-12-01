@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={A grouped-block bound for Glazer's fair-coin problem},
+ pdfsubject={Deterministic unbiased extraction under a deadline indexed by initial run length}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Deterministic fair extraction}\fancyhead[R]{\small Research note}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\src}{\href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/6c5b43349cf96973d434d4cf43d6f92568b6c0ef/deterministic_von_neumann_fair_extractor.tex}{Long's source manuscript}}
+\title{A grouped-block bound for Glazer's fair-coin problem}
+\author{}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+Let $p$ be the unknown probability of zero, $q=1-p$, and $L$ the length of the initial constant run. A deterministic rule must produce a fair bit for every $0<p<1$ and must stop on every nonconstant sequence. Write $T(L)$ for its worst-case stopping time at that run length. Let $C_{\rm opt}$ be the infimum of $C$ admitting $T(L)\le CL+D$ with a finite constant $D$.
+\begin{theorem}\label{th:main}
+There is a deterministic, bias-independent extractor which, for every integer $L\ge1$, satisfies
+\[
+ \boxed{\displaystyle T(L)\le\left\lceil\frac{317}{200}L\right\rceil.}
+\]
+It balances each block $N\le L<4N$, $N$ a power of four, and stops by $4N$ on that block. For the unrestricted problem we have
+\[
+ \frac{16}{13}\ \le\ C_{\rm opt}\ \le\ \frac{317}{200}=1.585.
+\]
+In fact, the affine deadline with coefficient $16/13$ itself is impossible.
+\end{theorem}
+The upper bound improves $1+2\log\phi/\log5=1.597987435665\ldots$, where $\phi=(1+\sqrt5)/2$. That coefficient is sharp under the separate dyadic balance and horizon assumptions of \src. Here two consecutive dyadic blocks share one signing. The lower bound in Theorem~\ref{th:main} permits arbitrary imbalance between blocks. Section~5 also extends the original separate-block obstruction to arbitrarily large finite horizons.
+
+\section{A symmetric target for two dyadic blocks}
+Fix a power of four $N\ge4096$, and set
+\[
+ H=4N,\quad b=117/200,\quad k=N/32,\quad
+ \mathcal M=\{N,N+k,\ldots,2N-k\},\quad s=pq.
+\]
+At level $L$ read $R_L=\min\{\lceil bL\rceil-1,H-L-1\}$ bits after the first change. Give complementary words opposite outputs. It suffices to make the signed mass of the branch starting with zero a symmetric polynomial in $p,q$. We use
+\begin{equation}\label{eq:target}
+ F(s)=\sum_{m\in\mathcal M}\sigma_m s^m(1+s)^k,\qquad \sigma_m\in\{-1,1\}.
+\end{equation}
+The other branch then contributes $-F(qp)$ after exchanging $p,q$. The signs will absorb small contributions from preceding levels.
+
+Modulo two, $(1+s)^k=1+s^k$. The 32 terms telescope to $s^N+s^{2N}=p^N+p^{4N}$ because $s=p-p^2$ and $N$ is dyadic. This is precisely the parity of the unsigned zero-branch mass $p^N-p^{4N}$. At $p=(1-\sqrt5)/2$, one has $s=-1$. The factor $(1+s)^k$ gives a zero of order $k$ there. The next estimates turn this cancellation into a uniform deadline gain.
+\newpage
+
+\section{Distributing the target among run lengths}
+Put $u=1-2p$. Removing the prefix probability $p^m q$ from a summand of \eqref{eq:target} leaves the polynomial
+\begin{equation}\label{eq:seed}
+ Q_m(u)=\left(\frac{1+u}{2}\right)^{m-1}
+          \left(\frac{5-u^2}{4}\right)^k
+        =\sum_t c_t u^t,\qquad d_m=\deg Q_m=m-1+2k.
+\end{equation}
+Here $Q_m(1)=1$. For each $m$, independently distribute $Q_m$ over $L=m,m+1,\ldots$. Given a residual $G=\sum g_tu^t$ at level $L$, form its fold $W=\sum g_t u^{\min(t,R_L)}$. Send $(G-W)/p$ to $L+1$, using $p=(1-u)/2$. Stop distributing when $\deg G\le R_L$. This telescopes exactly to $Q_m=\sum_{i\ge0}p^iW_{m,i}$. Each nonterminal division lowers the degree by one. Since $d_m\le H-m-1$, the fold terminates by the first level at which $R_L=H-L-1$. Before termination $R_L$ is nondecreasing, including the step into the terminal level. If $i\ge1$ receives a fold, the preceding step used $R_{L-1}=\lceil b(L-1)\rceil-1$ because it was nonterminal.
+
+\begin{lemma}\label{lem:small}
+At any level the sum of the norms $\norm{W_{m,i}}$ of the folds with $i\ge1$ is less than $1/200$ for $N\ge4096$. The norm is the sum of absolute monomial coefficients.
+\end{lemma}
+\begin{proof}
+Put $R=R_{L-1}$ and let $\binom{j}{i}=0$ for $j<i$. The coefficients passed on by one fold are $-2\sum_{t>v}g_t$ at indices $v\ge R_L$, and zero below. Iterating suffix sums with nondecreasing cutoffs and using the triangle inequality gives
+\[
+ \norm{W_{m,i}}\le 2^i\sum_t |c_t|\binom{t-R}{i}.
+\]
+In detail, for $v\ge R$ the absolute residual coefficient is at most $2^i\sum_{t>v}|c_t|\binom{t-v-1}{i-1}$, by induction and the hockey-stick identity. Summing over $v\ge R$ gives the displayed bound. Folding can only decrease this norm.
+
+Take $r=9/4$, $h=r/(1+r)^2$, and $g=h(5-r^2)^2/(40r^2)$. Since
+$(r-1)^i\binom{t-R}{i}\le r^{t-R}$ when $t-R\ge i$, Cauchy's coefficient bound gives
+\begin{equation}\label{eq:cauchy}
+ \norm{W_{m,i}}\le (d_m+1)\left(\frac2{r-1}\right)^i r^{-R}
+             \max_{|u|=r}|Q_m(u)|.
+\end{equation}
+For $u=re^{i\theta}$ put $v=1-\cos\theta$ and $a=m-1$. Then
+\[
+ \frac{|1+u|}{1+r}\le e^{-hv},\qquad
+ |5-u^2|^2\le (5-r^2)^2+40r^2 v.
+\]
+Translate $v$ by $(5-r^2)^2/(40r^2)$ and maximize $e^{-ahw}w^{k/2}$ over $w\ge0$. This yields
+\[
+ \max_{|u|=r}|Q_m(u)|\le
+ \left(\frac{1+r}{2}\right)^a e^{ag}
+ \left(\frac{\sqrt{5/4}\,r}{\sqrt{eh}}\sqrt{\frac{k}{a}}\right)^k.
+\]
+Use $\sqrt{5/4}\,r/\sqrt{eh}<83/25$, $(m/a)^{k/2}\le e^{k/(2a)}<2$, and $e^g\le1/(1-g)$. The explicit inequalities
+\[
+ \frac2{r-1}< r^b,\qquad r^{1+b}<4,\qquad
+ \frac{1+r}{2(1-g)r^b}<\frac{809}{800}
+\]
+give, with $R\ge b(m+i-1)-1$ and $d_m+1<3N$,
+\[
+ \norm{W_{m,i}}\le 24N\left(\frac{809}{800}\right)^m
+                          \left(\frac{83}{25}\sqrt{\frac{k}{m}}\right)^k.
+\]
+Put $d=m/k\in[32,63]$. The logarithm of $(809/800)^d(83/25)/\sqrt d$ is convex in $d$. At both endpoints it is strictly below $32\log(199/200)$, by squaring and comparing rationals. Hence each norm is at most $24N(199/200)^N$. Multiplying by 32 gives less than $1/200$ at $N=4096$, and $N(199/200)^N$ decreases thereafter. The companion checker verifies the rational constants, using $e>27/10$.
+\end{proof}
+
+\section{The first fold and its packet capacities}
+For a polynomial $W=\sum_t w_tu^t$ of degree at most $R$, the associated signed real packet at tail weight $j$ is
+\[
+ e_j(W)=\sum_t w_t K_t^{(R)}(j),\qquad
+ K_t^{(R)}(j)=[z^j](1-z)^t(1+z)^{R-t}.
+\]
+It represents $W(1-2p)=\sum_j e_j(W)p^j q^{R-j}$. Its capacity is $B_j=\binom Rj$, and $|K_t^{(R)}(j)|\le B_j$. The first fold has $e_0=W(1)=1$, so its remaining capacities require a separate estimate.
+
+\begin{lemma}\label{lem:seed}
+At $L=m$ put $R=R_m=\lceil bm\rceil-1$. For $N\ge4096$, $W=W_{m,0}$ satisfies $W(1)=1$, $|W(-1)|<1/100$, and
+\[
+ |e_j(W)|\le0.94\binom Rj \qquad (1\le j<R).
+\]
+\end{lemma}
+\begin{proof}
+We show that the coefficients $c_t$ of \eqref{eq:seed} are nonnegative through $0.52m$, and their total absolute mass outside $[0.25m,0.52m]$ is less than $1/200$.
+
+For positivity write $a=m-1$, $r=\sqrt5$, and let $D_j$ be the coefficients of $(1+u)^a(1-u/r)^k$. Its logarithmic derivative gives
+\[
+ r(j+1)D_{j+1}=[ra-k-(r-1)j]D_j-(a+k-j+1)D_{j-1}.
+\]
+Take $\lambda=2/3$. For $j\le0.52m$, the induction $D_j\ge\lambda D_{j-1}>0$ propagates because
+\[
+ ra-k-(r-1)j-(a+k-j+1)/\lambda-r(j+1)\lambda>0.
+\]
+After division by $m$, a lower bound is $-6/m$ plus the affine function
+$r-1/32-(r-1)v-(1+1/32-v)/\lambda-rv\lambda$ of $v=j/m$. It exceeds $1/100$ at $v=0,13/25$. The induction starts with $D_0=1$, $D_1=a-k/r$. Multiplication by the positive-coefficient factor $(1+u/r)^k$ and a positive scalar gives the desired positivity for $Q_m$.
+
+For the tails use radii $z=4/5,27/25$. On each circle the maximum of $|Q_m|$ occurs at the positive real point $z$, for $m\ge4096$. Indeed with $v=1-\cos\theta$,
+\[
+ \log\frac{|1+ze^{i\theta}|}{1+z}\le-\frac{zv}{(1+z)^2},\qquad
+ \log\frac{|5-z^2e^{2i\theta}|}{5-z^2}
+     \le\frac{20z^2v}{(5-z^2)^2}.
+\]
+At both radii $(5-z^2)^2>20z(1+z)^2/31$ and $k/(m-1)<1/31$. Cauchy's estimate followed by a geometric sum bounds the total absolute mass for $t<m/4$ by
+\[
+ 6\left[\frac{1+z}{2z^{1/4}}\left(\frac{5-z^2}{4}\right)^{1/32}\right]^m
+ \quad(z=4/5).
+\]
+The bracket raised to power 32 is less than $1/4$, giving a bound below $1/1000$. The absolute mass for $t>13m/25$ is at most
+\[
+ \frac{z}{z-1}\left(\frac{1+z}{2z^{13/25}}\right)^m
+               \left(\frac{5-z^2}{4}\right)^k\quad(z=27/25).
+\]
+Both bases are below one, and substituting $m=4096$, $k=128$ gives less than $1/300$. These comparisons are certified by integer powers. The two tails together have mass less than $1/200$.
+
+All central coefficients survive the fold since $R\ge bm-1>0.52m$. They are nonnegative and their sum is at most $1+1/200$ by $Q_m(1)=1$. The folded noncentral coefficients have absolute mass below $1/200$. Also $Q_m(-1)=0$, so evaluating the fold at $-1$ gives absolute value below $2/200$.
+
+For $0<j<R$, pick a $j$-subset of an $R$-set, then draw a uniform $t$-subset. The expected parity sign of their intersection equals $K_t^{(R)}(j)/B_j$, by double counting. Swapping one position inside the fixed $j$-subset with one outside cancels signs whenever exactly one of the two belongs to the $t$-subset. Consequently
+\[
+ |K_t^{(R)}(j)|/B_j\le 1-2t(R-t)/(R(R-1)).
+\]
+For central $t$, $0.42<t/R<0.90$, so the subtracted fraction exceeds $0.08$. Combining the central and tail bounds gives $0.92(1+1/200)+1/200<0.94$.
+\end{proof}
+
+\section{Choosing signs and rounding to a deterministic rule}
+Process the starts $m\in\mathcal M$ in increasing order. At a new start, let $v$ be the value at $u=1$ already assigned to that level by earlier folds. Lemma~\ref{lem:small} gives $|v|<1/200$. Choose $\sigma_m$ so that $|v+\sigma_m|\le1$, taking $+1$ for a tie. Sum the signed folds at each level to obtain $W_L$. Telescoping gives exactly
+\[
+ \sum_{L=N}^{4N-1}p^Lq\,W_L(1-2p)=F(pq).
+\]
+At a start the lower boundary is now in $[-1,1]$. The absolute upper boundary, $|W_L(-1)|$, is below $1/100+1/200$ by the two lemmas. At ordinary levels both boundaries have magnitude below $1/200$. Every interior packet has size below $0.95\binom{R_L}{j}$. The center vanishes for $L\ge3N$ because the full read cap $H-L-1$ is already active strictly before $3N$. For $L\le3N$, $R_L\ge\min(bN-1,N-1)$, so every interior site has more than five units of reserve.
+
+We give the details needed to apply the five-unit lattice rounding lemma of \src\ to a nonconstant target and a different block width. Set $n=3N-1$, $i=L-N$, $a_i=H-L-1-R_L$ and $R_i=R_L$. If $e_{i,j}$ is a real signed packet, use $f_{i,j}=(-1)^{i+j}e_{i,j}$ and the linear map
+\[
+ A f=\sum_{i,j} f_{i,j}z^{i+j}(1-z)^{a_i}\in\R[z]_{\le n}.
+\]
+The target $P$ is obtained from $V(p)=F(pq)/(p^Nq)$ by $P(z)=(1-z)^n V(-z/(1-z))$. The polynomial $V$ is integral of degree at most $n$, since $2(m+k)\le4N$. Thus $P$ is integral, the real center represents it, and its constant term is $+1$.
+
+For the all-positive unsigned signing, $p^N-p^{4N}$ replaces $F(pq)$. These polynomials agree modulo two by Section~1. After division by the common factor $p^Nq$ they still agree modulo two, by cancellation in $\F_2[p]$. Homogenizing and substituting $-z$ preserves the congruence. It follows that $A(\binom{R_i}{j})\equiv P\pmod 2$. The columns $z^i(1-z)^{a_i}$ form an integral unitriangular basis of $\Z[z]_{\le n}$. Correcting these columns by even integers therefore produces an integral preimage of $P$ of the prescribed packet parities.
+
+From this point the cited rounding proof applies verbatim to the difference of that preimage and the real center. For clarity, its kernel moves replace a site $(i,j)$, $j\ge1$, by its children $(i+1,j-1+t)$ with coefficients $(-1)^t\binom{a_i-a_{i+1}}t$. They depend only on the profile. The proof rounds the kernel coordinates modulo two with errors at most one, prescribing the two boundary signs, and uses zero centers on the last two levels to handle their overlap. The maximum interior error is $1+2^{a_{i-1}-a_i}\le5$. It is at most two on the zero tail where $a_{i-1}=a_i=0$. The required hypotheses hold here: the drops are $0,1,2$, all but the final two read lengths are at least two, and the final three suffix lengths are zero. The power-of-two and constant-target assumptions in the source supply the integral preimage already supplied above.
+
+The resulting integers $e_{i,j}$ obey $|e_{i,j}|\le\binom{R_i}{j}$ and the matching parities. On the zero tail the smallest nonboundary capacity is two. At each weight $j$, give the first $(\binom{R_i}{j}+e_{i,j})/2$ tails in lexicographic order positive signs. Assign opposite signs on the complementary branch. This realizes the target, establishes balance and gives the stated deadline. Since $L+1+R_L=\min(4N,\lceil(1+b)L\rceil)$, this proves the ceiling bound for every $N\ge4096$.
+
+For $N=4,16,64,256,1024$ the companion script uses $k=\max(1,\lfloor N/32\rfloor)$ and all starts $N,N+k,\ldots,2N-k$. The same parity telescope applies. For all five blocks it constructs integer signings, checks every packet capacity and parity, expands the packet rows and checks equality with the reflected zero-run counts in every horizon weight class. For $N=1024$ a faster alternative checks the real centers and rounding reserves using the swap bound in Lemma~\ref{lem:seed}. If $W=\sum w_tu^t$, the interior margin is at least
+\[
+ R\left[1-\sum_t|w_t|\left(1-\frac{2t(R-t)}{R(R-1)}\right)\right],
+\]
+whenever the bracket is positive. This follows from $\binom Rj\ge R$ in the interior. All these checks use integer or rational arithmetic. For $N=1$, use the source rule on the dyadic blocks $[1,2)$ and $[2,4)$, which uses two flips at $L=1$ and at most four at $L=2,3$. This covers every positive run length.
+
+\paragraph{A limitation of the chosen target.}
+At $p=-1/2$, $q=3/2$, write $w=3/4$. The first term of \eqref{eq:target} dominates the other 31 in absolute value for large $N$, uniformly in their signs. Hence $|F(-3/4)|\ge(1-o(1))w^N4^{-N/32}$. On the other hand, a deadline $T(L)\le(1+b')L+D$ bounds the absolute zero-branch mass at this evaluation by $O(\sum_{L=N}^{4N-1}2^{(b'-1)L})$. For $b'<1$, comparison of exponential rates gives
+\[
+ b'\ge\log_2(3/2)-1/16=0.5224625\ldots.
+\]
+Thus reaching $3/2$ requires changing the target \eqref{eq:target} or the block construction. This calculation leaves the unrestricted $3/2$ question open.
+
+\section{If each original dyadic block must remain fair}
+The following norm argument explains why changing the fairness blocks matters even if longer horizons are allowed. Consider any deterministic signing separately balanced on $[N,2N)$, where $N$ is a power of two. Write $t_L$ for any finite per-level deadlines. There is no common-horizon restriction and no complement-symmetry assumption. In fact
+\begin{equation}\label{eq:unbounded-horizon}
+ \sum_{L=N}^{2N-1}(\sqrt5)^{\,t_L-C_*L}\ \ge\ \frac{\sqrt5}{\phi},
+ \qquad C_*=1+\frac{\log\phi}{\log\sqrt5}.
+\end{equation}
+To see this, let $J(p)$ be the zero-run signed mass of the block. It is a polynomial over $\Z$, and modulo two $J(p)\equiv p^N-p^{2N}$. Take the conjugate algebraic integers $a=(1-\sqrt5)/2$ and $a'=1-a=\phi$. Over $\F_2$ their minimal polynomial reduces to $x^2+x+1$, so $a$ reduces in $\F_4$ to an element of order three. Since $3\nmid N$, $a^N-a^{2N}$ is nonzero modulo two. Therefore $J(a)$ is a nonzero algebraic integer and $|J(a)J(a')|\ge1$.
+
+At $a$, the binomial packet capacity bounds $|J(a)|$ by
+\[
+ \phi\sum_{L=N}^{2N-1}\phi^{-L}(\sqrt5)^{t_L-L-1}
+ =\frac{\phi}{\sqrt5}\sum_{L=N}^{2N-1}(\sqrt5)^{t_L-C_*L}.
+\]
+At $a'$ use the opposite initial orientation. Separate balance makes its signed mass $-J(a')$ as a polynomial identity, and the same bound applies since the probability parameter for this orientation equals $a$. Both conjugates satisfy the same upper bound and their product has absolute value at least one. This proves \eqref{eq:unbounded-horizon}, hence $C\ge C_*$ for any affine deadline on all sufficiently large individually balanced dyadic blocks. For $[N,4N)$ the parity residue is $a^N-a^{4N}=0$ in $\F_4$, allowing the zero used in \eqref{eq:target}.
+
+\section{A lower bound without separate balance}
+Suppose a globally fair deterministic rule satisfies $T(L)\le(1+b_0)L+D$ with $b_0=3/13$. A constant prefix cannot be terminal, since its probability would exceed $1/2$ for some bias. Pad decisions at level $L$ to an integer deadline with $R_L\le b_0L+O(1)$ bits after the first change. Write $A(p)$ for the signed mass on the branch starting with zero and $B(p)$ for the signed mass on the branch starting with one when the probability of one is $p$. Thus fairness gives $A(p)=-B(1-p)$ on $(0,1)$. Each germ has the form
+\begin{equation}\label{eq:germ}
+ \sum_{L\ge1}p^L(1-p)\,U_L(p),\qquad
+ U_L(p)=\sum_{j=0}^{R_L}e_{L,j}p^j(1-p)^{R_L-j}.
+\end{equation}
+Adaptive decisions are included by padding. The packet capacities give $|U_L(p)|\le (|p|+|1-p|)^{R_L}$ even for complex $p$. Both germs are therefore holomorphic on
+\[
+ D_0=\{p\in\C:\ |p|(|p|+|1-p|)^{b_0}<1\}.
+\]
+Convergence is locally uniform. Their Taylor series at zero have integer coefficients: each coefficient uses finitely many $L$. Since signed and unsigned counts agree modulo two,
+\begin{equation}\label{eq:germpar}
+ A(p)\equiv B(p)\equiv \sum_{L\ge1}p^L(1-p)=p\pmod2
+ \quad\text{in }\F_2[[p]].
+\end{equation}
+
+On $D_0\cap(1-D_0)$, $A(p)$ and $-B(1-p)$ agree by the identity theorem. The overlap is star-shaped about $1/2$: along a segment towards $1/2$, both $\max(|p|,|1-p|)$ and $|p|+|1-p|$ are nonincreasing by convexity and their minima at $1/2$. Thus we have a holomorphic function $f$ on $D=D_0\cup(1-D_0)$ with the two prescribed germs. It cannot be rational over $\mathbb Q$. Indeed, write a rational candidate as $P/Q$ with integer polynomials jointly primitive. At zero, \eqref{eq:germpar} implies $P\equiv pQ$ as polynomials modulo two. At one the same argument in the local variable $1-p$ gives $P\equiv(1-p)Q$. Subtracting forces $Q\equiv P\equiv0$, contrary to primitivity.
+
+Define two functions of $s=p(1-p)$ by
+\[
+ U(s)=f(p)+f(1-p),\qquad V(s)=\frac{f(p)-f(1-p)}{2p-1}.
+\]
+They are holomorphic on the image of $D$ under $p\mapsto s$. The two preimages exchange under $p\mapsto1-p$ and the displayed expressions are invariant. At $p=1/2$ the second expression has a removable singularity, and both have even local expansions in $p-1/2$, hence descend across the branch point. Both Taylor series at $s=0$ are integral. Indeed the local inverse $p(s)=s+p(s)^2$ with $p(0)=0$ has integer coefficients by recursion. Substitute it into the two germs at $p=0,1$ and use that $2p(s)-1$ is a unit in $\Z[[s]]$. If $U,V$ were both rational over $\mathbb Q$, the formula $2f(p)=U(s)+(2p-1)V(s)$ would contradict the preceding parity argument.
+
+\begin{lemma}\label{lem:hankel}
+Suppose $G(s)=\sum_{j\ge0}g_js^j$ has integer coefficients and converges near zero. If $G(1/t)$ extends as a single-valued holomorphic function to the exterior of a closed disk containing zero and of radius strictly less than one, including infinity, then $G\in\mathbb Q(s)$.
+\end{lemma}
+\begin{proof}
+Use a slightly larger concentric circle $|t-c|=d<1$ enclosing the given disk and zero. Cauchy's formula at infinity gives
+\[
+ g_j=\ell(t^j),\qquad \ell(P)=\frac1{2\pi i}\oint \frac{G(1/t)}t P(t)\,dt.
+\]
+Changing the monomial basis to $(t-c)^i$ in both rows and columns preserves $H_n=\det(g_{i+j})_{0\le i,j<n}$. The new entries are bounded by $M d^{i+j}$ for a constant $M$ independent of $i,j$. Hence $|H_n|\le n!M^n d^{n(n-1)}\to0$. These are integers, so they eventually vanish.
+
+Here is the recurrence argument for this last condition. Choose the largest $n$ with $H_n\ne0$, allowing $H_0=1$. There is a monic $h$ of degree $n$ over $\mathbb Q$ with $\ell(t^jh)=0$ for $0\le j<n$. If $j\ge n$ is the first remaining index with $\ell(t^jh)\ne0$, use the monic basis $1,\ldots,t^{n-1},h,th,\ldots,t^{j-n}h$ for $H_{j+1}$. The two groups are mutually orthogonal for $\ell(ab)$. The second diagonal block vanishes before its antidiagonal and has nonzero constant antidiagonal $\ell(t^jh)$. This makes $H_{j+1}\ne0$, a contradiction. Thus $h$ supplies a constant-coefficient rational recurrence for the entire sequence, proving rationality.
+\end{proof}
+
+\section{The disk estimate at \texorpdfstring{$b_0=3/13$}{b0 = 3/13}}
+We show that all the missing points in the $t=1/[p(1-p)]$ plane lie in a disk of radius strictly less than one containing zero. In the $p$-plane the excluded set is
+\[
+ E=\{p:\min(|p|,|1-p|)(|p|+|1-p|)^{3/13}\ge1\}.
+\]
+Include $p=\infty$ with $t=0$. It suffices to verify $|t-3/10|<1$ on $\partial E$. The function $t-3/10$ is holomorphic on the excluded set and at infinity; its poles $p=0,1$ are in $D$. The maximum principle and compactness on the sphere then give a uniform upper bound strictly below one on $E$. We may enlarge that bound slightly, still below one, to enclose $t=0$ in the disk interior.
+
+On the boundary interchange $p,1-p$ as needed and write $|p|=u^3\le|1-p|$. Then $|p|+|1-p|=u^{-13}$. With $y=u^{-13}-u^3$, we have
+\[
+ |1-p|=y,\qquad a=\Re p=(1+u^6-y^2)/2,\qquad
+ \Re s=a-2a^2+u^6,\qquad |s|^2=u^6y^2.
+\]
+The triangle inequality gives $1\le u^{13}(1+2u^3)$, and $u^3\le y$ gives $2u^{16}\le1$. Thus $l<u<h$ for $l=92903/100000$, $h=95761/100000$, as checked by integer powers. Writing $c=3/10$, the desired strict inequality is $2c\Re s+(1-c^2)|s|^2-1>0$. Multiplication by $100u^{52}$ gives the polynomial
+\begin{align*}
+ P(u)={}&91u^{64}+60u^{58}-100u^{52}-182u^{48}-60u^{42}\\
+       &-29u^{32}+30u^{26}+120u^{16}-30.
+\end{align*}
+An exact certificate of positivity follows. Set $P(u)=\sum_a P_a u^a$. The 65 Bernstein coefficients of $P(l+(h-l)v)$ on $0\le v\le1$ are
+\[
+ d_j=\sum_{i=0}^j\frac{\binom ji}{\binom{64}i}(h-l)^i
+             \sum_{a\ge i}P_a\binom ai l^{a-i},\qquad 0\le j\le64.
+\]
+Each $d_j>36/1000$. The attached checker verifies all 65 inequalities with integer fractions. Positivity follows because the Bernstein basis is nonnegative and sums to one. This proves the disk estimate. Apply Lemma~\ref{lem:hankel} to $U$ and $V$. Both must be rational, giving the required contradiction to \eqref{eq:germpar} and completing the proof of Theorem~\ref{th:main}.
+
+\paragraph{Reproducible checks.}
+The companion Python script checks the analytic constants, the 65 rational inequalities, and finite signings. With the canonical verifier from \src\ available locally, run
+\begin{flushleft}\small\ttfamily
+python3 check\_grouped\_extractor.py path/to/verify\_glazer\_critical.py 4 16 64 256\\
+python3 check\_grouped\_extractor.py path/to/verify\_glazer\_critical.py 1024 --reserve-only
+\end{flushleft}
+Use Python 3.10 or later with assertions enabled. The first command checks, respectively, 47, 698, 10,964 and 174,606 integer packet sites. There are $4N+1$ horizon weight classes on each block, all balanced. A full run on $N=1024$ also constructed and checked all 2,790,479 integer packets and all 4,097 weight classes. The second command checks each real packet boundary on the last exceptional block. Its certified lower bound on interior reserve in nonzero rows is 170, while rounding requires five. Together with the uniform proof from $N=4096$, these checks establish the all-$L$ ceiling. The bound $3/2$ for unrestricted extractors remains open in this note.
+\end{document}

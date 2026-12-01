@@ -33,6 +33,17 @@ The argument is uniform for dyadic `N >= 128`; the six smaller blocks have exact
 
 The manuscript is a research draft dated September 20, 2026. It has been model-assisted and internally audited, but is not yet independently peer reviewed or formally verified.
 
+## Follow-up research on grouped blocks
+
+A separate research note gives a deterministic extractor with `T(L) <= ceil(317 L / 200)` for every positive run length. It balances pairs of consecutive dyadic blocks and gives the unrestricted lower bound `16/13 <= C_opt` for the infimum of affine coefficients. These results are model-assisted research drafts. [Proof (PDF)](notes/grouped-extractor.pdf) · [LaTeX source](notes/grouped-extractor.tex) · [Exact checker](scripts/check_grouped_extractor.py)
+
+Run the follow-up checks from the repository root with Python 3.10 or later and assertions enabled.
+
+```sh
+python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 4 16 64 256
+python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
+```
+
 ## What is improved over the earlier critical-bound draft
 
 The leading constant remains
