@@ -140,10 +140,8 @@ The procedure is not a claim of a small or practical value of D.
 
 4. The contour kernel gives a computable bound
 
-   ```math
-   \|W_i\|_{\mathrm{Bernstein}}
-      \le C' S_{\ast}^{-M}(1+\delta)^{-i}\quad(i\ge1),
-   ```
+   $$\lVert W_i\rVert_{\mathrm{Bernstein}}
+      \le C' S_{\ast}^{-M}(1+\delta)^{-i}\quad(i\ge1),$$
 
    with $S_{\ast}>1$ and computably bounded $C'$. Choose M so this is below 1/8.
    Cauchy bounds provide effective convergence of W_0 and its derivatives.

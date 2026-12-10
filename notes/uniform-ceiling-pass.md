@@ -107,7 +107,7 @@ Then the same rule satisfies `T(L) <= ceil((c-epsilon)L)` for some `epsilon>0` a
 *Proof.* Choose `a<c` and `M` so that `T(L)<=aL` whenever `L>=M`. For each `L<M`, the ceiling inequality gives the strict inequality `T(L)-1<cL`. There are only finitely many such positive gaps. Choose
 
 ```math
- 0<\epsilon<\min\left\{c-a,\min_{1\le L<M}
+ 0<\epsilon<\min\left\{c-a,\min_{1\le L < M}
                   \left(c-\frac{T(L)-1}{L}\right)\right\}.
 ```
 

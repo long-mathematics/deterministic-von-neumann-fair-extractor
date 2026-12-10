@@ -88,7 +88,7 @@ improves to one modulo $\ell^{k+1}$ on raising to the $\ell\text{th}$ power.
 This argument also applies when $\ell=2$.
 
 A word in $R_{r+1}$ has its first $h_r$ letters in $R_r$, since every
-length-$N_r$ block in that prefix lies inside a constant block of length
+block of length $N_r$ in that prefix lies inside a constant block of length
 $\ell N_r$. Thus the residual sets are nested as cylinder events.
 
 At stage $r+1$, extend every still-active word to length $h_{r+1}$,
@@ -240,7 +240,7 @@ advance, these maxima still exist: for each fixed $L$, the corresponding
 two-symbol or finite-alphabet cylinder set is compact, and its finite
 stopping cylinders form an open cover.
 
-The bounded, first-$H$-coordinate function
+The following bounded function of the first $H$ coordinates
 
 ```math
 F_{H,j}=\mathbf1_{\{\tau\le H,A_j\}}

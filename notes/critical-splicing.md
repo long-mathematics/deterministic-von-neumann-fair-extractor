@@ -87,7 +87,7 @@ $$
 
 In other words the initial coefficients come from $(1-s)^{-8}$. The corresponding eight conformal coefficients are fixed. Their Euclidean norm is below $1.403$ by Appendix B.
 
-Let $p_0=s+p_0^2$ be the inverse germ with $p_0(0)=0$. We require $F\in\mathbb Z[[s]]$ with $F\equiv p_0(s)^N$ modulo two. Since $N$ is a power of two, the required parity is $s^N+s^{2N}+s^{4N}+\cdots$. Both prescriptions respect it. At each remaining index $n$ let $d_n$ be the degree-$n$ coefficient from previously chosen terms. The new term starts with $e_n s^n$. Choose the target integer $J$ of the specified parity with weights
+Let $p_0=s+p_0^2$ be the inverse germ with $p_0(0)=0$. We require $F\in\mathbb Z[[s]]$ with $F\equiv p_0(s)^N$ modulo two. Since $N$ is a power of two, the required parity is $s^N+s^{2N}+s^{4N}+\cdots$. Both prescriptions respect it. At each remaining index $n$ let $d_n$ be the coefficient of $s^n$ from previously chosen terms. The new term starts with $e_n s^n$. Choose the target integer $J$ of the specified parity with weights
 
 $$
 \Pr(J\mid\text{earlier choices})=(1-|J-d_n|/2)_+,\qquad e_n=J-d_n.
@@ -136,7 +136,7 @@ H_j=\begin{cases}
  Qh_{m,j}+(\alpha_j-w^2)h_{m,j-1}/Q,&d=1,
  \end{cases}
  \qquad
- \alpha_j h_{m,j-1}=\sum_{\ell<j}(h_{m,\ell}-h_{k,\ell}).
+ \alpha_j h_{m,j-1}=\sum_{\ell < j}(h_{m,\ell}-h_{k,\ell}).
 ```
 
 The last formula is used only for $d=1$. Out-of-range masses are zero. To check it multiply back by $w-p=wq-Qp$, elevate degrees by $p+q=1$ and take cumulative sums through $j$. For $d=1$ the first polynomial contributes the convolution of $h_m$ with $(Q^2,2wQ,w^2)$ and the second contributes $h_k$ shifted by one. Appendix D bounds $\alpha_j$.
@@ -373,7 +373,7 @@ Hence $|dw/dx|/\nu\le3/4$. At the two ends pointwise derivatives are unnecessary
 
 ### Exact first-row identity
 
-Let $P_M(w,p)=\sum_{k=0}^M h_k(a)(p/w)^k((1-p)/(1-w))^{M-k}$ with $h_k=\pi_k^2/\sum\pi_\ell^2$ and $\pi_k=\binom Mk a^k(1-a)^{M-k}$. Set $`C_j(a)=\sum_{k<j}h_k(a)`$. On the reflected arc use $a=|w|/S$ again. Write $D_j$ for the **unnormalized** degree-$M$ coefficient of the first kernel $(1-(p/w)P_M)/(w-p)$. Multiplying by $w-p=w(1-p)-(1-w)p$ and summing the first $j+1$ coefficient equations after multiplication by $w^k(1-w)^{M+1-k}$ gives
+Let $P_M(w,p)=\sum_{k=0}^M h_k(a)(p/w)^k((1-p)/(1-w))^{M-k}$ with $h_k=\pi_k^2/\sum\pi_\ell^2$ and $\pi_k=\binom Mk a^k(1-a)^{M-k}$. Set $`C_j(a)=\sum_{k<j}h_k(a)`$. On the reflected arc use $a=|w|/S$ again. Write $D_j$ for the **unnormalized** coefficient at degree $M$ of the first kernel $(1-(p/w)P_M)/(w-p)$. Multiplying by $w-p=w(1-p)-(1-w)p$ and summing the first $j+1$ coefficient equations after multiplication by $w^k(1-w)^{M+1-k}$ gives
 
 $$
 D_j w^{j+1}(1-w)^{M+1-j}
@@ -526,7 +526,7 @@ The [runner](../scripts/splicing/verify.py) compiles and executes this check wit
 For $k\ge 2$, $a\in[.29,.71]$, put $h_{k,j}=\pi_{k,j}^2/J_k$ with $\pi_{k,j}=\binom{k}{j}a^j(1-a)^{k-j}$, $J_k=\sum_j\pi_{k,j}^2$. Extend by zero. Set $t_j=j/k$ and
 
 ```math
-z_j=\frac{\sum_{\ell<j}(h_{k-1,\ell}-h_{k,\ell})}{h_{k-1,j-1}}
+z_j=\frac{\sum_{\ell < j}(h_{k-1,\ell}-h_{k,\ell})}{h_{k-1,j-1}}
  \quad(1\le j\le k),\qquad
  d(t)=a+(1-2a)t,\qquad \theta(t)=\frac{a^2(2-a-t)}{d(t)} .
 ```
@@ -547,7 +547,7 @@ $$
 satisfy
 
 ```math
-\sum_{\ell<j}h_{k,\ell}R_\ell
+\sum_{\ell < j}h_{k,\ell}R_\ell
  =\lambda h_{k-1,j-1}(z_j-f_j).
 ```
 
@@ -850,7 +850,7 @@ $$
 Write $F_{t,k}=F(p^kq^{t-k})$. The rule $F_{t,k}=F_{t+1,k}+F_{t+1,k+1}$ evaluates all entries, working down from degree $e$ and also up using the specified zero right edges. In particular $F_{t,k}=0$ for $k\ge e$. The two representations now give
 
 ```math
-|[p^e]P|\le\sum_{L\in S,\ L<e} B_{e,L},\qquad
+|[p^e]P|\le\sum_{L\in S,\ L < e} B_{e,L},\qquad
 B_{e,L}=\frac2W\sum_{j=0}^{r_L}{r_L\choose j}|F_{L+1+r_L,L+j}|.
 ```
 
