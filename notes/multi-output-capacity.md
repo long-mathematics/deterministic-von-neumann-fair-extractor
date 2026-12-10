@@ -88,7 +88,7 @@ $$
 The signed targets for the `m` colors are
 
 ```math
- f_j=f\ (1\le j<m),\qquad f_m=-(m-1)f. \tag{4}
+ f_j=f\ (1\le j < m),\qquad f_m=-(m-1)f. \tag{4}
 ```
 
 Their sum is zero, and each is congruent to `-p` modulo `m`. The same color allocation will be used on complementary input words. Antisymmetry, rather than an exchange of two output labels, will prove fairness.
@@ -121,7 +121,7 @@ Increase `A` in (2) until
 
 ```math
  h(0)=-1,\qquad h'(0)>100(Q+1),\qquad
- -1<h(p)<\eta\quad(0<p\le1). \tag{6}
+ -1 < h(p) < \eta\quad(0 < p\le1). \tag{6}
 ```
 
 Here is why these choices are possible. Increasing `A` increases `h'(0)` by `m` at each step. Once the derivative is positive, the lower inequality holds near zero. On `(0,1/2)` the target is negative, and increasing `A` moves it towards zero; on `(1/2,1)` it is positive and decreases. Near one the bound holds because `h(1)=1/(1+K/2)<eta/2`. On the remaining compact subintervals the damping factor is uniformly less than one, so a sufficiently large `A` supplies both inequalities. All subsequent increases preserve them.
@@ -164,7 +164,7 @@ The estimates in the affine manuscript give
 where the norm is the normalized Bernstein coefficient norm. Also `W_0` and its derivatives converge uniformly to `h` on `[0,1]` as `M` increases, with `W_0(0)=-1` exactly. Consequently choose `M` so that
 
 ```math
- W_0'(0)>50(Q+1),\quad -1<W_0(p)<2\eta\ (0<p\le1),
+ W_0'(0)>50(Q+1),\quad -1 < W_0(p) < 2\eta\ (0 < p\le1),
 ```
 
 and the sum of the norms in (8), multiplied by `J(1)`, is less than `eta/4`. In particular, `h(1)=sum_i W_i(1)` gives `|W_0(1)|<eta`, which will ensure small upper boundary vectors.

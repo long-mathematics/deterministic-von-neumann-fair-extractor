@@ -99,7 +99,7 @@ The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves af
 **Theorem 4 (strict-slack lemma).** Suppose a rule satisfies `T(L) <= ceil(cL)` for every positive `L`, and
 
 ```math
- \limsup_{L\to\infty}\frac{T(L)}L<c.
+ \limsup_{L\to\infty}\frac{T(L)}L < c.
 ```
 
 Then the same rule satisfies `T(L) <= ceil((c-epsilon)L)` for some `epsilon>0` and every positive `L`.

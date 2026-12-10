@@ -166,7 +166,7 @@ underflow at the larger slope denominators.
 The new degree-64 certificates prove
 
 ```math
-1.3773<C_{\mathrm{opt}}<1.3777.
+1.3773 < C_{\mathrm{opt}} < 1.3777.
 ```
 
 The lower contour has 37,440 certified subintervals (maximum depth 26).

@@ -350,7 +350,7 @@ Work at $b=b_{\ast}$ and $N=4$. We first estimate the individual modes $u(s)^n$,
 Write $w=r e^{ix}$, $y=|1-w|$, $S=r+y$, $a=r/S$ on the active arc $H(w)=r S^b=1$, $r\le y$. Put $v(w)=u(w(1-w))$, $\nu=|v'(w)|$ on the open arc. We have
 
 ```math
-.71<r<.83,\quad 1.65<S<2.44,\quad .29<a\le.5,\quad \cos x\le .61.
+.71 < r < .83,\quad 1.65 < S < 2.44,\quad .29 < a\le.5,\quad \cos x\le .61.
 ```
 
 The first two follow from the negative endpoint and $S_{\min}=2^{1/(1+b)}$. Also $a\ge.71/2.44>.29$, and $\cos x\le1/(2\cdot2^{-b/(1+b)})$ at the seam and decreases along the upper half-arc. Implicit differentiation gives $|dw/dx|\le r\sqrt{1+(br/S)^2}<.85$.
@@ -837,7 +837,7 @@ For $e=\deg P$, the coefficient of $z^e$ in this Laurent polynomial is $(51/50)^
 Take any palindrome $(w_0,\ldots,w_{e-1})$ of positive total $W$. On the space of polynomials divisible by $pq$ define a linear functional by
 
 ```math
-F(p^kq^{e-k})=(-1)^k\sum_{j=k}^{e-1}w_j\quad(1\le k<e),
+F(p^kq^{e-k})=(-1)^k\sum_{j=k}^{e-1}w_j\quad(1\le k < e),
 \qquad F(p^kq)=0\quad(k\ge e).
 ```
 
@@ -946,7 +946,7 @@ we verify that any of these polynomials $P$ having degree at most $d$ satisfies 
 Take a palindromic integer sequence $w_0,\ldots,w_{d-1}$ of positive sum $W$. The table `SPLITS` supplies the left half, including the central entry for odd $d$, with initial zeros suppressed. Define a linear functional on polynomials divisible by $pq$ by
 
 ```math
-F(p^k q^{d-k})=(-1)^k\sum_{j=k}^{d-1}w_j\quad(1\le k<d),
+F(p^k q^{d-k})=(-1)^k\sum_{j=k}^{d-1}w_j\quad(1\le k < d),
 \qquad F(p^k q)=0\quad(k\ge d).
 ```
 
