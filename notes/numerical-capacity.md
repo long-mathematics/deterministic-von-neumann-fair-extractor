@@ -1,5 +1,7 @@
 # Numerical exploration of the unrestricted affine threshold
 
+A [subsequent interval certificate](verified-constants.md) encloses the unrestricted slope to width $10^{-40}$. The floating-point results below record the original experiment.
+
 The optional solver [`capacity_threshold.py`](../scripts/capacity_threshold.py)
 gives the floating-point estimate
 
@@ -8,8 +10,7 @@ $$
 $$
 
 These are numerical estimates, with no certified error enclosure. The
-rigorous result supplied by the separate integer-arithmetic certificates is
-still
+rigorous result supplied by the separate integer-arithmetic certificates was
 
 $$
 1.3773\le C_{\mathrm{opt}}\le1.3777.

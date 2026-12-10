@@ -57,7 +57,15 @@ $$
 
 the normalized conformal map $u$ in the variable $s=p(1-p)$ satisfies $u(s)=s+O(s^2)$. Consequently $u(s)^n$ starts with $s^n$. We can adjust the coefficient of degree $n$ to an integer of the required parity without changing earlier coefficients. The proof then turns these coefficients into counts of words assigned to each output, preserving exact fairness and the deadline.
 
-The [certified bounds](notes/capacity-threshold-pass.md#3-certified-numerical-improvement) are $1.3773<C_{\mathrm{opt}}<1.3777$. The longer decimal above is a [numerical estimate](notes/numerical-capacity.md).
+A [validated conformal-radius calculation](notes/verified-constants.md) now encloses the optimal slope in an interval of width $10^{-40}$.
+
+$$
+1.3775246297516415785858472570018700196221
+< C_{\mathrm{opt}} <
+1.3775246297516415785858472570018700196222.
+$$
+
+A RIES search recovered the known dyadic formula below. For the unrestricted slope the closest reported level-5 candidate misses the interval by about $1.93\times10^{-13}$. Its arithmetic nature remains open. The [certificate and arithmetic checks](scripts/verified_constants/README.md) also rule out rational denominators below 60,705,787,766,937,833,811.
 
 A different extractor in the capacity manuscript achieves $T(L)\le C_{\mathrm{opt}}L-\kappa\log(L+1)+D_{\log}$ with $\kappa\approx0.28152$ and its own finite allowance. The logarithmic order is optimal. The best coefficient is open.
 
@@ -72,7 +80,7 @@ $$
 
 The [dyadic extractor](deterministic_von_neumann_fair_extractor.pdf) achieves $T(L)\le\lceil C_{\ast}L\rceil$. The [matching lower bound](notes/grouped-extractor.pdf) holds even if each length has its own deadline. For separately balanced pairs of consecutive dyadic blocks the optimal slope lies between [1.550520…](notes/global-affine-constant.pdf) and [1.585](notes/grouped-extractor.pdf).
 
-More generally, [every partition into separately fair finite groups](notes/affine-optimality-and-finite-groups.md#2-a-uniform-gap-for-every-separately-balanced-finite-grouping) forces a slope above $13/9$. The unrestricted extractor avoids this cost by balancing an entire infinite tail together.
+More generally, [every partition into separately fair finite groups](notes/affine-optimality-and-finite-groups.md#2-a-uniform-gap-for-every-separately-balanced-finite-grouping) forces a slope of at least $1+\beta$, where [the finite-group capacity threshold](notes/verified-constants.md) gives $1+\beta>1.44852830062458345088972473983209719$. Sharpness is open. The unrestricted extractor avoids this cost by balancing an entire infinite tail together.
 
 ## 3. Unrestricted uniform deadline with zero additional constant
 

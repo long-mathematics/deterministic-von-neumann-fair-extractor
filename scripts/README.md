@@ -4,7 +4,7 @@
 
 ## Reproducible exact checks
 
-Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The exact Python checks use the standard library. The splicing suite also requires GNU C++17 with 128-bit integers. The optional numerical solver has separate dependencies.
+Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The original exact Python checks use the standard library. The new capacity-threshold verifier uses SageMath 10.9. The splicing suite also requires GNU C++17 with 128-bit integers. The optional numerical solver has separate dependencies.
 
 ### Unrestricted affine bounds
 
@@ -15,6 +15,12 @@ python3 scripts/capacity_threshold_pass.py
 ```
 
 The original checkers certify 1.375 to 1.380 and a simpler upper bound of 1.4. The degree-64 checker certifies 1.3773 to 1.3777. All use exact integer arithmetic with outward-rounded intervals. See the [degree-64 transcript](capacity_threshold_pass_verification.json) and [proof](../notes/capacity-threshold-pass.md).
+
+The [validated harmonic witnesses](verified_constants/README.md) enclose the unrestricted slope to width $10^{-40}$, the finite-group capacity parameter to width $10^{-35}$ and the area parameter to width $10^{-40}$. Run the independent checks with SageMath 10.9.
+
+```sh
+sage -python scripts/verified_constants/run_checks.py
+```
 
 ### Critical splicing and uniform ceilings
 
