@@ -1,0 +1,13 @@
+m=4: 16 words checked, all mixed classes balanced, costs verified.
+m=8: 256 words checked, all mixed classes balanced, costs verified.
+m=16: 65536 words checked, all mixed classes balanced, costs verified.
+d=8: startup, complement and sample deadlines verified.
+d=16: startup, complement and sample deadlines verified.
+Contour response arithmetic, row slack, and rounding inequalities verified.
+d=8: degree 36, 32 intervals, 1184 positive coefficients. Overhead < 403/2500.
+d=16: degree 76, 32 intervals, 2464 positive coefficients. Overhead < 797/5000.
+Symmetric histogram: [0, -1, -23, -251, -1729, -8437, -31027, -89317, -206365, -389298, -606786, -788774, -860434, -788774, -606786, -389298, -206365, -89317, -31027, -8437, -1729, -251, -23, -1, 0]
+Verified all 65536 suffixes at L=7 and all continuation counts.
+d=16: degree 82, 32 intervals, 2656 positive coefficients. Overhead < 967/10000.
+d=16: degree 76, 77 positive coefficients. Completion cost < 3.633e-8.
+At p=1/2 both completions have expected cost strictly between 3.0377395 and 3.037740.
