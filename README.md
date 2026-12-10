@@ -71,7 +71,7 @@ A different extractor in the capacity manuscript achieves $T(L)\le C_{\mathrm{op
 
 ### Entropy characterization and PSLQ search
 
-On the boundary of $\Omega_b$, divide $|p|$ and $|1-p|$ by their sum and let $\eta$ be the smaller of the two probabilities. Let $A_b$ and $B_b$ be the averages of $-\log\eta$ and $-\log(1-\eta)$ under harmonic measure viewed from the origin. The capacity-one condition gives
+Let $\Omega_b$ be the domain in the $s=p(1-p)$ plane where $\min(|p|,|1-p|)(|p|+|1-p|)^b<1$. On its boundary, divide $|p|$ and $|1-p|$ by their sum and let $\eta$ be the smaller of the two probabilities. Let $A_b$ and $B_b$ be the averages of $-\log\eta$ and $-\log(1-\eta)$ under harmonic measure viewed from the origin. The capacity-one condition gives
 
 $$
 b_{\ast}=\frac{A_{b_{\ast}}-B_{b_{\ast}}}{A_{b_{\ast}}+B_{b_{\ast}}},\qquad C_{\mathrm{opt}}=1+b_{\ast}.

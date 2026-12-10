@@ -8,7 +8,7 @@ The [search code](../scripts/verified_constants/entropy_pslq.py) and [machine-re
 
 ## A global log-loss formula
 
-Write $s=p(1-p)$ on the boundary of $\Omega_b$. Set $x=\min(|p|,|1-p|)$, $y=\max(|p|,|1-p|)$, $S=x+y$ and $\eta=x/S$. Here $\eta$ is a probability obtained by normalizing the two complex branch moduli. Let $\omega_b$ be harmonic measure on this boundary as viewed from the origin. Define
+For $s=p(1-p)$, set $x=\min(|p|,|1-p|)$, $y=\max(|p|,|1-p|)$, $S=x+y$ and $\eta=x/S$. These are independent of the choice of inverse branch. The domain $\Omega_b$ consists of the points $s$ for which $xS^b<1$. Here $\eta$ is a probability obtained by normalizing the two complex branch moduli. Let $\omega_b$ be harmonic measure on this boundary as viewed from the origin. Define
 
 $$
 A_b=\int -\log \eta\,d\omega_b,\quad B_b=\int -\log(1-\eta)\,d\omega_b,\quad J_b=\int\log S\,d\omega_b.
@@ -21,7 +21,7 @@ $$
 A_b-B_b-b(A_b+B_b)=(1+b)\log r(\Omega_b,0).
 $$
 
-In particular, **the unique critical value obeys $b_{\ast}=(A_{b_{\ast}}-B_{b_{\ast}})/(A_{b_{\ast}}+B_{b_{\ast}})$.** The denominator divided by two is the harmonic-measure average of the binary cross-entropy for fair labels predicted with probabilities $(\eta,1-\eta)$. Both averages depend on the domain, so this is an implicit characterization. At criticality $A_{b_{\ast}}\approx1.020532698074$ and $B_{b_{\ast}}\approx0.461157975229$ nats. The sign of the displayed identity detects which side of the threshold a trial value occupies.
+Inversion gives $r(\Omega_b,0)\operatorname{cap}(K_b)=1$, so the right-hand side vanishes at the capacity-one threshold. Hence **the unique critical value obeys $b_{\ast}=(A_{b_{\ast}}-B_{b_{\ast}})/(A_{b_{\ast}}+B_{b_{\ast}})$.** The denominator divided by two is the harmonic-measure average of the binary cross-entropy for fair labels predicted with probabilities $(\eta,1-\eta)$. Both averages depend on the domain, so this is an implicit characterization. At criticality $A_{b_{\ast}}\approx1.020532698074$ and $B_{b_{\ast}}\approx0.461157975229$ nats. The sign of the displayed identity detects which side of the threshold a trial value occupies.
 
 The harmonic-measure average $J_{b_{\ast}}$ is strictly between **0.7408453366511568082867933262201881097060** and **0.7408453366511568082867933262201881097062**. To transfer endpoint computations to the entire $b_{\ast}$ interval, observe that $\log S$ is continuous subharmonic as a function of $s$. In the $p$-plane, at any point choose unit phases so that the absolute value of their linear combination of $p$ and $1-p$ equals $S$. This holomorphic linear combination has magnitude at most $S$ everywhere, proving the submean inequality. The symmetric function descends along the two inverse branches. Local boundedness and continuity remove the singularity at $s=1/4$. The harmonic extension of $\log S$ is its least harmonic majorant on each domain. Hence its value $J_b$ decreases weakly as $\Omega_b$ shrinks with increasing $b$. The provided checker encloses $J_b$ at both certified endpoints of $b_{\ast}$.
 
@@ -49,7 +49,7 @@ $$
 \operatorname{cap}(K_0)=3\sqrt3/8.
 $$
 
-In particular $\log\operatorname{cap}(K_0)=\tfrac32\log3-3\log2$. This gives intrinsic fixed logarithms against which to test the unknown critical parameter. An independent 1,024-node evaluation of the boundary integral gave 0.649519052838329, agreeing with this formula.
+In particular $\log\operatorname{cap}(K_0)=\tfrac32\log3-3\log2$. This gives intrinsic fixed logarithms against which to test the unknown critical parameter.
 
 ## Models and arithmetic checks
 
