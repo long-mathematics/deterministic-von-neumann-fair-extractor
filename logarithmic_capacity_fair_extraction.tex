@@ -1,0 +1,901 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.97in,bottom=0.93in,left=0.93in,right=0.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{sea}{HTML}{076964}
+\definecolor{ink}{HTML}{17283E}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Christopher D. Long},pdftitle={Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsf{\color{sea}DETERMINISTIC FAIR EXTRACTION}}
+\fancyhead[R]{\footnotesize\textsf{Logarithmic capacity and pathwise deadlines}}
+\fancyfoot[L]{\footnotesize\textsf{Christopher D. Long}}
+\fancyfoot[R]{\footnotesize\textsf{\thepage}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\opt}{C_{\rm opt}}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\bs}{b_*}
+\newcommand{\Om}{\Omega}
+\newcommand{\coef}[2]{[#1]#2}
+\newcommand{\smax}{S_{\rm max}}
+\newcommand{\smin}{S_{\rm min}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0.17em}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\title{\bfseries Logarithmic Capacity and Optimal Pathwise\\[2pt] Deadlines for Deterministic Fair-Coin Extraction}
+\author{\href{https://orcid.org/0009-0002-7614-381X}{Christopher D. Long}}
+\date{December 10, 2026}
+\begin{document}
+\color{ink}
+\maketitle
+\begin{abstract}
+A deterministic rule must extract an exactly fair bit from independent tosses of a coin of unknown bias and stop on every nonconstant sequence. Let $L$ be the length of the initial run and $T(L)$ the worst total number of tosses at that length. We determine the least $C$ for which $T(L)\le CL+O(1)$ is possible. It is $1+b_*$, where a compact set defined by the two initial orientations has logarithmic capacity one at $b_*$. We certify $1.3773<C<1.3777$. The lower bound covers all adaptive decision trees. At the critical slope a computable rule saves a positive multiple of $\log L$, and a weighted Hankel determinant argument excludes every sufficiently large logarithmic coefficient in a bound valid for all lengths. Requiring separate fairness on finite groups of run lengths with unbounded minima forces the limit superior of $T(L)/L$ to exceed $13/9$. We also bound the least additive allowance at the critical slope and determine an exact finite startup optimum.
+\end{abstract}
+
+\section{The problem and its history}\label{intro}
+Toss a coin independently with unknown probability $p\in(0,1)$ of zero. Write $q=1-p$. A deterministic stopping rule sees one symbol at a time, uses no auxiliary randomness and does not know $p$. It must give each of two signs probability $1/2$ for every $p$, and must stop on \emph{every} nonconstant sequence. Write $L$ for the length of the initial constant run and $T(L)$ for the maximum total number of tosses over both initial symbols and all continuations having that run length. We charge only tosses. Even a very long computation between tosses is free.
+
+Von Neumann's pair rule \cite{vonNeumann1951} uses the equal probabilities of $01$ and $10$. It terminates almost surely, but a sequence beginning $00\,11\,00\,11\ldots$ can avoid a decision forever. Classical questions about the expected cost of a fair bit and the rate of producing a stream of bits led to work by Hoeffding and Simons, Elias, Stout and Warren, and Peres \cite{HoeffdingSimons1970,Elias1972,StoutWarren1984,Peres1992}. A deadline measured from the initial run imposes a different constraint.
+
+\paragraph{Two conventions for the first change.}
+In August 2024 Elliot Glazer \cite{GlazerPuzzling2024} posed a time-limited problem for a loaded six-sided die and asked, as a bonus, which eventual linear deadlines were possible. His online $n$ counts the roll revealing the first change. In his binary Problem 12592 in the March 2026 \emph{American Mathematical Monthly} \cite{monthly}, $n$ counts just the initial constant string. For example, on $00001\ldots$,
+\[
+ n_{\mathrm{online}}=L+1=5,\qquad n_{\mathrm{Monthly}}=L=4 .
+\]
+This difference affects additive constants. A deadline $Cn_{\mathrm{online}}+d$ becomes $CL+(d+C)$. The printed problem asks for $2L$ and $\max(2,2L-1)$. Here we optimize the binary problem. The optimal coefficient for a general loaded die is a separate question.
+
+Charles Wang's corrected recursive answer \cite{wang} gives $2n_{\mathrm{online}}-2=2L$. A separate proposed $7/4$ refinement in the same answer had an error, discussed in Glazer's April 2025 comments \cite{wang,wagon}. Stan Wagon reported using the question as a problem of the week. He described a recursive binary solution and a formula he and Peter Winkler found \cite{wagon}. The latter yields $2n_{\mathrm{online}}-3=2L-1$ for $L\ge2$. The first change itself costs two tosses at $L=1$.
+
+The next distinction is \emph{where} the two signs have to balance. If the two masses must agree separately for each dyadic interval $N\le L<2N$, $N=2^k$, the sharp affine coefficient is
+\[
+ 1+\frac{2\log((1+\sqrt5)/2)}{\log 5}=1.59798743\ldots .
+\]
+The construction and the converse removing the common horizon appear in \cite{dyadic,grouped}. Balancing pairs of consecutive blocks gives a construction with coefficient $317/200$ \cite{grouped}. We allow discrepancies at different lengths to cancel globally. This freedom changes even the first-order constant. The unrestricted analysis in \cite{prior} located the affine infimum between $1.375$ and $1.380$ and gave a single rule with logarithmic overhead at that slope. The question was whether one could remove the overhead. Theorem~\ref{thm} gives a logarithmic saving.
+
+\subsection{Results}
+For complex $p$ continue to write $q=1-p$ and set $s(p)=pq$, $S(p)=|p|+|q|$. For $b\ge0$ put
+\begin{align*}
+ D_{0,b}&=\{p:|p|S(p)^b<1\},&
+ D_b&=D_{0,b}\cup(1-D_{0,b}),\\
+ \Om_b&=s(D_b),&
+ K_b&=\{0\}\cup\{1/s:s\notin\Om_b\}.
+\end{align*}
+All logarithms are natural. Let $\bs$ be the unique solution of $\capc(K_b)=1$, with logarithmic capacity normalized to give the unit disk capacity one. Write $x_-$ for the unique positive solution of $x_-(1+2x_-)^{\bs}=1$, and put
+\[
+ \smax=1+2x_-,\qquad \smin=2^{1/(1+\bs)},\qquad
+ \kappa=\frac1{4\log\smax},\qquad \lambda_0=\frac3{4\log\smin}.
+\]
+
+\begin{theorem}[Optimal pathwise deadlines]\label{thm}
+The least slope of an affine deadline with a finite additive allowance is
+\[
+ \boxed{\opt=1+\bs=\min_{\mathcal A}\limsup_{L\to\infty}T_{\mathcal A}(L)/L},
+ \qquad 1.3773<\opt<1.3777.
+\]
+One computable deterministic rule satisfies
+\[
+ T(L)\le\opt L-\kappa\log(L+1)+D_{\log}\qquad(L\ge1)
+\]
+for a finite $D_{\log}$, with $T(L)/L\to\opt$. No deterministic decision tree satisfies $T(L)\le\opt L-\lambda\log(L+1)+O(1)$ for $\lambda\ge\lambda_0$.
+\end{theorem}
+
+Numerical quadrature gives $\opt\approx1.37752463$, $\kappa\approx0.28152$ and $\lambda_0\approx1.49051$. Only the displayed strict bracket is certified. The supremum of feasible logarithmic coefficients lies in $[\kappa,\lambda_0]$ and remains unknown. In particular, the same rule eventually meets $\lfloor\opt L\rfloor-h$ for every fixed $h$. This says nothing about how early that improvement begins.
+
+\begin{theorem}[Separate balance and startup cost]\label{other}
+If a rule balances separately on nonempty finite sets of lengths with arbitrarily large minima, its $\limsup T(L)/L$ exceeds $13/9$. For global fairness the minimum real allowance $D_*$ at slope $\opt$ over all decision trees satisfies
+\[
+ 2-\opt\ \le D_*\le\ 50-2\opt<47.2454 .
+\]
+The upper estimate uses a second computable rule. Requiring separate balance just on $1\le L<16$ and pricing only those lengths gives the finite optimum $12-8\opt$. It places no such lower bound on $D_*$.
+\end{theorem}
+
+\paragraph{Proof outline.}
+After padding, each run length contributes a signed polynomial. Fairness joins the two orientations analytically, while their parities forbid rationality. The capacity test of P\'olya explains the leading lower bound. At capacity one a boundary estimate exploits cancellation between different frequencies before applying a determinant argument. In the other direction we construct an analytic target with integral coefficients and prescribed parity. Alternating Bernoulli parameters localize its contour coefficients. A deterministic choice of Taylor coefficients controls every length at once. Exact integer corrections then turn these coefficients into decisions on words. Sections~\ref{geometry}--\ref{effect} prove Theorem~\ref{thm}. Section~\ref{groups} and Appendices~\ref{allow}--\ref{explicit} prove Theorem~\ref{other}.
+
+\section{The capacity equation and its certificates}\label{geometry}
+For a filled Jordan set $E$ the conformal map from the exterior disk to its exterior, fixing infinity with positive leading coefficient, has expansion $\Psi(z)=cz+O(1)$ with $c=\capc(E)$ \cite[Theorem 3.5]{saff}. We use monotonicity and homogeneity of capacity. Equivalently, for these sets both follow from this normalization and Schwarz's lemma. In particular, if $u_b:\Om_b\to\D$ is the normalized Riemann map fixing zero with positive derivative, then
+\[
+ c(b):=\capc(K_b)=u_b'(0)=1/r(\Om_b,0).
+\]
+Indeed the exterior map to the exterior disk is $1/u_b(1/t)$. Here $r$ denotes conformal radius.
+
+\subsection{Radial geometry}
+To justify the domains in this calculation, write $s=\rho e^{\ii\theta}$, $w=\sqrt{1-4s}$ with $\Re w\ge0$, and take $p=(1-w)/2$, $q=(1+w)/2$. Thus $x=|p|\le y=|q|$. Direct differentiation off the cut gives
+\[
+ \frac{d\log x}{d\log\rho}=\tfrac12+\tfrac12\Re(1/w)\ge\tfrac12,\qquad
+ \frac{dS}{d\log\rho}=\tfrac12(S-(y-x)\Re(1/w))\ge\tfrac12(S-1)\ge0 .
+\]
+Use $y-x\le|w|$. On the real ray beyond $1/4$ both moduli equal $\sqrt\rho$. Continuity handles the branch point. Hence $xS^b$ increases strictly from zero to infinity on every ray. Its level one gives the positive continuous radius of $\Om_b$. Joint continuity in $b,\theta$ follows by bracketing the unique radial root between two strict inequalities. On the boundary $S>1$ since $S=1$ would force $x\le1/2$ and $xS^b<1$. Thus the radius decreases strictly in $b$ and the radius of $K_b$ increases strictly by inversion. Both boundaries are Jordan curves.
+
+Uniform comparison of radii on the circle now gives continuity and strict increase of $c(b)$. Indeed nearby sets are squeezed between $(1\pm\epsilon)K_b$, and for $b'>b$ the minimum ratio of radii exceeds one. As $b\to\infty$ the closures $\overline{\Om_b}$ decrease to $[0,1/4]$. The two strict tests below suffice to locate the unique crossing.
+
+We will use a regular parametrization of the boundary. For $b>0$ let $H_b(p)=|p|S(p)^b$. Along a ray from zero, $S$ is nondecreasing by convexity and minimality at zero, so $H_b=1$ has positive radial derivative away from $p=1$. Its polar radius decreases strictly from angle zero to $\pi$, since at fixed positive radius $S$ increases strictly over that range. On this curve $|p|/S=|p|^{1+1/b}$. Thus the \emph{active arc} $|p|\le|q|$ is one closed interval of angles centered at $\pi$. It misses both foci, and extends as a regular real-analytic curve past its ends. Its image under $s$ traces $\partial\Om_b$ once, since among the two inverse roots only one has smaller modulus except at the common endpoint image. The derivative $1-2p$ never vanishes on the arc.
+
+\subsection{Two degree-64 tests}\label{tests}
+For a monic polynomial $P$ of degree $d$, composition with $\Psi$ and extraction of the leading Laurent coefficient give $\|P\|_E\ge c^d$. Conversely, if all zeros lie inside $E$, the function $z^d/P(\Psi(z))$ is regular on the exterior disk including infinity. The maximum principle gives $c^d\ge\min_{\partial E}|P|$. We use the first inequality at the lower parameter and the second at the upper parameter.
+
+The roots with rational real and imaginary parts in \texttt{capacity\_threshold\_pass.py} \cite{code} are listed as pairs of integers in millionths, including conjugates implicitly. For $b=h/k$, parametrize the active arc by $x=v^h$, $y=v^{-k}-v^h$. The endpoints solve $v^k(1+2v^h)=1$ and $2v^{k+h}=1$. With $a=(1+x^2-y^2)/2$ the boundary in the reciprocal plane is
+\[
+ t=\frac{a-2a^2+x^2\ \pm\ \ii(1-2a)\sqrt{x^2-a^2}}{x^2y^2}.
+\]
+These formulas follow from $\Re p=a$ and $xy=|s|$. The checker brackets the endpoint roots by exact powers, bisects intervals, and encloses each factor of $|P|^2$ by outward rounding on the grid $2^{-80}\Z$. At the physical endpoints the square-root input may be intersected with $[0,\infty)$. For the upper polynomial, solving $p(1-p)=1/t$ at each root gives strict $x^k(x+y)^h>1$ for the smaller modulus $x$, so all 64 zeros are interior. The resulting rational comparisons are
+\[
+\begin{array}{c|r|c|l}
+ b &\text{intervals}&\text{depth}& 2^{80}|P(t)|^2\quad(t\in\partial K_b)\\ \hline
+ 3773/10000 & 37\,440 &26& \le1208925169215994608519843<2^{80}\\
+ 3777/10000 & 50\,720 &27& \ge1208926576635241835073032>2^{80}.
+\end{array}
+\]
+This proves $0.3773<\bs<0.3777$. For orientation, the separate floating-point program \texttt{capacity\_threshold.py} solves a discretized logarithmic equilibrium equation. With 128, 256, 512 and 1024 nodes the estimated $\bs$ agrees to eight decimal places. None of the proofs uses the additional digits.
+
+\subsection{A convergent scalar approximation}\label{bergman}
+Let $P_{j,b}$ be the area-orthonormal polynomials on $\Om_b$ with positive leading coefficient. Then
+\[
+ H_n(b)=\pi\sum_{j=0}^n |P_{j,b}(0)|^2
+ =\pi\max_{0\ne Q,\ \deg Q\le n}
+ \frac{|Q(0)|^2}{\int_{\Om_b}|Q|^2\,dA}
+ \ \uparrow\ c(b)^2.
+\]
+The equality is finite-dimensional Cauchy--Schwarz. For the limit, the conformal change of variables to the disk, multiplying by the derivative of the inverse map, is an area-norm isometry. Evaluation at zero on the disk has squared norm $1/\pi$, giving the stated limit by the Bergman kernel formula \cite[Eq.~(2.4.7)]{pap}. Polynomials are dense here. First dilate the argument by a factor below one, using continuity of dilations in $L^2$ after extending the original function by zero. Then use Runge approximation on the closure.
+
+Each $H_n$ is continuous by continuity and positive definiteness of the moment matrix. It increases strictly by testing the maximizing polynomial of the larger domain on the smaller one. At zero even the limit is below one. As $b$ grows, $H_0(b)=\pi/|\Om_b|\to\infty$ by the decreasing intersection above. Thus $H_n(b_n)=1$ has a unique solution and $b_n\downarrow\bs$, possibly with ties. Indeed $b_n\ge\bs$ and each $b>\bs$ eventually has $H_n(b)>1$. This representation requires finite-dimensional root finding. It gives no convergence rate.
+
+\section{Universal lower bounds}\label{lower}
+Fix $b=\bs$ and drop the parameter from $H_b,D_{0,b},D_b,\Om_b,K_b$. A constant prefix cannot be terminal since its probability could exceed $1/2$ for some bias. At a fixed finite $L$ the two cylinders beginning with $0^L1$ or $1^L0$ are compact. Their open cover by stopping cylinders has a finite subcover. Thus $T(L)$ is finite even without an a priori deadline.
+
+We prove that no such rule can satisfy
+\begin{equation}\label{sharp:deadline}
+ T(L)\le (1+b)L-\lambda\log(L+1)+O(1),
+ \qquad \lambda\ge\frac{3}{4\log\smin}.
+\end{equation}
+It suffices to treat equality in the condition on $\lambda$. The key estimate uses cancellation between run lengths on the boundary. The arithmetic step only needs an integrable boundary limit after multiplication by a quadratic factor.
+
+\begin{lemma}\label{faber}
+Let $K$ be a filled Jordan set of capacity one containing zero in its interior, bounded by finitely many regular real-analytic arcs extending past their ends. Suppose the inversion $\Omega$ of its exterior, including zero, is star-shaped about zero with positive continuous radial function. Let $g(s)=\sum g_k s^k$ be holomorphic in $\Omega$ with all $g_k\in\Z$. For some $s_*\ne0$ put $h(s)=(1-s/s_*)^2g(s)$. If $h(\rho s)$ converges in $L^1(\partial\Omega,|ds|)$ as $\rho\uparrow1$, then $g\in\Q(s)$.
+\end{lemma}
+\begin{proof}
+There are monic polynomials $Q_j$ of degree $j$ uniformly bounded on $K$ by the bounded-rotation estimate for Faber polynomials \cite{faberorig,faber}. To recall the argument, let $\Phi$ be the exterior map onto the exterior disk, $\Phi(t)=t+O(1)$, and $\Psi=\Phi^{-1}$. Take $Q_j$ to be the polynomial part of $\Phi^j$. For $z$ interior to $K$, $R>1$ and $j\ge1$, Cauchy's formula gives
+\[
+ Q_j(z)=\frac{R^j}{\pi}\int_0^{2\pi}e^{\ii j\theta}\,d\arg(\Psi(Re^{\ii\theta})-z).
+\]
+Indeed the polynomial part is obtained by integrating $R^j e^{\ii j\theta}\,d\log(\Psi(Re^{\ii\theta})-z)/(2\pi\ii)$. The integral against the conjugate logarithmic differential vanishes by the negative Laurent expansion of $\log((\Psi(w)-z)/w)$. As $R\downarrow1$ the lifted arguments converge uniformly by the Jordan boundary theorem, so integration by parts gives the boundary formula. Their limiting variation is uniformly bounded in $z$. Split the arcs into finitely many straight or strictly convex graph pieces using analyticity and the curvature zeros. Almost every line through $z$ meets each piece at most twice. Counting angles modulo $\pi$ by change of variables on the monotonicity intervals bounds the variation per piece by $2\pi$. Continuity gives the same polynomial bound on $K$.
+
+Write $\mathcal L(t^k)=g_k$ and $H_n=(g_{j+k})_{0\le j,k<n}$. The monic basis $B_0=1$, $B_1=t$, $B_j=(t-1/s_*)^2Q_{j-2}$ for $j\ge2$ preserves the determinant in both slots. For $j\ge2$ the new entries are
+\[
+ \mathcal L(B_jB_k)=\frac1{2\pi\ii}\int_{\partial K} t^2 Q_{j-2}(t)B_k(t)\,h^*(1/t)\,\frac{dt}{t},
+\]
+where $h^*$ is the limit in the hypothesis. Indeed the moment of $t^m(t-1/s_*)^2$ equals $[s^{m+2}]h$. Extract coefficients first with $h(\rho/t)$, then pass to the limit, since inversion has bounded derivative in both directions along the boundary. All entries are uniformly bounded by this formula and symmetry, except for the fixed $2\times2$ corner, which is bounded directly.
+
+Approximate $h^*$ in boundary $L^1$ within $\epsilon$ by a nonzero polynomial $P$, since $h(\rho s)$ is analytic near $\overline\Omega$ for $0<\rho<1$ by the radial hypothesis and Runge approximation applies there. Keep the first two rows exact and substitute $P$ elsewhere. This gives bounded entries and rank at most $d=3+\deg P$, since the substituted rows depend only on $B_k\bmod t^{1+\deg P}$. Every order-$m$ minor of the error has modulus at most $(C\epsilon)^m$. Indeed its nonzero rows pair uniformly bounded polynomials against $(h^*-P)(1/t)\,dt/(2\pi\ii t)$ of total variation $O(\epsilon)$. In $L^2$ of that variation, absorb the phase and conjugation in one family and apply the Gram determinant inequality. Expanding by complementary minors gives
+\[
+ |\det H_n|\le C_P\sum_{a=0}^d\binom na^2(C\epsilon)^{n-a}\longrightarrow0
+ \qquad(C\epsilon<1).
+\]
+The determinants are integers, hence eventually vanish. Let $r$ be the last nonsingular size, allowing zero, and solve for monic $Q\in\Q[t]$ of degree $r$ with $\mathcal L(t^jQ)=0$ for $j<r$. If the first nonzero such moment has index $m\ge r$, use the basis $1,\ldots,t^{r-1},Q,tQ,\ldots,t^{m-r}Q$ in size $m+1$. The cross blocks vanish and the last block is zero before its nonzero constant antidiagonal, contradicting maximality. Thus $Q$ gives a recurrence.
+\end{proof}
+
+\paragraph{The two germs.}
+Under \eqref{sharp:deadline} pad each suffix after the first change to $R_L=\lfloor bL-\lambda\log(L+1)+C\rfloor$ for a common sufficiently large $C$. The zero-initial signed mass at level $L$ has the form
+\[
+ Z_L(p)=p^Lq\sum_{j=0}^{R_L} c_{Lj}\binom{R_L}j p^j q^{R_L-j},\qquad |c_{Lj}|\le1,
+\]
+where $c_{Lj}$ averages the signs of a Hamming class. The one-initial mass is $Y_L(q)$ with the same form and possibly different signs. Both series converge normally in their own variable on $D_0$ by $|Z_L|,|Y_L|\le |q|H^LS^{R_L-bL}$. Fairness glues $\sum Z_L(p)$ to $-\sum Y_L(q)$ on $D$ as a holomorphic $f(p)$, since the overlap is star-shaped about $1/2$ by convexity of $S$ and $\max(|p|,|q|)$. The functions
+\[
+ U(s)=f(p)+f(q),\qquad V(s)=\frac{f(p)-f(q)}{2p-1}
+\]
+are holomorphic on $\Omega$ by symmetry, including at the branch point. Their Taylor coefficients at zero are integral, since all signed counts $c_{Lj}\binom{R_L}j$ are integers and each local coefficient uses finitely many levels, the inverse germ satisfies $p_0=s+p_0^2$, and $2p_0-1$ is a unit.
+
+\paragraph{Boundary coordinates.}
+Write the active arc $H(p)=1$, $|p|\le|q|$ as $p=p_1(x)$ in increasing polar angle $x\in I$. It is regular analytic past its endpoints since the radial derivative of $H$ is positive. Its image $s_1(x)=s(p_1(x))$ traces $\partial\Omega$ once, with both endpoints at $s_*=\smin^2/4$. The radial description in Section~\ref{geometry} gives the required geometry, and $1-2p_1\ne0$ makes both $s_1$ and $1/s_1$ regular. For $\rho$ close to one from below, continue the root to $p=p_\rho(x)$ with $pq=\rho s_1(x)$, smoothly in $(\rho,x)$ on the closed parameter rectangle. It remains the smaller root in modulus since equality is possible only on the cut $s\ge1/4$, reached only at the endpoints. Put $\eta=1-\rho$. Uniformly,
+\[
+ H(p_\rho)\le\sqrt\rho,\qquad (\log H(p_\rho))'=O(\eta),
+\]
+where primes denote $x$ derivatives. The first bound follows by integrating the radial derivative inequality of Section~\ref{geometry}. The second follows by smoothness and $H(p_1)=1$.
+
+Set $a=|p|/S$, $\alpha=\arg p$, $\beta=\arg q$ using smooth lifts, and choose $\theta'=a\alpha'+(1-a)\beta'$. The phase $\phi=\alpha+b\theta$ has $\phi'\ge c>0$ uniformly. Indeed at $\rho=1$ write $p/q=m+\ii n$ and $A=1+ba-b(1-a)m\ge1-b$. Differentiating $H=1$ gives
+\[
+ (\log|p|)'=-b(1-a)n/A,\qquad
+ \phi'=A+b^2(1-a)^2n^2/A.
+\]
+The lower bound persists by smoothness. Also $(\log S)'=(1-a)n/A$ on this arc, nonzero at each end. Since $1=|p_1|S^b<S^{1+b}/2$ in the interior, for $\delta=\operatorname{dist}(x,\partial I)$ we have $\log S(p_\rho)\ge\log\smin+c\delta-C\eta$.
+
+\paragraph{Cancellation across lengths.}
+Write $W=(1-\rho s_1/s_*)^2$. For $R=R_L$, factor $WZ_L(p_\rho)=e^{\ii L\phi}A_L$ where
+\[
+ A_L=WqH^L S^{R-bL}e^{\ii(R-bL)\theta}
+ \sum_{j=0}^R c_{Lj}\binom Rj a^j(1-a)^{R-j}
+ e^{\ii(j\alpha+(R-j)\beta-R\theta)}.
+\]
+The sum has modulus at most one. Differentiating a summand multiplies it by
+$(j-Ra)(a'/(a(1-a))+\ii(\alpha'-\beta'))$.
+Since $a$ stays away from zero and one, the differentiated sum is $O(\sqrt L)$ by the binomial variance. For $N\le L<2N$, $N$ large, the preceding geometric bounds give
+\[
+ H^L S^{R-bL}\le C N^{-3/4}e^{-cN\eta-c\delta\log N},\qquad
+ |W|\le C(\delta+\eta)^2,\quad |W'|\le C(\delta+\eta).
+\]
+The logarithmic derivative of $qH^LS^{R-bL}e^{\ii(R-bL)\theta}$ is $O(1+N\eta+\log N)$. Absorbing $N\eta$ in the exponential and using $\log N=O(\sqrt N)$ yields
+\[
+ \|A_L\|_\infty+N^{-1/2}\|A_L'\|_\infty\le C B_N,
+ \qquad B_N=N^{-3/4}(\log N)^{-2}.
+\]
+The same estimates hold for $Y_L$. For $L\ne M$ in the block, one integration by parts against $e^{\ii(L-M)\phi}$, including the endpoint terms, bounds the absolute inner product of the weighted rows in $L^2(I)$ by $C B_N^2\sqrt N/|L-M|$, since $\phi''$ is uniformly bounded. Diagonal terms cost $O(B_N^2)$. Consequently
+\[
+ \left\|\sum_{N\le L<2N}WZ_L(p_\rho)\right\|_2
+ \le C B_N N^{3/4}\sqrt{\log N}=C(\log N)^{-3/2}.
+\]
+This is summable over dyadic $N$, uniformly as $\rho\uparrow1$. Every finite block converges uniformly in $x$. Since $f(p_\rho)=\sum Z_L(p_\rho)$ and $f(q_\rho)=-\sum Y_L(p_\rho)$ with $q_\rho=1-p_\rho$, and $2p_\rho-1$ stays away from zero, both $WU(\rho s_1)$ and $WV(\rho s_1)$ converge in boundary $L^2$, hence in $L^1$, since $|ds_1|=|s_1'|\,dx$ with bounded density.
+
+Lemma~\ref{faber} makes $U,V$ rational over $\Q$, hence also $f$. Yet reduction of the signs modulo two gives the unsigned orientation masses, so $f\equiv p$ at zero and $f\equiv1-p$ at one in local series. A jointly primitive integral representation $P/Q$ would force $P\equiv pQ\equiv(1-p)Q$ in $\mathbb F_2[p]$, making both polynomials even. This contradiction excludes \eqref{sharp:deadline}. \hfill$\square$
+
+\paragraph{The strictly subcritical case.}
+A smaller limsup would imply \eqref{sharp:deadline} by absorbing a finite prefix. There is also a shorter classical explanation of this part. For any bound $T(L)\le(1+b')L+O(1)$ with $0\le b'<\bs$, the same padding and gluing give a nonrational integer series among $U,V$ on $\Om_{b'}$. After inversion it extends holomorphically to $\mathbb C\setminus K_{b'}$. This domain is connected and $\capc(K_{b'})<1$. P\'olya's rationality criterion \cite{polya}, in the rational-integer case of \cite[Theorem~4.2]{hs}, gives a contradiction. At equality the strict criterion does not apply. Lemma~\ref{faber} uses the extra boundary information forced by a logarithmic saving.
+
+\section{The target and the contour}\label{targetsec}
+We now construct a single rule at $b=\bs$. The normalized conformal bijection $u:\Om\to\D$ fixes zero, satisfies $u'(0)=1$ and has real Taylor coefficients by conjugation symmetry. The coefficient one is crucial for the integer interpolation below. Our construction develops the contour method of \cite{prior}. A repeated factor there spreads normalized coefficients across all weights. Alternating two factors will give a Gaussian bound in the weight, allowing a logarithmic saving.
+
+Fix $N=16$ and put $s_-=-x_-(1+x_-)$. For real digits $e_N=1$, $|e_n|\le4$, consider
+\begin{align}
+ B(s)&=(1-s/s_-)^3,\qquad
+ F_0(s)= B(s)\sum_{n\ge N} e_n u(s)^n,\nonumber\\
+ F(s)&=(1-2s)^A F_0(s),\qquad
+ G(p)=\frac{F(s(p))}{p^N q}
+     =q^{N-1}\frac{F(s(p))}{s(p)^N}. \label{target}
+\end{align}
+The removable singularities are filled in. Thus $G$ is holomorphic on $D$, $G(0)=1$, $G(1)=0$. The zero in $B$ will be used for the logarithmic saving.
+
+Let $p_0(s)=s+p_0(s)^2$ be the inverse germ at zero, which has integer coefficients. We require
+\[
+ F_0\in\Z[[s]],\qquad F_0\equiv p_0(s)^N\pmod 2.
+\]
+At stage $n>N$ write $d_n$ for the degree-$n$ contribution of earlier digits. Approximate $d_n$ within $1/10$ by a rational, and let $J$ be a nearest integer of the prescribed parity to that rational. The two choices
+\begin{equation}
+ e_n=J-2-d_n\quad\text{or}\quad e_n=J+2-d_n
+ \label{digits}
+\end{equation}
+straddle zero and have modulus at most $3.1$. Each works because $B(s)u(s)^n=s^n+O(s^{n+1})$. Thus every such path gives $G\in\Z[[p]]$ with $G\equiv1/q\bmod 2$ at zero. The digits themselves may be nonintegral. Section~\ref{choose} selects the path.
+
+A single integer $A$ works for all paths so that $G'(0)<-16$ and $|G(p)|<1$ for $0<p\le1$. Indeed, before damping, the family is uniformly bounded with its derivatives on a fixed neighborhood of $[0,1]$ by compact convergence and removability. Increasing $A$ by one subtracts two from the derivative at zero. After fixing the derivative margin we have uniform control on neighborhoods of both endpoints. Further damping preserves those bounds and gives a strict uniform margin on the remaining compact interval.
+
+\subsection*{A reference curve and one fixed interior loop}
+Put $H(w)=|w|S(w)^b$. The polar curve $H=1$ is real analytic off $w=1$ and has positive radial derivative there, since $S$ is convex along each ray and minimal at the origin. On this curve, writing $r=|w|$ gives $S=r^{-1/b}\le\smax$, with equality only at $w=-x_-$. Indeed $S\le1+2r$ implies $r\ge x_-$. At the ends of the active arc $|w|\le |1-w|$, the two moduli are equal and $S=\smin$. On that arc $S\ge\smin$.
+
+Replace a short arc around angle zero by the polar graph
+\[
+ H(w)=1+\eta(\arg w),\qquad
+ \eta(x)=\eta_0(1-|x|/h)_+\quad(-\pi\le x\le\pi).
+\]
+Take $h,\eta_0>0$ sufficiently small. This bump lies compactly in $1-D_0$, with $S<\smax$, and includes the endpoints where it meets $H=1$. The resulting positively oriented loop $\Gamma$ encloses $[0,1]$. It avoids both foci and has
+\[
+ 1<\sigma:=\min_{\Gamma} S(w)\le S(w)\le\smax.
+\]
+The remaining arc $w=w(x)$, $x\in I=[h,2\pi-h]$, is analytic in the polar angle, with nonzero derivative. Its real-analytic functions $w(x)$ and $a(x)=|w(x)|/S(w(x))$ extend holomorphically to a strip around $I$. Choose a symmetric, continuous piecewise smooth cutoff $0\le\chi\le1$ equal to one around the active arc and zero near the ends. Its transitions are compactly in $1-D_0$. On the analytic arc replace $x$ by $x+\ii t\chi(x)$, retaining the fixed bump. This gives a Jordan loop $\Gamma_t$ for all small $t>0$. Indeed the analytic arc has an injective tubular parametrization in a sufficiently small strip by local injectivity and compactness. The displacement is inward to first order, and the arcs meeting the bump are unchanged. The loop lies in $D$ and encloses $[0,1]$. Its interior lies in $D$ since the two star-shaped orientation domains have a star-shaped intersection about $1/2$, hence simply connected union. All continued coefficients below use the holomorphic extension of $a(x)$ on the displaced part. No absolute values are recomputed there.
+
+\section{Alternating Bernoulli factors}
+For a fixed small rational $\delta>0$ set
+\[
+ a_\ell=a+(-1)^{\ell+1}\delta,\qquad
+ L_\ell(w,p)=(1-a_\ell)\frac{1-p}{1-w}+a_\ell\frac{p}{w},\qquad
+ P_m(w,p)=\prod_{\ell=1}^m L_\ell(w,p).
+\]
+On $\Gamma$, $a=|w|/S(w)$ stays uniformly inside $(0,1)$. Choose $\delta$ so this holds for $a_\ell$ too. Every $L_\ell(w,w)=1$. Moreover, for $\delta$ small, both linear factors have normalized Bernstein norm at most some $\rho<1$ on $\Gamma$ and on the fixed $\Gamma_{t_0}$ for a sufficiently small $t_0>0$. At $\delta=0$ on $\Gamma$ the norm is exactly $1/S(w)$. Here our convention is
+\[
+ [W]_{m,j}=\frac{c_j}{\binom mj},\qquad
+ \|W\|_m=\max_j |[W]_{m,j}|,\qquad
+ W(p)=\sum_{j=0}^m c_j p^j(1-p)^{m-j}.
+\]
+Multiplication at added degrees is submultiplicative for these norms by the binomial convolution identity. Degree elevation is multiplication by a power of $p+q$.
+
+\begin{lemma}[Localization]\label{local}
+There are $c,C>0$ independent of $m,j,w$ such that, for $w\in\Gamma$, $m\ge1$ and $0\le j\le m$,
+\[
+ |[P_m]_{m,j}|\le C S(w)^{-m}\exp\{-cm(j/m-a)^2\}.
+\]
+\end{lemma}
+\begin{proof}
+After division by $S^{-m}$ the left side is the ratio of the mass at $j$ of a sum of independent Bernoulli variables of parameters $a_\ell$ to the binomial mass with parameters $m,a$. This follows by expanding the product, since all terms at weight $j$ share the same complex denominator $w^j(1-w)^{m-j}$.
+
+Let $y=j/m$ be interior and tilt both laws by $z^{\text{sum}}$, where $z=y(1-a)/(a(1-y))$. The binomial becomes $\operatorname{Bin}(m,y)$. The original ratio is the tilted mass ratio times the ratio of the generating functions at $z$. Each pair in the latter ratio contributes exactly
+\[
+ \frac{(1-a+az)^2-\delta^2(z-1)^2}{(1-a+az)^2}
+ =1-\frac{\delta^2(y-a)^2}{a^2(1-a)^2}.
+\]
+An unpaired factor is uniformly bounded. The tilted parameters $v_\ell=a_\ell z/(1-a_\ell+a_\ell z)$ satisfy $v_\ell(1-v_\ell)\asymp y(1-y)$ uniformly. Fourier inversion and
+\[
+ |1-v+ve^{\ii t}|^2=1-4v(1-v)\sin^2(t/2)
+\]
+bound the tilted numerator by $C(1+my(1-y))^{-1/2}$. The denominator is at least $c(1+my(1-y))^{-1/2}$ because $j$ is a mode and Chebyshev's inequality puts at least three quarters of the mass within two standard deviations. For $j=0,m$ the tilted laws tend to the same point mass and the pair formula still applies. The product bound follows.
+\end{proof}
+
+\section{Contour rows and their square sums}
+Take $k_0=0$. For $i\ge1$ let $k_i$ be the floor of a rational approximation within $1/32$ to
+\[
+ bi-\kappa\log(1+i).
+\]
+Then $k_i-k_{i-1}\in\{0,1\}$ and $k_i\asymp i$ for large $i$. In fact $x_->1/2$ gives $\kappa<1/(4\log2)$, so the increments before approximation lie between $b-1/4$ and $b$. Fix a large integer $M$ and set $r_i=M+k_i$. On $\Gamma_{t_0}$ put
+\[
+ Y_0(w,p)=1,\qquad
+ Y_{i+1}(w,p)=(p/w)^{i+1}P_{r_i}(w,p).
+\]
+Define
+\begin{equation}
+ W_i(p)=\frac{1}{2\pi\ii}\int_{\Gamma_{t_0}}
+ G(w)\frac{Y_i(w,p)-Y_{i+1}(w,p)}
+                  {p^i(w-p)}\,dw. \label{row}
+\end{equation}
+The quotient is a polynomial in $p$ of degree at most $r_i$ by cancellation at $p=w$. Conjugation symmetry makes $W_i$ real. The same fixed loop is used for all rows, giving
+\begin{equation}
+ G(p)=\sum_{i\ge0}p^i W_i(p)\quad\text{as germs at zero}. \label{germ}
+\end{equation}
+Indeed the integrals telescope by Cauchy's formula, and the remainder is $O((|p|/\min|w|)^{i+1}(\rho S(p))^{r_i})$ near zero by $\|P_m\|_m\le\rho^m$ on that loop.
+
+For $i\ge1$, put $m=r_{i-1}$ and $d=r_i-m\in\{0,1\}$. The polynomial kernel in \eqref{row} factors as
+\begin{equation}
+ w^{-i}P_m(w,p) Q_i(w,p),\qquad
+ Q_i=\frac{1-(p/w)\prod_{\ell=m+1}^{m+d} L_\ell(w,p)}{w-p}.
+ \label{quotient}
+\end{equation}
+The degree-$d$ norm of $Q_i$ is uniformly bounded on $\Gamma$ and the narrow collar, since there are only the empty product and two possible linear factors and the foci are avoided. For $d=1$ the normalized product coefficient at $j$ is
+\[
+ \frac{m+1-j}{m+1}[P_m]_{m,j}[Q_i]_{1,0}
+ +\frac{j}{m+1}[P_m]_{m,j-1}[Q_i]_{1,1},
+\]
+omitting missing terms. Lemma~\ref{local} and the $O(1/m)$ change in the normalized index give
+\begin{equation}
+ |[w^{-i}P_m Q_i]_{r_i,j}|\le
+ C |w|^{-i} S(w)^{-m}\exp\{-cm(a-j/r_i)^2\}
+ \quad(w\in\Gamma). \label{profile}
+\end{equation}
+
+For each $n\ge N$ let $a_{ijn}$ be the response $[W_i]_{r_i,j}$ in \eqref{row} to the single mode $e_n=1$, with all other digits zero. These numbers are real. For fixed $i,j$ the series in $n$ converges absolutely for bounded digits since $\Gamma_{t_0}$ is compactly inside $D$. Each individual mode integral also equals its integral on $\Gamma$. To see this, deform the analytic arc in its parameter strip from $t_0$ to $t>0$. Every coefficient of the integrand, including the differential, is holomorphic in the intervening region, and the ends stay fixed. Then take $t\downarrow0$ for this mode. The map $u$ extends continuously by the Jordan boundary theorem, and all remaining factors are bounded for the fixed indices. We never require a boundary sum of the full infinite digit series.
+
+\begin{lemma}[Boundary square integral]\label{hardy}
+For any polynomial $f(z)=\sum c_n z^n$,
+\[
+ \int_{\Gamma}|f(u(s(w)))|^2\,|dw|\le C\sum |c_n|^2.
+\]
+\end{lemma}
+\begin{proof}
+On the bump the image stays compactly inside $\D$, so the bound follows by Cauchy--Schwarz. On the analytic arc extend the interval $I$ slightly to an interval $(l,r)$ where the parametrization $w(x)$ for $H=1$ remains regular. A narrow upper strip maps by $w$ into $D_0$ because the inward normal points inside. Thus $v(z)=u(s(w(z)))$ is holomorphic there with values in $\D$. Let $h(z)$ be the Poisson integral of $|f|^2$ on the unit circle composed with $v(z)$. It is a nonnegative harmonic majorant of $|f(v(z))|^2$ and is continuous up to the bottom.
+
+For clarity put $k=\pi/(r-l)$ and $U(y)=\int_l^r h(x+\ii y)\sin(k(x-l))\,dx$. Two integrations by parts give
+\[
+ U''-k^2U=-k\{h(l+\ii y)+h(r+\ii y)\}\le0.
+\]
+Take the strip slightly wider horizontally if needed. Compare on $[0,2h_0]$ with $U(0)\sinh(k(2h_0-y))/\sinh(2kh_0)$ for small fixed $h_0>0$. The minimum principle gives $U(0)\le 2\cosh(kh_0)U(h_0)$. On the line at $h_0$ the Poisson kernel is uniformly bounded, hence $U(h_0)\le C\sum |c_n|^2$. The sine is bounded below by a positive constant on $I$, and $|w'|$ is bounded there.
+\end{proof}
+
+\begin{lemma}[Uniform square sums]\label{energy}
+For $M$ sufficiently large, all $i\ge1$ and all $0\le j\le r_i$,
+\begin{equation}
+ \sum_{n\ge N}|a_{ijn}|^2\le
+ C\sigma^{-2M}\bigl(\log(i+2)\bigr)^{-5/2}. \label{energybound}
+\end{equation}
+All constants in this estimate are independent of $M,i,j$.
+\end{lemma}
+\begin{proof}
+Apply the mode identity on $\Gamma$ to a finite linear combination, then use Cauchy--Schwarz, Lemma~\ref{hardy} and duality in the coefficients. The factors $(1-2s)^A/(w^N(1-w))$ are uniformly bounded on the loop. By \eqref{profile} and $m=M+bi-\kappa\log(1+i)+O(1)$, it suffices after removing $C\sigma^{-2M}$ to bound
+\begin{equation}
+ \int_\Gamma |B(s(w))|^2 H(w)^{-2i}
+ (1+i)^{2\kappa\log S(w)} e^{-cm(a-j/r_i)^2}\,|dw|.
+ \label{energyint}
+\end{equation}
+On the bump, $H=1+\eta$ with a tent of fixed height. The length density is bounded and the integral of $H^{-2i}$ is $O((1+i)^{-1})$ by direct integration. Since $2\kappa\log\smax=1/2$, the contribution is $O((1+i)^{-1/2})$.
+
+On the analytic arc write $w=R(x)e^{\ii x}$. Then $a=R^{1+1/b}$. Implicit differentiation of $H=1$ gives
+\[
+ R'(x)=-\frac{bR(x)^2 S(w)^{b-1}\sin x}
+                 {|1-w|\ \partial_R H(Re^{\ii x})}.
+\]
+Thus on each half of $I$ the function $a$ is monotone, $|a'|\asymp |x-\pi|$, and $\log(\smax/S(w))\ge c|x-\pi|^2$. The last inequality follows from $S=R^{-1/b}$ and the nondegenerate minimum of $R$ at $\pi$. Write $v=|x-\pi|$. Since $s(w(\pi))=s_-$, we have $|B(s(w))|^2\le C v^6$. Consequently
+\[
+ |B(s(w))|^2(1+i)^{2\kappa\log S(w)}
+ \le C(1+i)^{1/2}|a'|\,
+                 \underbrace{v^5 e^{-c v^2\log(1+i)}}_{\le C(\log(i+2))^{-5/2}} .
+\]
+Changing variables from $x$ to $a$ on each half of the arc bounds the remaining Gaussian integral by $C m^{-1/2}$. Since $m\ge c(1+i)$ this proves \eqref{energybound}.
+\end{proof}
+
+\section{One deterministic choice of all digits}\label{choose}
+The estimates so far apply to the responses of single modes. We must choose the same digits for all rows. Use the two alternatives in \eqref{digits}. They admit convex weights of mean zero. For every real $t$ the weighted average satisfies
+\[
+ \mathbb E e^{t e_n}\le\cosh(4t)\le e^{8t^2}.
+\]
+The first inequality is the secant bound for the exponential on $[-4,4]$. This use of weights proves that one of two choices works. The rule never samples these weights.
+
+Put $\tau_i=M\log(i+2)$. For a prefix through $n$ write
+\[
+ X_{ij,n}=\sum_{N<h\le n}e_h a_{ijh},\qquad
+ V_{ij,n}=\sum_{N<h\le n}a_{ijh}^2.
+\]
+Consider the nonnegative potential
+\[
+ \mathcal P_n=
+ \sum_{i\ge1}(i+1)^{-3}\sum_{j=0}^{r_i}
+       e^{-8\tau_i^2 V_{ij,n}}\cosh(\tau_i X_{ij,n}).
+\]
+We have $\mathcal P_N\le C(M+1)$ since $r_i\le M+i$. The mean of the two child potentials with the above convex weights is at most the parent, by applying the exponential inequality termwise to both signs of the argument. At each step evaluate both child potentials within $2^{-n-2}$ and take the smaller computed value, breaking ties by a fixed convention. The total increase is bounded by an absolute constant. These evaluations are effective. For every finite prefix,
+\[
+ |\tau_i X_{ij,n}|\le4\sqrt n\,\tau_i\sqrt{V_{ij,n}},
+ \qquad
+ e^{-8\tau_i^2 V_{ij,n}}\cosh(\tau_i X_{ij,n})\le e^{n/2}.
+\]
+The omitted row tail therefore has a computable majorant from $\sum_{i>I}(M+i+1)/(i+1)^3$. Each retained mode integral uses only the fixed interior loop. More details on effectivity appear in Section~\ref{effect}.
+
+Each summand is bounded by the full potential. Using $\cosh t\ge e^{|t|}/2$ and Lemma~\ref{energy}, we obtain
+\[
+ |X_{ij,n}|\le
+ \frac{\log(2C(M+1))+3\log(i+1)}{\tau_i}
+   +8\tau_i V_{ij,n}
+ \le C'\left(\frac{\log(M+2)}{M}+M\sigma^{-2M}\right).
+\]
+For fixed $i,j$ take $n\to\infty$ by the absolute convergence on $\Gamma_{t_0}$. The omitted first digit contributes at most $C\sigma^{-M}$ by \eqref{energybound}. Choosing $M$ large now gives
+\begin{equation}
+ \sup_{i\ge1}\|W_i\|_{r_i}<1/8. \label{slack}
+\end{equation}
+
+\section{Exact integer sign counts}\label{roundsec}
+\subsection*{The initial row and degree elevation}
+Here $W_0(0)=1$. By Cauchy's formula, $G-W_0$ on a neighborhood of $[0,1]$ is the integral in \eqref{row} with numerator $(p/w)P_M(w,p)$ in place of the difference there. Since $|P_M(w,p)|\le(\rho S(p))^M$ on $\Gamma_{t_0}$, this tends uniformly to zero on a fixed smaller neighborhood. The bound is uniform in all digit paths by \eqref{target}. Derivatives converge there as well after a further small shrink. Thus for the same sufficiently large $M$,
+\[
+ W_0'(0)<-12,\qquad |W_0(1)|<1/8,\qquad
+ |W_0(p)|<1\quad(0<p\le1).
+\]
+The last assertion uses the uniform derivative margin near zero and compactness away from zero.
+
+Elevate $W_i$ to degree $R_i=R+k_i$, where $R\ge M$ is large, and denote its unnormalized coefficients by $u_{ij}$. The notation $u_{ij}$ refers only to this array. For every interior index $0<j<R_i$ we can arrange
+\begin{equation}
+ |u_{ij}|<\binom{R_i}j-8. \label{room}
+\end{equation}
+For positive rows this follows directly from \eqref{slack}. For $W_0=\sum_h b_h p^h$, the normalized elevated coefficient is $\sum_h b_h(j)_h/(R)_h$ using falling factorials. This differs from $W_0(j/R)$ by $O(1/R)$ uniformly. Near zero it equals $1+W_0'(0)j/R+O((j/R)^2)$, since for $h\ge2$ the falling-factorial ratios are at most $(j/R)^h$. Thus at small positive $j/R$ the normalized coefficient is positive and at most $1-10j/R$. Use $\binom Rj\ge R$ and the strict compact margin elsewhere. At the boundaries $u_{00}=1$ and all other boundary entries have modulus $<1/8$.
+
+\subsection*{Rounding without disturbing the identity}
+Put $v_{ij}=p^{i+j}q^{R_i-j}$, so \eqref{germ} is $G=\sum_{i,j}u_{ij}v_{ij}$. Start with the integral array $\binom{R_i}j$ representing $\sum_i p^i=1/q$. Since $G\equiv1/q\bmod 2$, correct the discrepancy in ascending powers of $p$ by adding even integers to entries $(i,0)$, using $v_{i0}=p^i+O(p^{i+1})$. Denote this exact formal array by $c$. It has the required parities, and $c_{00}=1$.
+
+For $1\le j\le R_i$ define $K_{ij}$ to be the array with a $1$ at $(i,j)$ and the negatives of the indicated multiplicities at its children in the identity
+\[
+ v_{ij}=\sum_{h=0}^{d_i}\binom{d_i}{h} v_{i+1,j-1+h},
+ \qquad d_i=1+R_{i+1}-R_i\in\{1,2\}.
+\]
+This is multiplication by $(p+q)^{d_i}$. Row-by-row elimination gives
+\[
+ c-u=\sum_{i\ge0}\sum_{j=1}^{R_i}\gamma_{ij}K_{ij}.
+\]
+Indeed, once earlier rows vanish, the remaining lower entry in row $i$ vanishes by the coefficient of $p^i$. Eliminate the other entries by subtracting their multiples of $K_{ij}$. Each coordinate and formal power sees only finitely many terms.
+
+Replace $\gamma_{ij}$ by $\Delta_{ij}\in\gamma_{ij}+2\Z$ as follows. Where a real quantity is rounded, use a rational approximation within $1/100$.
+\begin{itemize}
+\item For $j=1$, choose $u_{i+1,0}-\Delta_{i,1}$ to be the sign nearest the approximation to $u_{i+1,0}$. This is possible because $u_{i+1,0}-\gamma_{i,1}=c_{i+1,0}$ is odd.
+\item For $j=R_i$, put $t=u_{i,R_i}-\Delta_{i-1,R_{i-1}}$, taking the predecessor as zero initially. Choose $t+\Delta_{i,R_i}$ to be the sign nearest the approximation to $t$. Here $t+\gamma_{i,R_i}$ differs from the odd integer $c_{i,R_i}$ by an even integer.
+\item Elsewhere subtract the nearest even integer to the approximation to $\gamma_{ij}$.
+\end{itemize}
+The first two sites are distinct. Every residual has modulus $\le1.1$. Indeed the lower choice uses $|u_{i+1,0}|<1/8$, and in the upper choice induction gives $|t|\le1/8+1.1$, with a possible wrong sign only if $|t|\le1/100$. Thus
+\[
+ z=u+\sum\Delta_{ij}K_{ij}=c+\sum(\Delta_{ij}-\gamma_{ij})K_{ij}
+\]
+is an integral array of the prescribed parity. Each interior perturbation is at most $1.1(1+2^2)=5.5$. The boundary entries are signs. By \eqref{room} we have $|z_{ij}|\le\binom{R_i}j$ everywhere, with the identical formal target $G$.
+
+\subsection*{The rule}
+If the first $N$ symbols are nonconstant, split the words within each Hamming weight equally by lexicographic order. The relevant binomial coefficients are even by $(1+X)^{16}\equiv1+X^{16}\bmod2$. Otherwise wait for the first change. For $L=N+i$ and initial symbol zero, read exactly $R_i$ additional symbols after the change. Among the words with $j$ zeros give the first $(\binom{R_i}j+z_{ij})/2$ in lexicographic order the positive sign. Use the negative sign for the others. For initial symbol one, complement the entire word and reverse the output sign.
+
+For $p$ in a compact subset of $D_0$ the realized series is normally convergent by the majorant $\sum_i |p|^i S(p)^{R_i}$, since $R_i\le bi+O(1)$. Its germ equals $G$, hence equality holds on $D_0$. At real bias the zero-initial tail has signed mass $p^NqG(p)=F(pq)$. The other orientation contributes $-F(qp)$, so exact fairness holds. Every nonconstant input terminates and
+\[
+ T(N+i)= N+i+1+R+k_i
+       = (1+b)(N+i)-\kappa\log(N+i+1)+O(1).
+\]
+The startup range is finite. This proves the read bound and the asserted limit. The order of the choices matters. Fix the damping exponent uniformly over paths, then $M$, then the digit path, then $R$ for that path.
+
+\section{Computability}\label{effect}
+Use a fixed deterministic approximation algorithm at each requested precision, with ties always settled by the first alternative in a fixed ordering. Repeated requests thus reconstruct the very same digits, degrees and integer shifts. We detail why this needs no oracle. The finitely many sufficiently large integers and sufficiently small rational contour parameters can be fixed in the program. This is an existence proof without quantitative estimates for their practical sizes.
+\begin{enumerate}
+\item The root $b$ is computable. For a nonnegative rational parameter $a$, enumerate real rational-coefficient polynomials fixing zero with derivative greater than one. Test in parallel for a polynomial mapping $\overline{\D}$ into $\Om_a$, and for one mapping $\overline{\Om_a}$ into $\D$. By Schwarz's lemma these certify $c(a)<1$ and $c(a)>1$, respectively. Conversely, below the crossing approximate $u_a^{-1}(rz)$ by Taylor polynomials, and above it approximate $u_a(rs)$ on $\overline{\Om_a}$ by Runge's theorem, in each case taking $r<1$ sufficiently near one. The radial geometry gives compact inclusion. Cauchy's estimate controls the derivative and strict margins allow symmetrization, subtraction of the constant term and rational approximation. At rational $a$ both containment tests are real algebraic decisions by quantifier elimination \cite{tarski}. Dovetail all rational parameters, so no equality decision is needed. This produces arbitrarily narrow brackets. The negative endpoint, the logarithms and the rational approximations defining the degree profile are therefore computable.
+\item For completeness let $\psi=u^{-1}$. For rational $\epsilon\in(0,1)$ enumerate real rational-coefficient polynomials $V$ fixing zero with $V'(0)>1-\epsilon$ whose closed disk image lies in $\Omega_{b'}$ for some certified rational $b'>b$. Such maps exist by approximating $\psi(rz)$ with $r<1$ near one and using strict compact inclusion. For $g=u\circ V$, Schwarz's lemma and Parseval give $\sum_{k\ge2}|g_k|^2\le2\epsilon$. Hence on $|z|\le r<1$,
+\[
+ |g(z)-z|\le\epsilon r+\sqrt{2\epsilon}\,r^2/\sqrt{1-r^2}.
+\]
+Since $|\psi|\le2$ (the smaller root has modulus below one), Schwarz's lemma gives $|g(z)|\le r$ and Cauchy's estimate gives $|V(z)-\psi(z)|\le2|g(z)-z|/(1-r)$. Formal inversion computes the coefficients of $u$. For an interior value $s$, search in parallel for rational disks of arbitrarily small diameter in $\D$ on whose boundaries $\psi(z)-s$ is certified nonzero with winding number one. This computes $u(s)$ and works locally uniformly by the same strict tests.
+\item The real polar radius is computable by monotonicity. Its extension on the analytic arc is obtained from
+\[
+ R(R+\sqrt{1-2R\cos x+R^2})^b=1
+\]
+using the positive real branches and nonzero radial derivative. A finite cover by overlapping implicit-function disks on a narrow strip suffices. On each disk one can isolate the simple root by a small circle and compute it by the argument principle. The continued $a$ is $R^{1+1/b}$. Choose piecewise linear symmetric cutoffs with computable breakpoints. Thus each mode integral on the fixed loop can be evaluated to any accuracy by quadrature with refining enclosures. The loop image under $u\circ s$ lies in a computably smaller disk by compactness and strict testing, giving a geometric mode tail for each fixed row.
+\item The prefix potential has the effective tail already proved. Each selected Taylor coefficient of $F_0$ is the known integer $J\pm2$, so the formal array $c$ uses exact integer data. For a lower boundary sign $s_0$ the even shift is $c_{i+1,0}-s_0$. At an upper boundary with chosen sign $s_1$ it is $s_1-c_{i,R_i}$ plus the preceding upper shift. Interior shifts use the indicated rational rounding. Hence a finite input with finite $L$ requires only finitely many terminating approximations, with no exact real comparison.
+\end{enumerate}
+
+This completes the proof of Theorem~\ref{thm}.
+
+\section{Why finite groups cost more}\label{groups}
+Suppose that on each of a collection of nonempty finite sets $A$ of lengths the signed output mass vanishes identically in the bias, and that $\min A$ is unbounded. This includes any partition into finite groups, however large or irregular. Define $\beta$ by $\capc(\overline{\Om_\beta})=1$. With $b_0$ from Section~\ref{bergman} we claim
+\[
+ \limsup_{L\to\infty} T(L)/L\ \ge 1+\beta\ \ge 1+b_0>13/9 .
+\]
+Here we take capacity in the original $s$-plane. As in Section~\ref{geometry}, radial comparison makes this capacity continuous and strictly decreasing. It is eventually below one since the closures decrease to $[0,1/4]$. P\'olya's area inequality $\capc(\overline{\Om_a})^2\ge|\Om_a|/\pi$ \cite{area} gives $\beta\ge b_0$ once $b_0>4/9$ is proved. One can also see the inequality by integrating $\bar z\,dz/(2\ii)$ along the image of $|w|=R>1$ under the exterior map $cw+c_0+\sum_{k\ge1}c_k w^{-k}$. The enclosed area is $\pi(c^2R^2-\sum k|c_k|^2 R^{-2k})$, and it bounds $|\Om_a|$ from above as $R\downarrow1$.
+
+For a finite group $A$, let $J_A(p)$ be its signed zero-initial mass, an integer polynomial by padding. Then $J_A(p)\equiv(1-p)\sum_{L\in A}p^L\bmod 2$ and its indicated lowest coefficient is odd. By symmetry in the roots of $X^2-X+s$, the product $P_A(s)=J_A(p)J_A(1-p)$ is a nonzero integer polynomial in $s$. Suppose $T(L)\le(1+a)L+O(1)$ for $0\le a<\beta$. A small contraction $E$ of $\overline{\Om_a}$ about zero lies in $\Om_a$ and has capacity greater than one. On its compact preimage put $\rho=\max\min(|p|,|q|)S^a<1$. Separate fairness is a polynomial identity. Thus $J_A$ also equals the negative of the one-initial mass. Using the smaller orientation at each argument gives
+\[
+ \|P_A\|_E\le\left(C_E\sum_{L\ge\min A}\rho^L\right)^2\longrightarrow0
+\]
+along a subsequence. This contradicts the leading-coefficient bound of Section~\ref{tests}, since the leading coefficient has modulus at least one. Any smaller limsup would give such an affine deadline.
+
+\paragraph{An integer area certificate.}
+For $s=re^{\ii\theta}$ write $x\le y$ for the root moduli. Then
+\[
+ xy=r,\qquad A=x^2+y^2=(1+|1-4s|)/2,\qquad
+ x=(\sqrt{A+2r}-\sqrt{A-2r})/2.
+\]
+At fixed $r$, $A$ increases with $\theta$ in the upper half-plane, so $x$ decreases. Membership in $\Om_{4/9}$ is equivalent to $x^5(x^2+r)^4<1$. The radial result of Section~\ref{geometry} therefore reduces sector containment to the outer corner of smallest angle. The program \texttt{check\_finite\_group\_gap.py} \cite{code} checks this inequality on $N=1024$ equal angular sectors of the upper half-plane with radii $R_j/M$, $M=10^{10}$. Integer square roots and half-angle identities enclose the cosines. Upper bounds for the cosines give lower bounds for $A$, strengthened to at least $2r$. Rounding the first radical up and the second down bounds $x$ from above. Reflecting the sectors gives
+\[
+ \frac{|\Om_{4/9}|}{\pi}\ge
+ \frac{\sum_jR_j^2}{NM^2}=
+ \frac{102441874513137475219785}{102400000000000000000000}>1 .
+\]
+This proves the claim. In particular a rule attaining the unrestricted optimum cannot balance every group of a finite-group partition separately.
+
+\section{The remaining uniform question}\label{uniform}
+Theorem~\ref{thm} permits a finite additive constant. The different deadline $T(L)\le\lceil cL\rceil$ has to hold at \emph{every} length. Let $C_{\rm zero}$ be its infimum over decision trees. We have $\opt\le C_{\rm zero}\le317/200$ by Theorem~\ref{thm} and \cite{grouped}. The conjecture that $3/2$ is optimal and attained remains open. In particular,
+\[
+ C_{\rm zero}=\opt\quad\Longleftrightarrow\quad D_*\le1.
+\]
+Indeed if $D_*\le1$ then $T(L)\le\opt L+1$ implies $T(L)\le\lceil cL\rceil$ for every $c>\opt$. In the reverse direction take a sequence of feasible coefficients tending to $\opt$. At each fixed $L$ the integer deadlines are eventually at most $\lfloor\opt L+1\rfloor$. The diagonal argument in Appendix~\ref{allow} gives the claimed tree. This equivalence concerns infima and makes no assumption about irrationality of $\opt$. With no rounding at all, $T(L)\le cL$ forces $c\ge2$ at $L=1$.
+
+\appendix
+\section{The additive allowance and finite reductions}\label{allow}
+In the appendices write $C=\opt=1+b$, $b=\bs$. For clarity use $\mathcal D=D_{0,b}\cup(1-D_{0,b})$ for the analytic domain, reserving $D$ for a real allowance. Define
+\[
+ D_*=\inf_{\mathcal A}\sup_{L\ge1}(T_{\mathcal A}(L)-CL).
+\]
+The deadline at allowance $D$ is $\lfloor CL+D\rfloor$. Using the numerical estimate for $C$, our endpoints $2-C$ and $50-2C$ are about $0.62247537$ and $47.24495074$. The exact values of these bounds are the expressions in $C$.
+
+\subsection{Compactness and a finite hierarchy}
+An output on a constant prefix is impossible because its probability could approach one. Consequently $T(1)\ge2$ and $D_*\ge 2-C$. The candidate at this lower endpoint has the exact deadline
+\[
+ t_L=L+1+\lfloor b(L-1)\rfloor .
+\]
+
+For a fixed $L$ and bounded deadline one can pad all early stops. For all rules in the sequence below use a common horizon at each length, recording the actual maximum length as well as the padded decisions. Preserve the condition that a decision is constant over all extensions past that actual length. Consider a sequence of feasible allowances decreasing to the infimum. By a diagonal subsequence the finite decisions stabilize for each $L$. At a fixed bias the unassigned probability for $L\ge n$ equals $p^n+(1-p)^n$. It tends to zero, so fairness passes to the limit. Integer deadlines converge from above to the permitted deadline at the infimum. This proves attainment for unrestricted decision trees. Compactness alone need not select a computable tree.
+
+Here is a finite characterization of the same quantity. For each $n\ge2$ minimize the maximum of $T(L)-CL$ over $L<n$, using decision trees with $T(L)\le 2L+48$ and padding to compute their masses. If $P_n(p)$ is the heads mass on $L<n$, require
+\[
+ \tfrac12-p^n-(1-p)^n\le P_n(p)\le\tfrac12
+\]
+at all rational $p\in(0,1)$ of denominator at most $n$. Write $d_n$ for this finite minimum. The upper bound in Appendix~\ref{explicit} makes these sets nonempty and gives $d_n<48$. The cap $2L+48$ thus excludes no better tree. Each $d_n$ is a computable real, by finite minima and maxima and rational feasibility tests. This formulation avoids testing equality of $CL+48$ to an integer. Restriction to a shorter prefix preserves its inequalities, so $d_n$ increases weakly. The same diagonal argument, first at rational biases and then by continuity on compact subintervals, gives $D_*=\lim_n d_n$. A single feasible truncation gives no infinite extension theorem.
+
+\subsection{Exact finite calculations}
+
+\subsection*{Normalization at length eight}
+
+We show that feasibility at $D=2-C$ is equivalent to a separately fair tail on $L\ge8$ with at most $\lfloor b(L-1)\rfloor$ tosses after the change. The equivalence holds for computable rules as well. Assume a rule at $D=2-C$. The first three deadlines are $2,3,4$. At each of these lengths both orientations must have opposite signs. Indeed, at $p=1/2$ a row of length $L$ has mass $2^{-L}$, equal to the whole remaining mass. Once the earlier rows cancel at $1/2$, agreeing signs would force every later decision to be the opposite sign. Each finite stopping cylinder has positive fair-coin probability. Such a constant tail is impossible as $p\to1$.
+
+Write $q=1-p$. Row 1 cancels identically. The signed polynomials for rows 2 and 3 each equal $\pm pq(p-q)$. If the two signs agreed, their joint derivative at $p=1/2$ would be $\pm1$. For every $L\ge4$ all words padded to the prescribed deadline have a strict majority of their first symbol. Hence at $1/2$ the derivative of each zero-initial cylinder mass is strictly positive and that of each one-initial mass strictly negative. Differentiation term by term is justified by geometric convergence on a complex neighborhood of $1/2$. The sum of all absolute derivatives on the tail is the derivative of $p^4-q^4$ at $1/2$, exactly one. Attaining this bound in the required direction forces every sign on the tail, leaving total signed mass equal up to sign to
+\[
+ 2pq(p-q)-(p^4-q^4)=-(p-q)^3.
+\]
+
+This cannot vanish identically. Thus $L<4$ must balance separately.
+
+The checker \texttt{critical\_startup\_eight.py} \cite{code} now applies exact linear tests to the signed prefix polynomial divided by $2pq$ in $x=2p-1$. For a weight with $j$ symbols like the initial symbol in $r$ suffix tosses, use
+\[
+ p^{L-1+j}q^{r-j}
+ =2^{-(L-1+r)}(1+x)^{L-1+j}(1-x)^{r-j}.
+\]
+
+The reflected orientation changes $x$ to $-x$. If the two positive counts are $i,h$ in classes of size $c$, the even and odd multipliers are $i+h-c$ and $i-h$. The sum of their absolute values is at most $c$. Thus for a test vector $d$ on coefficients $0,\ldots,17$ and a single displayed monomial with coefficient vector $v$, this pair of classes contributes at most
+\[
+ c\max\left(\left|\sum_{j\ {\rm even}}d_jv_j\right|,
+             \left|\sum_{j\ {\rm odd}}d_jv_j\right|\right)
+\]
+in absolute value. The checker retains a prefix only if each tested absolute projection is at most the corresponding sum of future bounds. It allows arbitrary future rows through length 120 padded using the upper parameter $0.3777$. Beyond 120 the bound on coefficient $j$ is $2^{1-L}(2L)^j/j!$ at length $L$. Summing three times its first term suffices since the ratio is below $2/3$. Thus a discarded polynomial cannot be completed even by the infinite tail.
+
+The counts of surviving signed prefix polynomials at lengths 4 through 8 are respectively $2,4,4,23,24$. All 24 are realizable using just the row at 8. Equality of the tested coefficients is full polynomial equality here since the degree is at most 9. Thus in any putative solution one may replace the prefix through 8 by a separately fair $L<8$ and a modified row at 8, leaving every decision for $L\ge9$ unchanged.
+
+For the reverse implication a separately balanced startup for $L=1,\ldots,7$ uses deadlines $2,3,4,6,7,8,8$. The zero-initial counts, listed by number of additional zeros, are
+\[
+ (0),\ (0),\ (1),\ (0,1),\ (1,0),\ (0,0),\ (1).
+\]
+
+Complement the input and reverse signs for the other orientation. The checker \texttt{check\_allowance.py} verifies this list by padding to horizon 8.
+
+\subsection*{Separately balancing all lengths below sixteen}
+
+The checker \texttt{d16\_proof.py} proves the exact finite optimum. For $D=4-8b$ the real deadline is $L+4+(L-8)b$. Checking both ends of the bracket gives the following result. For any $D<4-8b$ the following deadlines dominate the allowed deadlines for $L=1,\ldots,15$ throughout the certified bracket.
+\[
+ (2,3,5,6,7,9,10,11,13,14,16,17,18,20,21).
+\]
+
+Pad to horizon 21. For each orientation and suffix weight $j$ of a row with $r$ suffix bits, every signed count of the correct parity from $-\binom rj$ to $+\binom rj$ is available. Retain the vector of accumulated signed counts in each horizon-21 Hamming class. A state can be removed if any component exceeds in absolute value the number of unassigned words in that class. Exact balance requires every component to vanish by linear independence of the Bernstein basis. The search reaches only 762 simultaneous states and is empty after the 52nd class is processed. This is an exhaustive negative certificate.
+
+At equality the allowed deadline for length 8 increases to 12. For reproducibility, the positive counts for the zero-initial orientation, by additional zero count as above, are
+\begin{align*}
+ &(0),\ (0),\ (0,1),\ (1,1),\ (0,1),\ (1,0,0),\ (1,0,0),\ (1,0,1,1),\\
+ &(0,1,3,1),\ (0,3,0,1),\ (1,0,0,0,0),\ (0,0,0,0),\ (0,0,0),\ (1,0),\ (1).
+\end{align*}
+A tuple of size $r+1$ specifies $r$ suffix tosses. Complement and reverse the sign for the other orientation. The checker verifies every coefficient at horizon 16, proving sharpness. Thus an unrestricted solution with $D<4-8b$ must have a nonzero imbalance on $L<16$ canceled by the tail.
+
+\section{An explicit critical rule}\label{explicit}
+We now prove the upper bound on $D_*$ using a second rule. We omit the negative logarithmic correction and specialize Sections~\ref{targetsec}--\ref{effect}, with an explicit contour and a separate estimate for the first row. Constants written as terminating decimals are exact rational bounds.
+
+\subsection*{Parameters, target and loop}
+
+Write $s(w)=w(1-w)$, $S=|w|+|1-w|$, $H(w)=|w|S^b$. The critical domain $\Omega$ is the image under $s$ of $D_0\cup(1-D_0)$, where $D_0=\{H<1\}$. Its Riemann map $u:\Omega\to\mathbb D$ has $u(0)=0$ and $u'(0)=1$. Take
+\[
+ N=2,\quad A=5,\quad B=1,\quad M=R=47,\quad\delta=0.003.
+\]
+
+Let $k_0=0$. For $i\ge1$ floor a rational lower approximation to $bi$ with error below $0.01$ to get $k_i$. Then $bi-1.01<k_i\le bi$ and $k_i-k_{i-1}\in\{0,1\}$. Put $r_i=M+k_i$. The target is
+\[
+ F_0(s)=\sum_{n\ge2} e_n u(s)^n,\qquad
+ F(s)=(1-2s)^5F_0(s),\qquad
+ G(p)=F(pq)/(p^2q),\qquad e_2=1.
+\]
+
+Require $F_0\in\mathbb Z[[s]]$ with $F_0\equiv p_0(s)^2\bmod2$, for the inverse branch $p_0=s+p_0^2$. At each step approximate the contribution $d$ of the earlier terms within $0.01$. Take the nearest prescribed-parity integer below the approximation minus $0.02$ and the nearest one above the approximation plus $0.02$. Subtract the true $d$ from these two integers to obtain digits bracketing zero of absolute value below $2.1$. This works since $u(s)^n$ has leading term $s^n$. Every path yields $G\in\mathbb Z[[p]]$ with $G\equiv 1/q\bmod2$.
+
+Use the outer boundary $\Gamma$ of the union of $D_0$ and the ellipse $S<1.6$. Its first arc has $H=1$, $S\ge1.6$. Its second arc has $S=1.6$, $H\ge1$. On the latter, $r=|w|\ge r_0=1.6^{-b}\in(0.83,0.84)$ and $y=|1-w|=1.6-r\le0.77$, so $H(1-w)<1$. The second arc including the seams lies compactly in $1-D_0$. The same fixed-contour deformation as in Section~\ref{targetsec} works, with a cutoff away from these seams. Deform only the analytic $H=1$ arc, analytically continuing $a=r/S$ in its polar parameter. Each single mode can be brought back to the reference loop by the deformation in Section~\ref{targetsec}. For example, use $\chi=0$ for $S\le1.61$, $\chi=1$ for $S\ge1.63$ and interpolate linearly in $S$ on the real arc, since $\smin>1.63$. To compute the modes, search for a dyadic strip width with $\partial_y H(w(x+\ii y))<0$ and both factor norms below one throughout the strip above this arc. These tests succeed for a sufficiently narrow strip by compactness and the strict bounds on the real arc proved below. Within it the mode integrals are independent of the positive displacement by deformation.
+
+On the first arc, $0.71<r<0.84$, $0.76<y<1.72$ and $S<2.44$. Indeed $r\ge x_-$ for the negative endpoint $x_-\in(0.71,0.72)$ with $x_-(1+2x_-)^b=1$, and $S=r^{-1/b}$. The maximum of $y=r^{-1/b}-r$ occurs there. On the ellipse write $w=1/2+0.8\cos t+\mathrm i\sqrt{0.39}\sin t$ with $r=0.8+0.5\cos t$ and $|t|\le t_0=\arccos(2r_0-1.6)<\pi/2$. In particular $y\ge0.3$. On the first arc $|dw/dx|\le1$ in polar angle $x$ since $|\partial_x\log r|\le b r/S$ by implicit differentiation and $|\sin x|\le y$. The entire loop has length below 12. Uniformly on it,
+\[
+ \left|\frac{(1-2s)^5}{w^2(1-w)}\right|
+ \le\frac{(r^2+y^2)^5}{r^2y}<600.
+\]
+
+On the first arc the bound increases with $y$. After setting $y=1.72$ it decreases with $r$ up to $0.84$. On the ellipse $r^2+y^2\le1.78$.
+
+\subsection*{An explicit square-integral bound}
+
+For all polynomials $f(z)=\sum c_nz^n$ we use
+\[
+ \int_\Gamma |f(u(s(w)))|^2\,|dw|\le100\sum|c_n|^2. \tag{B.1}\label{const1}
+\]
+
+The radial minimum of $\Omega$ is $2^{-2b/(1+b)}>0.68$ by the critical geometry, so $|u(s)|\le |s|/0.68$ on that disk. For a direct proof of the disk inclusion, use $x=\min(|p|,|q|)$ and $S=x+|s|/x$. At fixed $|s|$, $x S^b=x^{1-b}(x^2+|s|)^b$ increases with $x$ and is bounded by $2^b |s|^{(1+b)/2}$. This last inequality proves the disk inclusion in every direction. On the elliptic arc $|s|\le0.64$, so this arc contributes less than $5.1/(1-(16/17)^2)<45$ by Cauchy--Schwarz.
+
+On the first arc let $\zeta$ map $D_0$ conformally to the disk fixing zero. We claim $|\zeta'(w)|\ge1/6$. A disk of radius $0.24$ tangent along the inward normal lies inside $D_0$. Indeed
+\[
+ H(w+d)\le1+\nabla H(w)\cdot d+2|d|^2
+\]
+in real coordinates. Use the upper Taylor bound for norm at a nonzero vector $v$ with quadratic remainder $|d|^2/(2|v|)$, concavity of $S^b$, and $|\Delta r|\le |d|$, $|\Delta S|\le2|d|$. The quadratic coefficient is at most $1/(2r^2)+bS^{b-1}(1/2+r/(2y)+2)<2$. The radial derivative is at least one and the tangential derivative in a unit tangent to the circle has modulus at most $b r S^{b-1}<0.25$, so the outward normal has radial cosine above $0.94$. The disk assertion follows from $2(0.24)\cdot2<1$. Its center has modulus below $0.65$ by the cosine bound. Since $D_0$ contains the disk of radius $0.71$, Schwarz's lemma bounds $|\zeta|$ at the center by $0.65/0.71<0.92$. Schwarz--Pick on the tangent disk gives boundary derivative at least $(1-0.92)/(0.24(1+0.92))>1/6$. Reflection on the regular analytic arc justifies the derivative. Now use the Poisson majorant of $|f|^2$ composed with $u\circ s\circ\zeta^{-1}$ on the disk. It has central value $\sum |c_n|^2$. Changing to boundary angle and using the derivative bound gives at most $12\pi\sum |c_n|^2$ on this arc, proving \eqref{const1}.
+
+\subsection*{Positive rows}
+
+We use the alternating factors and normalized Bernstein coefficients of Lemma~\ref{local}. Write
+\[
+ a_\ell=a+(-1)^{\ell+1}\delta,\qquad
+ L_\ell=(1-a_\ell)\frac{1-p}{1-w}+a_\ell\frac p w,\qquad
+ P_m=\prod_{\ell=1}^m L_\ell.
+\]
+
+Each linear factor has norm at most $1/1.6+0.003/0.3=0.635$, since $r,y\ge0.3$. The norm is the maximum absolute coefficient in the binomially normalized Bernstein basis. On a sufficiently close fixed interior contour the norm is still below one. Set $Y_0=1$, $Y_{i+1}=(p/w)^{i+1}P_{r_i}$. The polynomials
+\[
+ W_i(p)=\frac1{2\pi\mathrm i}\int G(w)
+              \frac{Y_i-Y_{i+1}}{p^i(w-p)}\,dw
+\]
+on that fixed interior contour telescope to $G=\sum p^iW_i$ as germs at zero. For $i\ge1$ the kernel is $w^{-i}P_m Q$ with $m=r_{i-1}$, $d=r_i-m\in\{0,1\}$ and
+\[
+ Q=\frac{1-(p/w)\prod_{\ell=m+1}^{m+d}L_\ell}{w-p}.
+\]
+
+We have $\|Q\|_d\le(1+2\cdot0.635)/0.71<4$, by cancellation at $p=w$.
+
+The normalized weight-$j$ coefficient of $P_m Q$ has modulus at most
+\[
+ 4\cdot20\, S^{-m}\exp(-10^{-5}m(a-j/r_i)^2). \tag{B.2}\label{const2}
+\]
+
+Here are details on the constants. At weight $h$ of $P_m$ set $z=h/m$. The magnitude after multiplying by $S^m$ is the ratio of the alternating Bernoulli probability to the ordinary binomial probability. Under the exponential tilt taking $a$ to $z$, the generating function ratio for each pair equals $1-\delta^2(z-a)^2/(a^2(1-a)^2)$. The unpaired factor is at most $1.02$ since $a,1-a\ge0.18$. The tilted Bernoulli variances are at least $0.90z(1-z)$ by substituting the tilted odds. For $V=mz(1-z)$ the tilted numerator mass is at most $2/\sqrt{1+V}$ by integrating the characteristic function, using $|\sin(t/2)|\ge |t|/\pi$ on $[-\pi,\pi]$. Indeed it is at most the smaller of one and $\sqrt{\pi}/(2\sqrt{1.8V})$. The tilted binomial mass at its mode is at least $0.75/(1+4\sqrt V)$ by Chebyshev's inequality. At the two endpoints use point masses. Thus the prefactor 20 is generous. Since $m\ge47$, the pair product contributes at most $\exp(-0.00007m(z-a)^2)$. Multiplication by the degree-zero or degree-one factor $Q$ shifts $z$ by at most $1/m$. Use $(z-a)^2\ge(j/r_i-a)^2/2-1/m^2$ to obtain \eqref{const2}, absorbing the factor $\exp(0.00007/m)$ into 20.
+
+On the analytic arc, differentiating $H=1$ in polar angle $x$ gives
+\[
+ |a'(x)|=\frac{(1+b)a r|\sin x|}{y S(1+b r\,\partial_r S/S)}
+ \ge0.04|\sin x|.
+\]
+
+Use $a\ge0.28$, $y\le1.72$, $S\le2.44$ and $1+b r\partial_r S/S\le1.4$. On each half the length with $|a-u_0|\le t$ is therefore at most $5\pi\sqrt t$ for any fixed $u_0$. Indeed the cosine ranges over an interval of length at most $50t$, its inverse is H\"older with constant $\pi/\sqrt2$, and $|dw/dx|\le1$. On the ellipse $H=r/r_0\ge1+0.30(t_0-|t|)$ by concavity of cosine on $[0,t_0]$. Integrating the Gaussian by its level sets on the first arc and $H^{-2i}$ on the second gives
+\[
+ \int_\Gamma H^{-2i} e^{-2\cdot10^{-5}m(a-u_0)^2}|dw|
+ \le 10\pi\Gamma(5/4)(2\cdot10^{-5}m)^{-1/4}
+       +\frac{1.6}{0.30(2i-1)}
+ \le1000(i+1)^{-1/4}.
+\]
+
+Here $\Gamma(5/4)\le1$ by log convexity, and $m\ge0.37(i+1)$. Also $|w|^{-i}S^{-m}\le4(1.6)^{-47}H^{-i}$ because $47+bi-m<1.4$ and $S\le2.44$.
+
+Let $a_{ijn}$ denote the response of the normalized coefficient of $W_i$ to the single mode $e_n=1$. For a finite linear combination return to the reference loop and use \eqref{const1}, \eqref{const2}, Cauchy--Schwarz and duality. We get
+\[
+ \left(\sum_{n\ge2}|a_{ijn}|^2\right)^{1/2}
+ \le \frac{10}{2\pi}\,600\cdot4\cdot20\cdot4\,(1.6)^{-47}
+       \sqrt{1000}\,(i+1)^{-1/8}
+ <0.003(i+1)^{-1/8}. \tag{B.3}\label{const3}
+\]
+
+\subsection*{A finite test for the first row without degree elevation}
+
+Set $t=j/47$, $v=t(1-t)$, $b_j=\binom{47}j t^j(1-t)^{47-j}$, with the usual endpoint convention. Write
+\[
+ A_\theta=1-t+t e^{\mathrm i\theta},\qquad Z=t e^{\mathrm i\theta}/A_\theta .
+\]
+
+Fourier coefficient extraction gives
+\[
+ [W_0]_{47,j}=\frac1{2\pi b_j}\int_{-\pi}^{\pi}
+  e^{-\mathrm i j\theta}A_\theta^{47}W_0(Z)\,d\theta .
+\]
+
+Define $I_j$ by restricting the integral to $|A_\theta|\ge0.67$ and replacing $W_0$ by $G$. This is allowed since $S(Z)=1/|A_\theta|<1.6$ there. The real linear errors $E_j=[W_0]_{47,j}-I_j$ will be included in the deterministic potential. We have $[W_0]_{47,0}=1$ exactly.
+
+\textbf{Error response.} The response of $E_j$ to the modes has square-sum norm less than $0.01$. To prove this for finite combinations, the term $G(Z)$ can be represented by its Cauchy integral on the reference loop, since $S(Z)\le1/0.67$ and the closed ellipse lies in $\mathcal D$ by $\min(r,y)S^b\le S^{1+b}/2<1$ there. For a finite sum take the limit of interior contours as before. On the near portion, subtracting this Cauchy kernel leaves $-(Z/w)P_{47}(w,Z)/(w-Z)$. Here $|w-Z|\ge(1.6-1/0.67)/2$, so the modulus after multiplying by $A_\theta^{47}$ is at most $40(0.635)^{47}$.
+
+On the far portion we use the polynomial identity
+\[
+ \frac{1-(Z/w)P_{47}(w,Z)}{w-Z}
+ =\frac{P_{47}(w,Z)}w+\sum_{\ell=1}^{47}
+                 (\partial_p L_\ell)P_{\ell-1}(w,Z).
+\]
+
+Each $|\partial_pL_\ell|\le1.27$, so after multiplication by $A_\theta^{47}$ the bound is $(1/0.71+1.27/(0.67-0.635))(0.67)^{47}<40(0.67)^{47}$. Using $b_j\ge0.1$, checked for all 47 indices, \eqref{const1} and the loop length bound, the response norm is at most
+\[
+ \frac{10\sqrt{12}}{2\pi}600\cdot40\cdot10\,(0.67)^{47}<0.01. \tag{B.4}\label{const4}
+\]
+
+\textbf{Main term.} Write $G(p)=q(1-2s)^5\gamma(s)$ with $\gamma=(u/s)^2\sum_{h\ge0}e_{h+2}u^h$. On $|s|<0.68$, Schwarz--Pick applied to $0.68\,u(s)/s$ in that disk gives
+\[
+ |u(s)/s|\le\frac{1+|s|/(0.68)^2}{1+|s|}
+ \le e^{1.17|s|}.
+\]
+
+In particular $|\gamma_0|=1$, $|\gamma_1|\le4.5$ by differentiating the bound at zero in the direction of maximal growth of $u/s$, and $|\gamma_h|\le15\cdot2^h$ for $h\ge2$ by Cauchy's estimate on $|s|=1/2$. The latter uses $|u|\le0.5/0.68$ there and $|e_n|\le2.1$.
+
+For $1\le j\le7$ the near integral covers the entire circle. The disk $|z|\le t/(1-t)$ maps under $s=z/(1+z)^2$ into $|s|<0.68$. Thus $I_j$ is the coefficient of $z^j$ divided by $\binom{47}j$ in
+\[
+ (1+z)^{36}(1+z^2)^5\gamma(z/(1+z)^2).
+\]
+
+Its absolute bound used by the checker is
+\[
+ \frac{\sum_{h=0}^j c_h\sum_{\ell=0}^5
+            \binom5\ell\binom{36-2h}{j-h-2\ell}}{\binom{47}j},
+ \qquad c_0=1,\ c_1=4.5,\ c_h=15\cdot2^h\ (h\ge2),
+\]
+with out-of-range binomials zero.
+
+For $8\le j\le47$, on the near portion $|s|=v/|A_\theta|^2$, $|u|\le |s|/0.68<0.82$. Thus $|\gamma|\le e^{8|s|}$ by the preceding Schwarz--Pick estimate and $1+2.1z/(1-z)\le e^{3.5z}$ on $0\le z\le0.82$. For the latter inequality, the derivative of $\log((1+1.1z)/(1-z))-3.5z$ changes sign at most once from negative to positive and the far endpoint has negative value. For $a=|A_\theta|\in[0.67,1]$, $v(a^{-2}-1)\le 1-a\le-\log a$. Also $|1-2s|=|Z^2+(1-Z)^2|\le(1-2v)/a^2$. Therefore
+\[
+ |A_\theta^{47}G(Z)|\le (1-t)a^{28}e^{-2v}.
+\]
+
+Integrating over the full circle for an upper bound and using $e^{-2v}\le1/(1+2v)$ gives
+\[
+ |I_j|\le
+ \frac{1-t}{(1+2v)b_j}
+ \sum_{\ell=0}^{14}\left[\binom{14}{\ell} t^\ell(1-t)^{14-\ell}\right]^2 .
+\]
+
+The exact finite maximum of the two displayed rational bounds over $j=1,\ldots,47$ is $81/94<0.87$ at $j=1$. Also $I_{47}=0$.
+
+\subsection*{One choice of digits controls all the constraints}
+
+Use the weighted cosh potential in Section~\ref{choose} for two types of linear functionals. For positive rows give each $(i,j)$ weight $(i+1)^{-3}$ and parameter $\tau=200\log(i+2)$. For the 47 errors $E_j$, give weight one and parameter $\tau=160$. For each functional with real mode coefficients $a_n$ the potential contribution at step $n$ is its weight times
+\[
+ \exp\left(-2.3\tau^2\sum_{2<h\le n}a_h^2\right)
+ \cosh\left(\tau\sum_{2<h\le n}e_h a_h\right).
+\]
+
+Both choices for the next digit bracket zero and have absolute value at most $2.1$, so the weighted mean of the two updated potentials for mean-zero convex weights does not increase. This follows from the secant bound $\mathbb E e^{t e_h}\le\cosh(2.1t)\le e^{2.3t^2}$. Choose deterministically the smaller approximate value at each step with total slack less than one. The initial potential is below $47+\sum_{i\ge1}(48+i)/(i+1)^3<98$. Thus the potential stays below 100. Computability follows as in Section~\ref{effect} by completing the square to bound each unweighted term by $e^{n/2}$, giving an effective tail. Each retained coefficient is computable on a fixed interior contour, and each near integral uses computable arcs strictly inside the domain. Indeed $|A_\theta|^2=1-2v(1-\cos\theta)$ determines the endpoints directly, with the full circle for $v=0$, and $|u|<0.82$ supplies a geometric tail. No probabilistic source is used.
+
+For a functional of weight $w_*$ and square-sum norm $V$, the full absolute value including $e_2=1$ is at most
+\[
+ \frac{\log(200/w_*)}{\tau}+2.3\tau V^2+V .
+\]
+
+Using \eqref{const3}, the positive rows have norm below $1/8$ since $\log(i+2)/(i+1)^{1/4}<3$. Using \eqref{const4}, every error has modulus below $0.085$. Passage to the limit is valid by absolute convergence for each fixed row on the interior loop and for each near integral. It follows that every interior normalized first-row coefficient is smaller than $0.955$ in modulus. The unnormalized reserve is at least $0.045\cdot47>1.1$. The upper endpoint of the first row has modulus below $0.085$.
+
+\subsection*{Realization and allowance}
+
+Use Section~\ref{roundsec} with no degree elevation. To recall why this suffices, start with the binomial array for $1/q$ and correct the coefficients successively by even shifts at the lower edge to represent $G$ formally. The formal difference from the real array can be eliminated with the relations
+\[
+ p^{i+j}q^{r_i-j}=\sum_{h=0}^{1+r_{i+1}-r_i}
+ \binom{1+r_{i+1}-r_i}{h}
+ p^{i+j+h}q^{r_{i+1}-j+1-h}\quad(j\ge1).
+\]
+
+Replace each elimination multiplier by a representative modulo $2\mathbb Z$. Choose lower and upper edge representatives to give boundary signs and round the others to the nearest residual. As in Section~\ref{roundsec}, the boundary estimates $<1/8$ away from the initial 1 give residuals of size at most $1.1$, allowing rational approximation error $0.01$. The first row has no incoming terms, so only the reserve $1.1$ is needed there. Interior changes later are at most $5.5$, covered by $(7/8)\binom{r_i}j$. The integer output counts now realize the required binomial parities and bounds.
+
+For $L=1$ assign opposite signs to $01$ and $10$. For $L=2+i$ take $47+k_i$ extra tosses after the change, rank within the Hamming class as in Section~\ref{roundsec}, and reverse the output on bitwise complement. The two tail orientations contribute $p^2qG(p)=F(pq)$ and $-F(qp)$, so they cancel for every bias. The achieved read profile is
+\[
+ T(2+i)=50+i+k_i\le C(2+i)+(50-2C).
+\]
+
+The prescribed read schedule realizes equality at $L=2$. This proves the explicit global upper bound and finishes Theorem~\ref{other}. The 50 tosses at $L=2$ are a cost of this construction alone.
+
+\section*{Computational checks and provenance}
+The exact computations are reproducible with Python 3.10 or later in the \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/tree/dcc010c43f3d3b2e5106ce000628b14454bc8cfa/scripts}{versioned verification directory} \cite{code}. In that directory run each program with Python, for example \texttt{python3 check\_allowance.py}.
+\begin{center}\small
+\begin{tabular}{ll}
+\texttt{capacity\_threshold\_pass.py} & Degree-64 polynomials and the strict bracket\\
+\texttt{check\_finite\_group\_gap.py} & Integer sector-area bound\\
+\texttt{critical\_startup\_eight.py} & Necessary tests through length eight\\
+\texttt{d16\_proof.py} & Separate balance below sixteen\\
+\texttt{check\_allowance.py} & Startup signing and rational inequalities in Appendix~\ref{explicit}
+\end{tabular}
+\end{center}
+The first program imports \texttt{check\_capacity\_bracket.py}. All five use only the standard library. The estimates involving infinitely many rows are proved analytically. No formal verification is claimed.
+
+Christopher D. Long directed this research. OpenAI ChatGPT was used extensively to develop proofs, write and check programs, review the arguments and prepare the text. A numerical calculation using Claude (Anthropic) suggested the decimal estimate of the threshold. The separate integer certificates determine the rigorous bracket.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{area} R.\ W.\ Barnard, K.\ Pearce and A.\ Yu.\ Solynin,
+\href{https://kjpearce100.github.io/mathwebsite/papers/bps.pdf}{An isoperimetric inequality for logarithmic capacity}, manuscript dated February 22, 2006, introduction.
+\bibitem{faber} S.\ W.\ Ellacott and M.\ H.\ Gutknecht, The polynomial Carath\'eodory--Fej\'er approximation method for Jordan regions, \emph{IMA J. Numer. Anal.} \textbf{3} (1983), 207--220, \S2. \doi{10.1093/imanum/3.2.207}.
+\bibitem{Elias1972}
+P.~Elias,
+The efficient construction of an unbiased random sequence,
+\emph{Ann. Math. Statist.} \textbf{43} (1972), no.~3, 865--870,
+\doi{10.1214/aoms/1177692552}.
+
+\bibitem{faberorig} G.\ Faber, \"Uber polynomische Entwickelungen, \emph{Math. Ann.} \textbf{57} (1903), 389--408. \doi{10.1007/BF01444293}.
+\bibitem{GlazerPuzzling2024}
+E.~Glazer,
+Extracting a fair coin flip from a biased die, with a time limit,
+\emph{Puzzling Stack Exchange}, August 8, 2024,
+\href{https://puzzling.stackexchange.com/questions/127763/extracting-a-fair-coin-flip-from-a-biased-die-with-a-time-limit}
+{puzzling.stackexchange.com/questions/127763}.
+
+\bibitem{monthly}
+E.~Glazer,
+Problem 12592,
+in D.~H. Ullman, D.~J. Velleman, S.~Wagon, and D.~B. West,
+``Problems and Solutions,''
+\emph{Amer. Math. Monthly} \textbf{133} (2026), no.~3, 290--300, p.~291,
+\doi{10.1080/00029890.2026.2599721}.
+
+\bibitem{hs} P.\ Habegger and H.\ Schmidt, Lower bounds for the canonical height of a unicritical polynomial and capacity, \emph{Forum Math. Sigma} \textbf{12} (2024), e45, Theorem~4.2. \doi{10.1017/fms.2023.112}.
+\bibitem{HoeffdingSimons1970}
+W.~Hoeffding and G.~Simons,
+Unbiased coin tossing with a biased coin,
+\emph{Ann. Math. Statist.} \textbf{41} (1970), no.~2, 341--352,
+\doi{10.1214/aoms/1177697074}.
+
+\bibitem{dyadic} C.\ D.\ Long, \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/e80098ebca07555002b7c1c756e2158d33f05269/deterministic_von_neumann_fair_extractor.pdf}{A critical linear bound with logarithmic savings for Glazer's time-limited fair-coin problem}, manuscript, September 20, 2026.
+\bibitem{grouped} C.\ D.\ Long, \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/e80098ebca07555002b7c1c756e2158d33f05269/notes/grouped-extractor.tex}{A grouped-block bound for Glazer's fair-coin problem}, companion note, December 1, 2026, Theorem~1 and \S5.
+\bibitem{prior} C.\ D.\ Long, \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/e80098ebca07555002b7c1c756e2158d33f05269/notes/global-affine-constant.tex}{The unrestricted affine constant for Glazer's fair-coin problem} and \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/e80098ebca07555002b7c1c756e2158d33f05269/notes/affine-optimality-and-finite-groups.md}{Affine optimality over all deterministic rules and a gap for finite groups}, companion notes, 2026.
+\bibitem{code} C.\ D.\ Long, \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/tree/dcc010c43f3d3b2e5106ce000628b14454bc8cfa/scripts}{Deterministic von Neumann fair extractor, verification programs and certificates}, GitHub, revision \texttt{dcc010c43f3d}, 2026.
+\bibitem{pap} N.\ Papamichael, \href{https://www.mas.ucy.ac.cy/nickp/lectncm.pdf}{Lectures on numerical conformal mapping}, University of Cyprus, March 28, 2008, \S2.4.1.
+\bibitem{Peres1992}
+Y.~Peres,
+Iterating von Neumann's procedure for extracting random bits,
+\emph{Ann. Statist.} \textbf{20} (1992), no.~1, 590--597,
+\doi{10.1214/aos/1176348543}.
+
+\bibitem{polya} G.\ P\'olya, \"Uber gewisse notwendige Determinantenkriterien f\"ur die Fortsetzbarkeit einer Potenzreihe, \emph{Math. Ann.} \textbf{99} (1928), 687--706. \doi{10.1007/BF01459120}.
+\bibitem{saff} E.\ B.\ Saff, \href{https://www.math.vanderbilt.edu/saffeb/texts/230.pdf}{Logarithmic potential theory with applications to approximation theory}, \emph{Surv. Approx. Theory} \textbf{5} (2010), 165--200.
+\bibitem{StoutWarren1984}
+Q.~F. Stout and B.~Warren,
+Tree algorithms for unbiased coin tossing with a biased coin,
+\emph{Ann. Probab.} \textbf{12} (1984), no.~1, 212--222,
+\doi{10.1214/aop/1176993384}.
+
+\bibitem{tarski} A.\ Tarski, \href{https://www.ucpress.edu/books/a-decision-method-for-elementary-algebra-and-geometry/epub-pdf}{\emph{A Decision Method for Elementary Algebra and Geometry}}, revised ed., University of California Press, 1951.
+\bibitem{vonNeumann1951}
+J.~von Neumann,
+Various techniques used in connection with random digits,
+in A.~S. Householder, G.~E. Forsythe, and H.~H. Germond (eds.),
+\emph{Monte Carlo Method}, National Bureau of Standards Applied Mathematics
+Series 12, U.S. Government Printing Office, Washington, DC, 1951,
+pp.~36--38.
+
+\bibitem{wagon} S.\ Wagon, \href{https://puzzling.stackexchange.com/a/131633}{Answer} to Glazer \cite{GlazerPuzzling2024}, \emph{Puzzling Stack Exchange}, April 26, 2025, and E.\ Glazer's comment of April 28.
+\bibitem{wang} C.\ Wang, \href{https://puzzling.stackexchange.com/a/127775}{Answer} to Glazer \cite{GlazerPuzzling2024}, \emph{Puzzling Stack Exchange}, August 8, 2024, edited August 9, and E.\ Glazer's comment of April 29, 2025.
+\end{thebibliography}
+\end{document}
