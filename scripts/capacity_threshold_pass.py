@@ -45,11 +45,13 @@ def certify(h, k, raw_roots, above):
              for x,y in raw_roots]
     degree = sum(2 if paired else 1 for _,_,paired in roots)
     if above:
-        assert all(root_inside(x,y,h,k) for x,y,_ in roots)
+        if not all(root_inside(x,y,h,k) for x,y,_ in roots):
+            raise ArithmeticError('unproved upper-root inclusion')
 
     def bracket(test):
         lo,hi=UNIT//2,UNIT
-        assert not test(lo) and test(hi)
+        if test(lo) or not test(hi):
+            raise ArithmeticError('invalid initial bracket')
         while hi-lo>1:
             mid=(lo+hi)//2
             if test(mid): hi=mid
@@ -78,9 +80,11 @@ def certify(h, k, raw_roots, above):
             elif above: worst=min(worst,bound)
             else: worst=max(worst,bound)
         else:
-            assert depth<40, (low,high,depth)
+            if depth >= 40:
+                raise ArithmeticError((low,high,depth))
             mid=(low+high)//2
-            assert low<mid<high
+            if not low<mid<high:
+                raise ArithmeticError('no interior subdivision point')
             stack.extend([(low,mid,depth+1),(mid,high,depth+1)])
     return dict(b_numerator=h,b_denominator=k,degree=degree,
                 direction='above' if above else 'below',

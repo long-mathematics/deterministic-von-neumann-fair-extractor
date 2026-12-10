@@ -166,7 +166,7 @@ underflow at the larger slope denominators.
 The new degree-64 certificates prove
 
 $$
-1.3773\le C_{\mathrm{opt}}\le1.3777.
+1.3773<C_{\mathrm{opt}}<1.3777.
 $$
 
 The lower contour has 37,440 certified subintervals (maximum depth 26).
@@ -241,9 +241,6 @@ extraction packets is the additional construction in the affine manuscript.
 - The arithmetic nature of $b_*$, or of $C_{\mathrm{opt}}$, remains open.
   A numerical approximation cannot establish rationality, irrationality,
   algebraicity or transcendence.
-- The unique-root theorem does not settle whether the critical affine
-  coefficient is attained by a rule with finite startup allowance.
-- These contour certificates do not determine an effective startup
-  constant for the analytic rounding construction.
+- The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves attainment at the critical coefficient and gives a second rule with an explicit allowance. The minimum numerical allowance remains open.
 - The geometric result controls the affine infimum; it does not resolve
   the uniform ceiling problem.

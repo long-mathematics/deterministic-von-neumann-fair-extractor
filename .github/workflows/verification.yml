@@ -56,6 +56,11 @@ jobs:
           diff -u scripts/capacity_threshold_pass_verification.json /tmp/capacity_threshold_pass.json
       - name: Certify the area bound for separately balanced finite groups
         run: python3 scripts/check_finite_group_gap.py
+      - name: Verify critical allowance and the two startup reductions
+        run: |
+          python3 scripts/critical_startup_eight.py
+          python3 scripts/d16_proof.py
+          python3 scripts/check_allowance.py
       - name: Check finite startups and output extensions
         run: |
           python3 scripts/check_uniform_ceiling_pass.py
@@ -79,6 +84,12 @@ jobs:
         run: |
           latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build deterministic_von_neumann_fair_extractor.tex
           if grep -E 'undefined|LaTeX Warning:|Overfull' build/deterministic_von_neumann_fair_extractor.log; then
+            exit 1
+          fi
+      - name: Compile the unrestricted capacity paper
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build logarithmic_capacity_fair_extraction.tex
+          if grep -E 'undefined|LaTeX Warning:|Overfull' build/logarithmic_capacity_fair_extraction.log; then
             exit 1
           fi
       - name: Compile companion notes
