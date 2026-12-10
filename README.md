@@ -1,78 +1,112 @@
-# A Critical Linear Bound with Logarithmic Savings for Glazer's Time-Limited Fair-Coin Problem
+# Deterministic von Neumann Fair Extraction: Optimal Pathwise Deadlines
 
-## Abstract
+Let a coin have unknown bias `p in (0,1)`, with independent, identically distributed tosses. We seek a deterministic stopping rule, independent of `p` and using no external randomness, that outputs one bit. The two outputs must have equal probability for every `p in (0,1)`, and the rule must terminate on every nonconstant infinite binary sequence.
 
-Let a coin have unknown bias `p in (0,1)`, and let `L` be the length of its maximal initial constant run. This repository accompanies a deterministic, bias-independent fair-bit extractor satisfying
+Let `L >= 1` be the length of the maximal initial constant run: the first change occurs at toss `L+1`. Write `T(L)` for the worst-case number of tosses over all sequences with that run length, for either initial symbol. The bounds below are pathwise, not expected stopping-time bounds.
+
+The main problem is the unrestricted affine deadline. Two related formulations impose separate fairness within each dyadic block or remove the additive startup allowance.
+
+## 1. Unrestricted affine deadline (main problem)
+
+Find the infimum `C_opt` of all coefficients `C` for which there exist a single deterministic fair extractor and a finite constant `D` satisfying
+
+```text
+T(L) <= C L + D    for every L >= 1.
+```
+
+**Assumptions:** the extractor and constants must work for every unknown bias and every nonconstant sequence. The constant `D` may depend on the chosen extractor and coefficient, but not on the bias, run length or input sequence. Fairness is global; neither individual run lengths nor individual dyadic blocks are required to balance separately.
+
+**Original conjecture:** `C_opt = 1`, meaning that every coefficient greater than 1 is achievable with some finite additive allowance. The coefficient 1 is the elementary lower limit because a fair rule cannot stop before the first change.
+
+**Current result:** the December 1, 2026 research note establishes
+
+```text
+1.375 <= C_opt <= 1.380.
+```
+
+More precisely, it constructs a rule at `C = 69/50` with a finite, existential startup allowance, and rules out a rule at `C = 11/8` with any finite additive constant. Thus the original conjecture is contradicted by the current research results (subject to independent verification). Even the earlier unrestricted lower bound of 16/13 in the grouped-block note excludes 1.
+
+The note also gives an exact characterization in terms of logarithmic capacity:
+
+```text
+S(z) = |z| + |1-z|
+K_b = {0} union {1/[z(1-z)] : min(|z|, |1-z|) S(z)^b >= 1},
+      where z ranges over the complex numbers.
+
+C_opt = 1 + inf {b > 0 : cap(K_b) >= 1}.
+```
+
+The numerical bounds are certified using degree-16 rational polynomials and outward-rounded interval arithmetic. The exact numerical value, attainment of the critical coefficient, and an explicit startup allowance for the 1.380 construction remain open.
+
+[Research note (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity certificate checker](scripts/check_capacity_bracket.py) · [Simpler 1.4 certificate checker](scripts/check_global_domain.py)
+
+## 2. Individually balanced dyadic blocks (sharp coefficient)
+
+Impose the additional requirement that for every dyadic block `N <= L < 2N`, where `N = 2^k` and `k >= 0`, the probability of outputting heads on that block must equal the probability of outputting tails on that block, for every bias. Equivalently, the output is fair conditional on the initial run length belonging to any one dyadic block. No cancellation of imbalance between different blocks is allowed.
+
+**Result:** the optimal leading coefficient under this requirement is
+
+```text
+phi = (1 + sqrt(5))/2
+C_* = 1 + 2 log(phi)/log(5) = 1.597987435665...
+```
+
+The construction gives both
 
 ```text
 T(L) <= ceil(C_* L)
-T(L) <= C_* L - log_5(L) + 6
-C_* = 1 + 2 log(phi)/log(5) = 1.597987435665...
-phi = (1 + sqrt(5))/2.
+T(L) <= C_* L - log_5(L) + 6.
 ```
 
-The construction separately balances every dyadic block at common horizon `2N`. For `N <= L < 2N`, with `N >= 2` a power of two, the exact blockwise guarantee is
+At common horizon `2N`, for a dyadic `N >= 2` and `N <= L < 2N`, the exact blockwise guarantee is
 
 ```text
 s_N = max(0, floor(log_5(N)) - 3)
 T(L) <= min(2N, ceil(C_* L) - s_N).
 ```
 
-The argument is uniform for dyadic `N >= 128`; the six smaller blocks have exact integer certificates. The leading coefficient `C_*` is optimal for all separately balanced horizon-`2N` rules, without assuming complement symmetry, and the lower bound persists with `o(N)` additional horizon. The manuscript also bounds the possible logarithmic saving, extends the fairness statement to exchangeable binary sources with almost surely finite initial run, and characterizes why powers of two are the admissible block lengths at horizon `2N`.
+The September 20, 2026 manuscript proves optimality without complement symmetry at horizon `2N`, including robustness under `o(N)` additional horizon. Section 5 of the [grouped-block note](notes/grouped-extractor.pdf) removes the common-horizon assumption entirely: any affine deadline on all sufficiently large individually balanced dyadic blocks, with arbitrary finite per-level deadlines and without complement symmetry, must have `C >= C_*`. Thus the leading coefficient is sharp for separate dyadic balance itself, not merely for the particular construction.
 
-## Manuscript and source
+The construction is uniform for dyadic `N >= 128`; the six smaller blocks have exact integer certificates. The manuscript also bounds the possible logarithmic improvement, extends fairness to exchangeable binary sources with almost surely finite initial runs, characterizes admissible block lengths at horizon `2N`, and gives a two-output-bit obstruction.
 
-- [Research draft PDF](deterministic_von_neumann_fair_extractor.pdf)
-- [LaTeX source](deterministic_von_neumann_fair_extractor.tex)
-- [Exact verifier](scripts/verify_glazer_critical.py)
-- [Finite packet certificates](scripts/certificates/finite_blocks.json)
-- [Recorded verification output](scripts/verification_output.txt)
-- [Supplementary exact checks](scripts/supplementary_checks.py)
-- [Formalization plan](FORMALIZATION_PLAN.md)
-- [Formalization ledger](FORMALIZATION_LEDGER.csv)
+[Manuscript (PDF)](deterministic_von_neumann_fair_extractor.pdf) · [LaTeX source](deterministic_von_neumann_fair_extractor.tex) · [Exact verifier](scripts/verify_glazer_critical.py) · [Finite packet certificates](scripts/certificates/finite_blocks.json) · [Recorded verification output](scripts/verification_output.txt) · [Supplementary checks](scripts/supplementary_checks.py)
 
-The manuscript is a research draft dated September 20, 2026. It has been model-assisted and internally audited, but is not yet independently peer reviewed or formally verified.
+## 3. Unrestricted uniform deadline with zero additional constant
 
-## Follow-up research on the unrestricted affine constant
-
-For a pathwise deadline `T(L) <= C L + D` with finite additive constant `D`, a separate research note brackets the unrestricted infimum between **1.375 and 1.380** and characterizes it by logarithmic capacity. The construction at `C = 1.380` is an existence result with an unspecified startup allowance. For rules that must separately balance every group `[N,4N)`, the note proves an irrational lower bound of **1.550520198955…**. Its sharpness for that class remains open. These are model-assisted research results awaiting independent review. [Proof (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex)
-
-The upper and lower numerical bounds use rational polynomials and outward-rounded interval arithmetic. The second command checks a smaller certificate for the unrestricted coefficient 1.4.
-
-```sh
-python3 scripts/check_capacity_bracket.py
-python3 scripts/check_global_domain.py
-```
-
-## Follow-up research on grouped blocks
-
-A separate research note gives a deterministic extractor with `T(L) <= ceil(317 L / 200)` for every positive run length. It balances pairs of consecutive dyadic blocks and gives the unrestricted lower bound `16/13 <= C_opt` for the infimum of affine coefficients. These results are model-assisted research drafts. [Proof (PDF)](notes/grouped-extractor.pdf) · [LaTeX source](notes/grouped-extractor.tex) · [Exact checker](scripts/check_grouped_extractor.py)
-
-Run the follow-up checks from the repository root with Python 3.10 or later and assertions enabled.
-
-```sh
-python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 4 16 64 256
-python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
-```
-
-## What is improved over the earlier critical-bound draft
-
-The leading constant remains
+Find the optimal coefficient `C_zero` (the infimum over admissible coefficients) for the uniform integer deadline
 
 ```text
-C_* = 1 + 2 log(phi)/log(5).
+T(L) <= ceil(C L)    for every L >= 1.
 ```
 
-The revised theorem strengthens the earlier ceiling bound in several directions:
+**Assumptions:** the same global fairness and deterministic, bias-independent stopping requirements as in Section 1 apply, with no separate block-balance requirement. The ceiling accounts for integer toss counts, and no additional constant or exceptional startup range is permitted.
 
-- a logarithmic saving `T(L) <= C_* L - log_5(L) + 6` while preserving separate fairness within each dyadic block;
-- optimality of the leading coefficient for the full separately balanced horizon-`2N` class, not only complement-symmetric packet rules;
-- persistence of that lower bound under `o(N)` additional horizon;
-- an exact deadline inequality restricting second-order logarithmic improvements;
-- extension from fixed-bias i.i.d. inputs to exchangeable binary sources with almost surely finite initial run;
-- a necessity-and-sufficiency explanation for dyadic block lengths at horizon `2N`, together with a two-output-bit obstruction.
+**Conjecture:** `C_zero = 3/2`, attained by an extractor satisfying `T(L) <= ceil(3L/2)` for every positive run length.
 
-The paper does **not** claim unrestricted optimality among all globally fair extractors when imbalance may cancel between different dyadic blocks.
+**Current result:** balancing pairs of consecutive dyadic blocks gives
+
+```text
+T(L) <= ceil(317 L / 200) = ceil(1.585 L).
+1.375 <= C_zero <= 1.585.
+```
+
+The lower bound follows from the unrestricted affine result in Section 1, since a ceiling deadline is an affine deadline with a bounded additive allowance. The affine construction at 1.380 also implies the conjectured 3/2 ceiling deadline for all sufficiently large run lengths, but it does not establish the uniform deadline for every run length. The 3/2 conjecture remains open.
+
+The grouped construction achieves separate fairness on `[N,4N)` for powers of four `N`. For this restricted grouped class the affine note proves the irrational lower bound 1.550520198955... for the leading coefficient, with no common-horizon restriction. Its sharpness remains open. In particular, the conjectured unrestricted 3/2 ceiling cannot be achieved while imposing that specific grouped balance requirement.
+
+**Rounding convention:** zero additional constant here means zero beyond the integer ceiling. The literal unrounded inequality `T(L) <= C L` for every positive `L` would force `C >= 2` at `L = 1`, and the known `2L` construction achieves that coefficient.
+
+[Grouped-block note (PDF)](notes/grouped-extractor.pdf) · [LaTeX source](notes/grouped-extractor.tex) · [Exact checker](scripts/check_grouped_extractor.py)
+
+## Summary
+
+| Formulation | Assumptions | Current coefficient bounds |
+| --- | --- | --- |
+| Unrestricted affine | Global fairness; finite additive allowance | 1.375 to 1.380 |
+| Individually balanced dyadic blocks | Separate fairness on every dyadic block | Exactly 1.597987435665... |
+| Unrestricted uniform ceiling | Global fairness; no additional allowance | 1.375 to 1.585 (conjectured 1.5) |
+
+The manuscripts are model-assisted research drafts awaiting independent peer review. The numerical certificates provide exact computational checks of the specified inequalities, not a formal verification of the complete proofs.
 
 ## History and related work
 
@@ -101,7 +135,18 @@ The manuscript also cites the classical biased-source extraction literature of v
 
 ## Reproducible exact checks
 
-Python 3.10+ is sufficient; the verification code uses only the standard library. Do not use Python's `-O` flag because assertions are part of the checker.
+Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The checkers use only the standard library.
+
+### Unrestricted affine bounds
+
+```sh
+python3 scripts/check_capacity_bracket.py
+python3 scripts/check_global_domain.py
+```
+
+The first checker certifies the bounds 1.375 and 1.380 using rational polynomials and outward-rounded interval arithmetic; the second verifies a simpler upper certificate for 1.4.
+
+### Individually balanced dyadic blocks
 
 ```sh
 python3 scripts/verify_glazer_critical.py
@@ -120,7 +165,14 @@ The verifier's SHA-256 digest is
 
 which is the digest recorded in the manuscript. The extended run checks 471,442 packet sites for `N=1024`; all supplied checks use exact integer or rational arithmetic.
 
-Compile the manuscript with:
+### Zero-additive-constant grouped construction
+
+```sh
+python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 4 16 64 256
+python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
+```
+
+Compile the dyadic-block manuscript with:
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error deterministic_von_neumann_fair_extractor.tex
