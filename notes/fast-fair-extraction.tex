@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.91in,bottom=.88in,left=.92in,right=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\definecolor{sea}{HTML}{007168}
+\definecolor{ink}{HTML}{192F45}
+\definecolor{muted}{HTML}{476379}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Christopher D. Long},pdftitle={Uniform savings at the optimal fair-extraction slope}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsf{\color{sea}\bfseries FAIR EXTRACTION}}
+\fancyhead[R]{\footnotesize\textsf{\color{muted}Expected flips and pathwise deadlines}}
+\fancyfoot[L]{\footnotesize\textsf{\color{muted}Christopher D. Long \quad 10 December 2026}}
+\fancyfoot[R]{\footnotesize\textsf{\thepage}}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\heading}[1]{{\Large\bfseries\color{ink}#1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\smallskip{\color{sea}\bfseries #1}\enspace}
+\newcommand{\opt}{C_{\mathrm{opt}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\raggedbottom
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\huge\bfseries Uniform savings at the optimal\\[3pt] fair-extraction slope\par}
+\vspace{4pt}
+An unknown coin produces independent zeros with probability $p$ and ones with probability $q=1-p$, where $0<p<1$. Let $L$ count the initial identical symbols. Write $\tau$ for flips consumed and $T(L)$ for the worst case over both starting symbols and all continuations. The cost model counts only coin flips. A rule must use no extra randomness, output an exactly fair bit for every $p$, and stop on \emph{every} nonconstant input.
+
+\sub{Result.} A single computable deterministic rule satisfies, simultaneously,
+\[
+ \boxed{\quad T(L)\le \opt L+78,\qquad
+ \E_p\tau<\frac{1}{pq}-0.9033\quad (0<p<1).\quad}
+\]
+Here $\opt=1+b\simeq1.37752463$ is the minimum possible affine slope with any finite allowance, by Long [1]. The rule differs from the small-allowance construction. The allowance in this note provides room for an expensive decision on a rare event. We make no claim of optimality for the allowance or the mean.
+
+\sub{A common scale.} No universal deterministic rule can stop on a constant prefix, since its probability can exceed $1/2$. The first change occurs at flip $L+1$ and
+\[
+  \E_p(L+1)=1+\sum_{j\ge1}(p^j+q^j)=\frac1{pq}-1.
+\]
+Von Neumann uses $2/(2pq)=1/(pq)$ flips on average. His overhead $R(p)=\E_p[\tau-(L+1)]$ is exactly one. Earlier work on improving the mean alone includes Stout and Warren [2]. The joint requirement here adds the sharp pathwise slope.
+
+{\small\bfseries Expected flips beyond the first change}\par
+\vspace{-5pt}
+\includegraphics[width=\linewidth]{figures/fast-overhead.pdf}
+{\small\color{muted}The green curve bounds the mean excess for either completion of the faster rule on page 8. At $p=1/2$ the total mean is below $3.037740$. Endpoints show one-sided limits. The proof covers the continuum by rational inequalities.}
+
+\sub{Road map.} Pages 2--3 give simple rules with $T(L)\le2L$ and $R(p)<0.162$. Pages 4--7 give a critical-slope completion using [1]. Page 8 replaces the startup to obtain $R(p)<0.0967$ with either completion. The executable rule has $T(L)\le2L$ except for $T(7)\le24$.
+\newpage
+
+\heading{1\quad Decide early on mixed blocks}
+Use a sign for the output. Describe the rule for initial symbol zero. For initial symbol one, complement every input bit and reverse the final sign. Inside this description $p$ denotes the probability of a reference zero. The opposite orientation exchanges $p,q$.
+
+\sub{Start.} If $L=1,2,3$, stop at the first change with signs $+,+,-$, respectively. These lengths balance together because the zero-start signed mass is $pq(1+p-p^2)=pq(1+pq)$, symmetric in $p,q$. Otherwise four zeros have appeared.
+
+\sub{Schedule.} Choose $d=8$ or $16$. After the first four zeros, process a block of length $4$, then one of length $8$ if $d=16$, then consecutive blocks of length $d$. An all-zero block advances to the next block. A mixed block gives a sign. An all-one block of length $m<d$ gives $+$. An all-one block of length $d$ calls a completion. Thus the exceptional prefixes and their complements are exactly
+\[
+               0^{d(i+1)}1^d,\qquad i=0,1,2,\ldots .
+\]
+
+\sub{Decisions within a block of length $m$.} If the block starts with $r\ge1$ zeros followed by a one, stop on that one with the $r$th sign below. Adjacent groups in the last row are just for readability.
+\[
+\begin{array}{c|l}
+ m & \text{signs in order for } r=1,\ldots,m-1\\ \hline
+ 4 & -\ +\ -\\
+ 8 & -\ -\ +\ -\ +\ +\ -\\
+ 16& -\ -\ +\ -\quad +\ +\ -\ -\quad +\ +\ -\ +\quad -\ -\ +
+\end{array}
+\]
+If the block starts with one, give $+$ at prefix $10$. For $m=4$, give $-$ at $110$ and $+$ at $111$ (the fourth bit is immaterial). For $m\ge8$, give $+$ at $110$. After $111$ there are $m-3$ positions. For each number $j\ge1$ of zeros among them, give the following number $n_{m,j}$ of negative signs, with the rest positive. The all-one case follows the schedule.
+\[
+ \begin{array}{c|l}
+ m & (n_{m,1},\ldots,n_{m,m-3})\\ \hline
+ 8 &(3,7,8,4,0)\\
+ 16&(7,45,176,467,886,1232,1264,948,504,176,32,0,0)
+ \end{array}
+\]
+For $m=8$ give $-$ immediately if the next two bits after $111$ differ. This accounts for $2\binom{3}{j-1}$ negatives in class $j$. Fill the remaining quota in lexicographic order among the remaining words. For $m=16$ use lexicographic order throughout.
+
+\sub{Check.} Pad every early decision to length $m$. With $\epsilon_{m,r}$ the displayed signs, the signed count of mixed words with $j$ zeros, $1\le j<m$, is
+\[
+ \sum_{r=1}^{j}\epsilon_{m,r}\binom{m-1-r}{j-r}
+       +\binom{m-1}{j}-2n_{m,j}=0 .
+\]
+Use zero for invalid binomial indices and missing entries, with $n_{4,1}=n_{4,2}=1$, $n_{4,3}=0$. Each identity follows by substitution. Hence each mixed block balances even with the starting orientation fixed. The earlier all-one exits at $m<d$ have mass $p^m q^m$ and cancel against their complements.
+\newpage
+
+\heading{2\quad How often is extra work needed?}
+\sub{Elementary completion.} Regard the first $d$ identical bits as one constant block. Merge aligned adjacent blocks of equal size, doubling the size at each level. Read from left to right. A mixed base block emits its sign by page 2. Two homogeneous children with different symbols emit $+$ for $0,1$ and $-$ for $1,0$ in the reference orientation. Identical children pass their symbol up. Stop at the first emission.
+
+For a subtree after the initial block, a mixed base block balances for each reference orientation. Inductively an output from the left child balances, one from the right balances conditional on a homogeneous left child, and opposite homogeneous children of length $a$ have equal masses $p^a q^a$. The leftmost subtree uses the separately balanced startup of page 2, with the same conclusion after combining the two orientations. In particular an opposite pair containing the first symbol has opposite signs on the two complementary inputs. The only survivors at each dyadic horizon are constant words. For $L\ge d$ the first horizon $2^k d>L$ is at most $2L$. Earlier lengths satisfy $T(L)\le2L$ directly, including $L=1$. At the exceptional prefix with $L=d(i+1)$ the remaining cost is at most $di$.
+
+\sub{Both completions.} Page 4 gives a critical completion using at most $A_d+di$ extra flips at that same prefix, where $A_d=46+2d$. Let $D_d(x)=1+x+\cdots+x^{d-1}$ and
+\[
+ f_8(y)=1+y+5y^2-6(1-y)y^3,\qquad f_{16}(y)=1+y+13y^2 .
+\]
+These are mean numbers of further flips conditional on the first one occurring at the start of that block, before completion. At $m=8$ the early negative exit saves three flips with conditional probability $2(1-y)y^3$. At $m=4$ the corresponding mean is $1+y$.
+
+For $(x,y)=(p,q)$ or $(q,p)$ put
+\begin{align*}
+ B_d(x,y)&=x^4y(1+y)+\mathbf1_{\{d=16\}}x^8y f_8(y)
+                  +\frac{x^d f_d(y)}{D_d(x)},\\
+ J_d(x,y)&=\frac{A_d x^d y^{d-1}}{D_d(x)}
+                    +\frac{d x^{2d}y^{d-2}}{D_d(x)^2}.
+\end{align*}
+The last term of $B_d$ sums $x^{d(i+1)}y f_d(y)$ over $i\ge0$. The bound $J_d$ sums $x^{d(i+1)}y^d(A_d+di)$, using $1-x^d=yD_d(x)$. Thus
+\[
+ R(p)\le U_d(p):= B_d(p,q)+B_d(q,p)+J_d(p,q)+J_d(q,p).
+\]
+
+\sub{An exact positivity certificate.} Take $c_8=0.1612$, $c_{16}=0.1594$. The polynomial $P=(c_d-U_d)D_d(p)^2D_d(1-p)^2$ has degree $n=36,76$ respectively. For each $a=0,\ldots,31$ expand
+\[
+ [64(1+t)]^n P\left(\frac{a+(a+1)t}{64(1+t)}\right).
+\]
+All coefficients are strictly positive, including the leading ones. The \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/scripts/fast/verify_fast.py}{\texttt{verify\_fast.py}} checks these $1184+2464$ signs by integer arithmetic after clearing the denominator of $c_d$. Taking $0\le t\le\infty$ covers $[0,1/2]$. Symmetry finishes the proof.
+\newpage
+\heading{3\quad A symmetric completion at the critical slope}
+Here is the change that permits a smaller deadline slope. Let $s=pq$. The exceptional zero-start prefix at index $i$ has probability $s^d p^{di}$. Seek integers $z_{ij}$ and degrees $K_i$ such that
+\[
+  Z_i(p)=\sum_{j=0}^{K_i} z_{ij}p^j q^{K_i-j},\qquad
+  |z_{ij}|\le\binom{K_i}j,\qquad z_{ij}\equiv\binom{K_i}j\pmod 2,
+\]
+and $\sum_{i\ge0} p^{di} Z_i(p)=F(pq)$ for a symmetric target. Then read $K_i$ more bits and give $+$ to the first $(\binom{K_i}j+z_{ij})/2$ words with $j$ zeros in lexicographic order. The two starting orientations contribute $s^d F(s)$ and $-s^d F(s)$ and cancel.
+
+\sub{Deadline.} Use the degree profile from Appendix B of [1]. Write $k_0=0$ and let $k_\ell$ be the floor of a rational lower approximation to $b\ell$ with error less than $0.01$. Thus
+\[
+ b\ell-1.01< k_\ell\le b\ell,\qquad r_\ell=47+k_\ell,\qquad
+ K_i=r_{di+d-1}+d-1.
+\]
+The increments of $k_\ell$ are zero or one. At $L=d(i+1)$ the total cost satisfies
+\[
+ L+d+K_i\le \opt L+46+2d-b,
+ \qquad K_i\le 46+2d+di .
+\]
+All other exits readily satisfy the same affine bound. The construction is for a finite additive allowance, independent of $p$.
+
+\sub{Target.} The analytic input from [1] is the real-symmetric Riemann map $u$ to the unit disk, fixing zero with $u'(0)=1$, on the critical domain
+\[
+ \Omega=\{w(1-w):\min(|w|,|1-w|)(|w|+|1-w|)^b<1\}.
+\]
+Here $1.3773<1+b<1.3777$. The normalization comes from the capacity equation of [1]. Write $p_0(s)=s+p_0(s)^2$ for the inverse branch at zero with $p_0(0)=0$. Construct
+\[
+ F(s)=1-4s+H(s),\quad H(s)=\sum_{n\ge d} e_n u(s)^n,\quad
+ F\in\Z[[s]],\quad F\equiv\frac1{1-p_0(s)^d}\pmod 2 .
+\]
+These requirements hold through degree $d-1$ before any choices. At degree $n$ approximate the previous contribution $a$ within $0.01$. Take the closest prescribed-parity integers strictly below the approximation minus $0.02$ and strictly above it plus $0.02$. Subtract $a$ from each to get choices of $e_n$ straddling zero, of modulus below $2.1$. Since $u(s)^n=s^n+O(s^{n+1})$, either choice gives the required coefficient. The series converges normally on compact subsets. Substituting $s=pq$ gives the necessary parity $1/(1-p^d)$ as a formal series at $p=0$.
+
+We apply the contour method to $H$ alone. This separates a polynomial giving interior slack from the correction, whose first $d$ Taylor coefficients vanish. The next page specifies the estimates from [1] and the changes to the argument.
+\newpage
+
+\heading{4\quad Choosing the real coefficients simultaneously}
+Use the reference curve $\Gamma$ and fixed interior deformation $\Gamma'$ from [1, Appendix B]. With $S=|w|+|1-w|$, $\Gamma$ bounds the union of $\{|w|S^b<1\}$ and $\{S<1.6\}$. Put $a=|w|/S$ on the reference curve and use its prescribed analytic continuation on the displaced arc. Define $a_h=a+(-1)^{h+1}0.003$,
+\[
+ P_m=\prod_{h=1}^m\left((1-a_h)\frac{1-p}{1-w}+a_h\frac p w\right),
+ \quad Y_0=1,\quad Y_{\ell+1}=(p/w)^{\ell+1}P_{r_\ell}.
+\]
+Use the rows
+\[
+ W_\ell(p)=\frac1{2\pi\ii}\int_{\Gamma'} H(w(1-w))
+         \frac{Y_\ell-Y_{\ell+1}}{p^\ell(w-p)}\,\dd w .
+\]
+Cancellation at $p=w$ gives degree at most $r_\ell$. Conjugation makes the polynomials real. Telescoping near zero gives $H(pq)=\sum_{\ell\ge0}p^\ell W_\ell(p)$ as germs, since on the fixed interior curve the normalized coefficient norm of each linear factor is strictly below one. Write $[P]_{m,j}$ for the coefficient of $p^j q^{m-j}$ divided by $\binom mj$ at degree $m$.
+
+\sub{Response norms.} For a linear functional let $V$ be the $\ell^2$ norm of its responses to the modes $u^n$, $n\ge d$. In [1, (B.3)--(B.4)] the multiplier $(1-2s)^5/(w^2(1-w))$ is bounded by $600$. It is now identically one. The contour, degree profile, and kernels are unchanged, so the same Cauchy--Schwarz estimates with (B.1)--(B.2) give, for $\ell\ge1$,
+\[
+ V([W_\ell]_{r_\ell,j})\le
+ \frac{10}{2\pi}\,80\cdot4\sqrt{1000}\,1.6^{-47}(\ell+1)^{-1/8}
+ <5\cdot10^{-6}(\ell+1)^{-1/8}.
+\]
+For $t=j/47$, $v=t(1-t)$, $A=1-t+te^{\ii\theta}$, $Z=te^{\ii\theta}/A$, $b_j=\binom{47}j t^j(1-t)^{47-j}$, take the near integral from (B.4),
+\[
+ I_j=\frac1{2\pi b_j}\int_{|A|\ge0.67}e^{-\ii j\theta} A^{47}H(Z(1-Z))\,\dd\theta .
+\]
+Use $-\pi\le\theta\le\pi$ and endpoint powers $0^0=1$. The error $E_j=[W_0]_{47,j}-I_j$ has $V(E_j)\le(10\sqrt{12}/(2\pi))40\cdot10\cdot0.67^{47}<1.5\cdot10^{-5}$. The disk $|s|<0.68$ lies in $\Omega$ by [1]. Thus $|u|\le v/(0.68|A|^2)<0.82$ here. Since $b_j>0.1$ and $47-2d\ge0$,
+\[
+ |A|^{47}|H(Z(1-Z))|\le 2.1(v/0.68)^d |A|^{47-2d}/0.18, \qquad |I_j|\le21(0.25/0.68)^d/0.18 .
+\]
+
+\sub{Digit selection.} For responses $\alpha_n$ use
+$w_*\exp(-2.3\lambda^2\sum\alpha_n^2)\cosh(\lambda\sum e_n\alpha_n)$
+over the prefix. Use $(w_*,\lambda)=((\ell+1)^{-3},20000\log(\ell+2))$ for positive rows and $(1,20000)$ for the $48$ errors. The initial sum is below $99$.
+\newpage
+
+\heading{5\quad From analytic rows to actual words}
+The two choices of each digit have convex weights of mean zero. Their weighted average satisfies $\E\exp(te_n)\le\cosh(2.1t)\le\exp(2.3t^2)$ by convexity. Thus the average new potential does not increase. Choose the smaller approximate value with summable errors totaling less than one. As in [1], after $m$ choices a term divided by its weight is at most $e^{m/2}$ by Cauchy--Schwarz and completing the square. This bounds the tail effectively. The map, interior integrals and near integrals are computable by [1]. No random choices or equality tests of computable reals are needed.
+
+Each functional is bounded by $\log(200/w_*)/\lambda+2.3\lambda V^2$. The infinite digit sums converge absolutely for fixed functionals on the interior loop and near arcs. Consequently
+\[
+ \|W_\ell\|_{r_\ell}<0.0005\quad(\ell\ge1),\qquad |E_j|<0.0004 ,
+\]
+where the norm is the largest absolute normalized coefficient. Use $\log(\ell+2)/(\ell+1)^{1/4}<3$.
+
+\sub{Collect $d$ successive rows.} Form
+\[
+ U_i(p)=\mathbf1_{\{i=0\}}(1-4pq)+\sum_{h=0}^{d-1}p^hW_{di+h}(p)
+\]
+at degree $K_i$. Multiplication by $p$ and degree elevation by $p+q$ are contractions. Thus $\|U_i\|_{K_i}<0.008$ for $i\ge1$, and $\|U_0-(1-4pq)\|_{K_0}<0.044$ for $d=8$ and $<0.008$ for $d=16$. Here $K_0=56,67$ respectively. The normalized coefficients of $1-4pq$ are $1-4j(K_0-j)/(K_0(K_0-1))$. At every interior index the unnormalized reserve to either binomial limit exceeds $1.1$, since $4-56(0.044)>1.1$ and $4-67(0.008)>1.1$.
+
+\sub{Integral rounding.} Define $B_{ij}=p^{di+j}q^{K_i-j}$. The unnormalized entries $u_{ij}$ satisfy $p^{di}U_i(p)=\sum_j u_{ij}B_{ij}$. First construct a formal integral representation $c$ of $F(pq)$ by starting with all binomial entries, representing $1/(1-p^d)$. Correct degrees $di+j$, $0\le j<d$, successively by even changes at $(i,j)$. Each corresponding basis element has leading coefficient one. For $j\ge d$ the exact transfer is
+\[
+ B_{ij}=\sum_{t=0}^{n_i}\binom{n_i}t B_{i+1,j-d+t},\qquad
+ n_i=d+K_{i+1}-K_i .
+\]
+Indeed this inserts $(p+q)^{n_i}=1$. Let $Q_{ij}$ be the relation array with a $+1$ at the source and negative entries at its destinations. Eliminate $c-u$ row by row. In each current row the first $d$ entries vanish successively since the remaining array represents zero and later rows start at degree $d(i+1)$. Subtract multiples of $Q_{ij}$ to clear the rest. This gives $c-u=\sum\gamma_{ij}Q_{ij}$, locally finite in each coordinate.
+
+Replace each $\gamma_{ij}$ by $\Delta_{ij}$ differing by an even integer and of modulus below $1.1$, using an approximation within $0.01$. Then $z=u+\sum\Delta_{ij}Q_{ij}$ is integral with the required parities. Its exact entries are computed from $c$ and the even changes.
+\newpage
+\heading{6\quad Checking the size of the rounded counts}
+In row zero there is no incoming transfer. Thus the interior reserve just proved is enough. At every later row let $t=\min(j,K_i-j)$. An incoming transfer at column $j$ has summation index at most $j$, and its distance from the other end of the summation range is at most $K_i-j$. In fact the source columns range from $d$ to $K_{i-1}$. Since the sum is over distinct indices, the change in a single entry is bounded by
+\[
+ 1.1\left(1+\sum_{a=0}^{\min(t,n)}\binom na\right),
+ \qquad n=\begin{cases}12&d=8,\\23&d=16.\end{cases}
+\]
+Here $n_{i-1}\le n$ follows from $b<0.3777$ and the degree profile. For $1\le t\le \lfloor K_0/2\rfloor$ the displayed bound is below $0.992\binom{K_0}t$, a finite check in the supplied script. For larger $t$ use $1.1(1+2^n)<0.992\binom{K_0}{\lfloor K_0/2\rfloor}$ and monotonicity up to the middle of each row. This proves the interior inequalities. At an edge the new entry is odd, of modulus at most $1.044+1.1$ in row zero and $0.008+2.2$ in later rows. It must therefore be $+1$ or $-1$.
+
+\sub{From formal series to probabilities.} Every transfer is a polynomial identity. At each power of $p$ only finitely many rows enter, so the formal identity with $F(pq)$ survives the rounding. On a complex neighborhood of each real point $0\le p<1$, choose $|p|(|p|+|1-p|)^b<1$. The row bound
+\[
+  |p^{di} Z_i(p)|\le |p|^{di}(|p|+|1-p|)^{K_i},
+  \qquad K_i\le bdi+O(1),
+\]
+gives locally uniform convergence. The identity theorem along the interval now proves the desired equality for every bias. Each count is computable using only finitely many preceding eliminations and the effective analytic construction of [1]. This completes the proof of the critical completion.
+
+\sub{Scope.} The supplied program executes the elementary completion. For the critical rule, the analytical construction proves computability but evaluating the conformal map and the infinite potential may be expensive. The program checks the finite inequalities used here. It does not implement that analytic computation or verify the analytic lemmas of [1].
+
+\medskip
+{\large\bfseries References}\par
+{\small
+[1] C.~D. Long, \emph{Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction}, \href{https://hexagonmath.org/2612.01039v1}{Hexagon 2612.01039v1}. See the \href{https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/3f96f5e03431be0b7c500a491cc4e954961c50a5/logarithmic_capacity_fair_extraction.pdf}{archived manuscript}, especially the sections on computability and Appendix B, equations (B.1)--(B.4).
+
+[2] Q.~F. Stout and B.~Warren, \href{https://doi.org/10.1214/aop/1176993384}{Tree algorithms for unbiased coin tossing with a biased coin}, \emph{Annals of Probability} \textbf{12} (1984), 212--222.
+}
+\newpage
+\heading{7\quad A faster startup with just one exceptional length}
+Take $d=16$. Replace \emph{only} the decisions for $1\le L\le15$ on page 2. Only the branch $L=7$ can extend beyond flip 16 in this startup. On the disjoint event $L\ge16$ use the original 16-bit blocks and either completion. For a zero start, the signs at the first change, in order of $L$, are
+\[
+      -\quad-\quad+\quad+\quad-\quad-\quad *\quad+\quad+
+      \quad+\quad+\quad-\quad-\quad-\quad+ .
+\]
+At the star, $L=7$, the following finite tree takes up to 16 further flips. At depth $m$ after the change, each triple $(k,a,c)$ concerns live suffixes with $k$ zeros. Give $+$ to the first $a$, continue the next $c$, and give $-$ to the rest. Order by newest bit first, breaking ties recursively by the preceding bits, with zero before one. Missing entries have $a=c=0$. As before, complement and reverse the sign for initial one.
+\begin{center}
+\small
+\begin{tabular}{r l}
+\toprule
+$m$ & $(k,a_{mk},c_{mk})$\\
+\midrule
+0 & (0,0,1) \\
+1 & (0,0,1) \\
+2 & (0,0,1)\;\; (1,0,1) \\
+3 & (0,0,1)\;\; (1,0,2)\;\; (2,0,1) \\
+4 & (0,0,1)\;\; (1,0,3)\;\; (2,0,3) \\
+5 & (0,0,1)\;\; (1,0,4)\;\; (2,0,5)\;\; (3,0,3) \\
+6 & (0,0,1)\;\; (1,0,5)\;\; (2,0,9)\;\; (3,0,8)\;\; (4,2,1) \\
+7 & (0,0,1)\;\; (1,0,6)\;\; (2,0,14)\;\; (3,0,4)\;\; (4,0,9)\;\; (5,1,0) \\
+8 & (0,0,1)\;\; (1,0,7)\;\; (2,0,20)\;\; (3,0,18)\;\; (4,0,13)\;\; (5,0,9) \\
+9 & (0,0,1)\;\; (1,0,8)\;\; (2,0,27)\;\; (3,0,38)\;\; (4,0,7)\;\; (5,0,22)\;\; (6,9,0) \\
+10 & (0,1,0)\;\; (1,0,9)\;\; (2,0,35)\;\; (3,0,65)\;\; (5,0,29)\;\; (6,0,22) \\
+11 & (1,9,0)\;\; (2,0,44)\;\; (3,0,100)\;\; (5,0,12)\;\; (6,0,51)\;\; (7,21,1) \\
+12 & (2,44,0)\;\; (3,0,144)\;\; (6,0,63)\;\; (7,0,52)\;\; (8,1,0) \\
+13 & (3,0,144)\;\; (6,0,23)\;\; (7,0,115)\;\; (8,52,0) \\
+14 & (3,144,0)\;\; (4,0,69)\;\; (7,0,138)\;\; (8,115,0) \\
+15 & (4,69,0)\;\; (7,0,69)\;\; (8,138,0) \\
+16 & (8,69,0) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Fairness.} Put $w_{00}=1$, $w_{mk}=c_{m-1,k}+c_{m-1,k-1}$ for $m>0$, with out-of-range counts zero. The table gives $0\le a_{mk}+c_{mk}\le w_{mk}$ and $c_{16,k}=0$. With $\epsilon_L$ the signs above and $\epsilon_7=0$, the padded signed counts of zero-start words at horizon 24 for $L<16$ are
+\[
+ H_j=\sum_{L=1}^{15}\epsilon_L\binom{23-L}{j-L}
+     +\sum_{m,k}(2a_{mk}+c_{mk}-w_{mk})\binom{16-m}{j-7-k}.
+\]
+Direct substitution gives $H_j=H_{24-j}$, so the complementary orientations cancel. This calculation involves only the startup, which can be replaced independently of all later decisions.
+
+\sub{Cost.} In $B_{16}(x,y)$ on page 3 replace the first two terms by
+$\sum_{m,k} c_{mk}x^{7+k}y^{1+m-k}$. Each continuation charges one extra flip. The same positivity test with $c=0.0967$ gives degree $82$ and $2656$ strictly positive coefficients. The script also enumerates all $2^{16}$ suffixes for $L=7$ and verifies the costs. The new bound $T(7)\le24$ is compatible with $\opt L+78$. For the elementary completion $T(L)\le 2L$ still holds whenever $L\ne7$. This proves the result on page 1.
+
+\sub{Accuracy of the curve.} The mean lies between the plotted bound and that bound minus $J_{16}(p,q)+J_{16}(q,p)$. The latter sum is below $3.633\times10^{-8}$ uniformly. Clear the two squared denominators in the difference between this constant and the sum. With $p=t/(2+2t)$, multiplying by $(2+2t)^{76}$ gives 77 strictly positive coefficients, checked by the same script. Symmetry covers the other half of the interval.
+\end{document}

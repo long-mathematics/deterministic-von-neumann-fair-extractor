@@ -1,8 +1,8 @@
 # Deterministic von Neumann Fair Extraction: Optimal Pathwise Deadlines
 
-[**Hexagon 2612.01039v1**](https://hexagonmath.org/2612.01039v1) · [PDF](logarithmic_capacity_fair_extraction.pdf) · [Proof of the improved bound](notes/critical-splicing.md#results)
+[**Hexagon 2612.01039v1**](https://hexagonmath.org/2612.01039v1) · [PDF](logarithmic_capacity_fair_extraction.pdf) · [Improved deadline](notes/critical-splicing.md#results) · [Expected flips](notes/fast-fair-extraction.pdf)
 
-At the optimal slope, we have improved the upper bound on the least additive constant $D_{\ast}$ from $50-2C_{\mathrm{opt}}\approx47.245$ to **$7/2$**. The published paper has not yet been revised to include this improvement.
+The upper bound on the least additive constant $D_{\ast}$ at the optimal slope has improved from $50-2C_{\mathrm{opt}}\approx47.245$ to **$7/2$**. A different rule with the same slope saves **more than 0.9033 flips on average** over von Neumann at every bias. The published paper has not yet been revised to include either result.
 
 How quickly can a deterministic rule extract an exactly fair bit from independent tosses of a coin with unknown probability $p\in(0,1)$ of zero? The same rule must work for every bias, use no external randomness and terminate on **every nonconstant infinite binary sequence**.
 
@@ -23,6 +23,23 @@ No deterministic rule can achieve a smaller $C$ with any fixed finite $D$. This 
 **How this extractor works.** For $L=1,2,3$ it decides at the first change, balancing these three lengths together. For $L\ge4$ it uses a [separately fair infinite tail](notes/critical-splicing.md#how-the-splice-works). On `00001…`, the first change occurs at toss five. The extractor reads at most four more tosses, so **$T(4)\le9$**.
 
 [Proof of the deadline](notes/critical-splicing.md#results) · [Proof of the optimal slope](logarithmic_capacity_fair_extraction.pdf) · [Exact checks](scripts/README.md)
+
+### Expected flips
+
+Every universal rule must wait for the first change. With $q=1-p$, that takes $1/(pq)-1$ flips on average. Von Neumann uses exactly **one extra flip** on average. The [fast extractor](notes/fast-fair-extraction.pdf) uses **fewer than 0.0967 extra flips** for every bias. Writing $\tau$ for the actual flip count, the same rule satisfies both bounds.
+
+$$
+T(L)\le C_{\mathrm{opt}}L+78,\qquad
+\mathbb{E}_p[\tau] < \frac{1}{pq}-0.9033.
+$$
+
+For initial runs shorter than 16, only $L=7$ requires any flips after the change. Longer runs use blocks of 16. The rule reserves the capacity construction for the rare case of a whole block of the opposite symbol. At $p=1/2$ it takes **3.037740 flips** on average, rounded to six decimals, compared with 4 for von Neumann.
+
+[![Mean flips after the first change by bias. The fast upper bound stays below 0.0967, while von Neumann uses one extra flip.](figures/extra-flips.png)](figures/fair-bit-comparison.png)
+
+The red curve also bounds the [executable version](scripts/fast/README.md), which uses dyadic merging and stops by $2L$ except for $T(7)\le24$. The earlier affine and uniform rules use their full schedules in this comparison.
+
+[Full graph with total flips](figures/fair-bit-comparison.png) · [Interactive calculator (download HTML)](figures/fair-bit-calculator.html) · [Proof and exact checks](scripts/fast/README.md#verification)
 
 ### Why logarithmic capacity determines the slope
 
@@ -92,6 +109,7 @@ Glazer’s online $n=L+1$ includes the first change. His [*American Mathematical
 | Potential theory | [Proof guide and classical references](notes/potential-theory.md) · [Convergent approximations](notes/affine-optimality-and-finite-groups.md#1-baseline-and-scope-of-the-lower-bound) |
 | Optimal slope and logarithmic savings | [Capacity manuscript](logarithmic_capacity_fair_extraction.pdf) · [Source](logarithmic_capacity_fair_extraction.tex) |
 | Explicit allowance and uniform ceiling | [Splicing proofs](notes/critical-splicing.md) · [Certificates](scripts/splicing/README.md) |
+| Expected flips | [Proof](notes/fast-fair-extraction.pdf) · [Source](notes/fast-fair-extraction.tex) · [Code and comparison guide](scripts/fast/README.md) |
 | Separate balance | [Dyadic manuscript](deterministic_von_neumann_fair_extractor.pdf) · [Source](deterministic_von_neumann_fair_extractor.tex) · [Grouped blocks](notes/grouped-extractor.pdf) |
 | Extensions | [Same affine infimum for fixed nontrivial finite rational output laws](notes/multi-output-capacity.md) · [Loaded dice](notes/extensions-grouped-pass.md) |
 | Reproduction | [Exact checks, recorded results and build instructions](scripts/README.md) |
@@ -102,7 +120,7 @@ The manuscripts and proof notes are model-assisted research drafts awaiting inde
 
 Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](https://hexagonmath.org/2612.01039v1), Hexagon 2612.01039v1, December 10, 2026. [Citation metadata](CITATION.cff).
 
-For the subsequent improvements to the allowance and uniform ceiling, see [*Splicing at the Critical Slope for Deterministic Fair Extraction*](notes/critical-splicing.md), December 10, 2026, and its [certificates](scripts/splicing/README.md).
+For the subsequent improvements to the allowance and uniform ceiling, see [*Splicing at the Critical Slope for Deterministic Fair Extraction*](notes/critical-splicing.md), December 10, 2026, and its [certificates](scripts/splicing/README.md). For the expected-cost result, see [*Uniform savings at the optimal fair-extraction slope*](notes/fast-fair-extraction.pdf), December 10, 2026.
 
 ## License
 

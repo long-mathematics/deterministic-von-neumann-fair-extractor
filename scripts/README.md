@@ -25,6 +25,15 @@ diff -u scripts/splicing/verification.txt /tmp/splicing.txt
 
 The [certificate guide](splicing/README.md) links the checks to the proof. They cover the finite cutoffs, the 31-row witness and obstruction, the interval bounds through degree 4999, and the constants for the analytic estimate from degree 5000 onward. The runner compiles into temporary directories and reproduces the [recorded output](splicing/verification.txt).
 
+### Expected flips at the critical slope
+
+A [guide to the fast rule](fast/README.md) explains the two completions, the exact bounds, and how to regenerate the figures and use the calculator.
+
+```sh
+python3 scripts/fast/verify_fast.py > /tmp/fast-verification.txt
+diff -u scripts/fast/verification.txt /tmp/fast-verification.txt
+```
+
 ### Capacity manuscript allowance and exact finite reductions
 
 ```sh
@@ -89,9 +98,10 @@ python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 102
 
 ### Building the manuscripts
 
-Build the two manuscripts independently.
+Build from the repository root. The companion note uses the tracked figure in `figures/`.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error logarithmic_capacity_fair_extraction.tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error deterministic_von_neumann_fair_extractor.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build notes/fast-fair-extraction.tex
 ```
