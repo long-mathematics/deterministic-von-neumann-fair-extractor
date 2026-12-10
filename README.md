@@ -1,5 +1,9 @@
 # Deterministic von Neumann Fair Extraction: Optimal Pathwise Deadlines
 
+[**Hexagon submission 2612.01039 (PDF)**](logarithmic_capacity_fair_extraction.pdf) · [Proof of the improved bound](notes/critical-splicing.md#results)
+
+At the optimal slope, we have improved the upper bound on the least additive constant $D_{\ast}$ from $50-2C_{\mathrm{opt}}\approx47.245$ to **$7/2$**. The paper is awaiting moderator review at Hexagon and has not yet been revised to include this result.
+
 How quickly can a deterministic rule extract an exactly fair bit from independent tosses of a coin with unknown probability $p\in(0,1)$ of zero? The same rule must work for every bias, use no external randomness and terminate on **every nonconstant infinite binary sequence**.
 
 Von Neumann’s pair rule can run forever on `00110011…`. Here we require a deadline. Let $L$ be the initial run length, so the first change occurs at toss $L+1$. Write $T(L)$ for the worst total number of tosses over **both initial symbols and all continuations** with that run length.
@@ -12,7 +16,7 @@ $$
 \boxed{T(L)\le CL+D=C_{\mathrm{opt}}L+\frac{7}{2}\qquad(L\ge1).}
 $$
 
-The **optimal slope** is $C=C_{\mathrm{opt}}=1+b_*\approx1.37752463$. Our **best proved allowance** at this slope is $D=7/2=3.5$. Whether a smaller allowance suffices remains open.
+The **optimal slope** is $C=C_{\mathrm{opt}}=1+b_{\ast}\approx1.37752463$. Our **best proved allowance** at this slope is $D=7/2=3.5$. Whether a smaller allowance suffices remains open.
 
 No deterministic rule can achieve a smaller $C$ with any fixed finite $D$. This includes adaptive rules, regardless of whether they group run lengths into blocks. The only fairness requirement here is that the two outputs have equal probability for every bias. Imbalances at different run lengths may cancel.
 
@@ -26,12 +30,12 @@ No deterministic rule can achieve a smaller $C$ with any fixed finite $D$. This 
 
 **Why a faster rule is impossible.** Fairness for every bias lets us join the signed probability series for the two starting symbols into one analytic function. Modulo two, the signs coincide, so the series remembers only the probability of the starting symbol. This forces incompatible conditions at $p=0$ and $p=1$ for any rational function.
 
-A shorter deadline guarantees convergence over a larger region of complex biases. In the variable $t=1/[p(1-p)]$, a slope $1+b$ confines the possible singularities of the resulting integer series to a [compact set $K_b$](notes/capacity-threshold-pass.md). [Pólya’s theorem](notes/potential-theory.md#why-the-capacity-test-is-sharp-below-the-threshold) measures this set by its **logarithmic capacity**. If $\operatorname{cap}(K_b)<1$, every such integer series must be rational, contradicting the parity argument.
+A shorter deadline guarantees convergence over a larger region of complex biases. In the variable $t=1/[p(1-p)]$, a slope $1+b$ confines the possible singularities of the resulting integer series to a [compact set](notes/capacity-threshold-pass.md) $K_b$. [Pólya’s theorem](notes/potential-theory.md#why-the-capacity-test-is-sharp-below-the-threshold) measures this set by its **logarithmic capacity**. If $\mathrm{cap}(K_b)<1$, every such integer series must be rational, contradicting the parity argument.
 
 **From the threshold to an extractor.** The same geometry supplies the construction. At the unique root
 
 $$
-\operatorname{cap}(K_{b_*})=1,\qquad C_{\mathrm{opt}}=1+b_*,
+\mathrm{cap}(K_{b_{\ast}})=1,\qquad C_{\mathrm{opt}}=1+b_{\ast},
 $$
 
 the normalized conformal map $u$ in the variable $s=p(1-p)$ satisfies $u(s)=s+O(s^2)$. Consequently $u(s)^n$ starts with $s^n$. We can adjust the coefficient of degree $n$ to an integer of the required parity without changing earlier coefficients. The proof then turns these coefficients into counts of words assigned to each output, preserving exact fairness and the deadline.
@@ -45,11 +49,11 @@ A different extractor in the capacity manuscript achieves $T(L)\le C_{\mathrm{op
 Now require equal output probabilities **within each block** $N\le L<2N$ for every $N=2^k$ with $k\ge0$ and every bias. The sharp slope increases to
 
 $$
-C_* = 1+\frac{2\log\varphi}{\log 5}\approx1.59798744,
+C_{\ast} = 1+\frac{2\log\varphi}{\log 5}\approx1.59798744,
 \qquad \varphi=\frac{1+\sqrt5}{2}.
 $$
 
-The [dyadic extractor](deterministic_von_neumann_fair_extractor.pdf) achieves $T(L)\le\lceil C_*L\rceil$. The [matching lower bound](notes/grouped-extractor.pdf) holds even if each length has its own deadline. For separately balanced pairs of consecutive dyadic blocks the optimal slope lies between [1.550520…](notes/global-affine-constant.pdf) and [1.585](notes/grouped-extractor.pdf).
+The [dyadic extractor](deterministic_von_neumann_fair_extractor.pdf) achieves $T(L)\le\lceil C_{\ast}L\rceil$. The [matching lower bound](notes/grouped-extractor.pdf) holds even if each length has its own deadline. For separately balanced pairs of consecutive dyadic blocks the optimal slope lies between [1.550520…](notes/global-affine-constant.pdf) and [1.585](notes/grouped-extractor.pdf).
 
 More generally, [every partition into separately fair finite groups](notes/affine-optimality-and-finite-groups.md#2-a-uniform-gap-for-every-separately-balanced-finite-grouping) forces a slope above $13/9$. The unrestricted extractor avoids this cost by balancing an entire infinite tail together.
 
@@ -67,13 +71,13 @@ At $L=19$ this rule uses 28 tosses, while the exact $27/19$ ceiling permits 27. 
 
 ### How small can the allowance be?
 
-At the optimal slope, the least real allowance $D_*$ satisfies $2-C_{\mathrm{opt}}\le D_*\le7/2$. The lower bound comes from the two tosses needed at $L=1$. **Can we take $D=1$?** A compactness argument connects this question to the uniform ceiling.
+At the optimal slope, the least real allowance $D_{\ast}$ satisfies $2-C_{\mathrm{opt}}\le D_{\ast}\le7/2$. The lower bound comes from the two tosses needed at $L=1$. **Can we take $D=1$?** A compactness argument connects this question to the uniform ceiling.
 
 $$
-D_*\le1\quad\Longleftrightarrow\quad C_{\mathrm{zero}}=C_{\mathrm{opt}}.
+D_{\ast}\le1\quad\Longleftrightarrow\quad C_{\mathrm{zero}}=C_{\mathrm{opt}}.
 $$
 
-By the [allowance-one reduction](notes/critical-splicing.md#reduction-at-allowance-one), it is necessary and sufficient to balance the tail $L\ge4$ using at most $\lfloor b_*L\rfloor$ tosses after the first change. The equivalence concerns infima. Attainment at the exact ceiling is a [separate question](notes/uniform-ceiling-pass.md).
+By the [allowance-one reduction](notes/critical-splicing.md#reduction-at-allowance-one), it is necessary and sufficient to balance the tail $L\ge4$ using at most $\lfloor b_{\ast}L\rfloor$ tosses after the first change. The equivalence concerns infima. Attainment at the exact ceiling is a [separate question](notes/uniform-ceiling-pass.md).
 
 ## Classical references and related work
 
@@ -97,8 +101,6 @@ The manuscripts and proof notes are model-assisted research drafts awaiting inde
 ## Citation
 
 Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](logarithmic_capacity_fair_extraction.pdf), December 10, 2026. [Citation metadata](CITATION.cff).
-
-**Hexagon submission.** The PDF and source preserve the version submitted as `hexagon:2612.01039`. Its last recorded status was awaiting moderator review.
 
 For the subsequent improvements to the allowance and uniform ceiling, see [*Splicing at the Critical Slope for Deterministic Fair Extraction*](notes/critical-splicing.md), December 10, 2026, and its [certificates](scripts/splicing/README.md).
 

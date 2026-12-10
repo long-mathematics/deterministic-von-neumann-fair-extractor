@@ -9,12 +9,12 @@ the arguments below do not independently formalize its proof.
 
 ## 1. The capacity-one boundary obstruction
 
-Write $b_* = C_{\rm opt} - 1$. The continuity and strict monotonicity result in
-[the capacity note](capacity-threshold-pass.md) gives $\operatorname{cap}(K_{b_*}) = 1$.
+Write $b_{\ast} = C_{\rm opt} - 1$. The continuity and strict monotonicity result in
+[the capacity note](capacity-threshold-pass.md) gives $\mathrm{cap}(K_{b_{\ast}}) = 1$.
 
 **Theorem.** Suppose a globally fair rule has
 
-$$T(L)\le (1+b_*)L+o(L).$$
+$$T(L)\le (1+b_{\ast})L+o(L).$$
 
 Let f be its glued zero-orientation signed probability function, and put
 s=p(1-p). At least one of
@@ -23,7 +23,7 @@ $$U(s)=f(p)+f(1-p),\qquad
 V(s)=\frac{f(p)-f(1-p)}{2p-1}$$
 
 has the property that its Laurent germ G(1/t) has the entire curve
-$\partial K_{b_*}$ as a natural boundary. In particular $f$ is not D-finite
+$\partial K_{b_{\ast}}$ as a natural boundary. In particular $f$ is not D-finite
 (and therefore is neither algebraic nor rational).
 
 Here a natural boundary means that there is no holomorphic continuation
@@ -33,11 +33,11 @@ polynomial coefficients.
 
 ### Proof
 
-Put S(p)=|p|+|1-p| and D_0={p: |p|S(p)^{b_*}<1}.
+Put $S(p)=|p|+|1-p|$ and $`D_0=\{p: |p|S(p)^{b_{\ast}}<1\}`$.
 The contribution of run length L is bounded on compact subsets of D_0
 by a fixed factor times
 
-$$\bigl(|p|S(p)^{b_*}\bigr)^L S(p)^{o(L)}.$$
+$$\bigl(|p|S(p)^{b_{\ast}}\bigr)^L S(p)^{o(L)}.$$
 
 The exponential decay dominates the subexponential factor uniformly on
 each compact subset. Thus the orientation series is holomorphic on D_0.
@@ -47,11 +47,11 @@ and their incompatible residues at zero and one are unchanged by the
 o(L) allowance. Hence f is not rational. The descended functions U,V
 have integral Taylor coefficients, are holomorphic on the image of
 D_0 union (1-D_0), and at least one is nonrational. Consequently the
-corresponding G(1/t) is holomorphic on the exterior of K_{b_*}.
+corresponding G(1/t) is holomorphic on the exterior of $K_{b_{\ast}}$.
 
 We use the following capacity-one form of the integer-series obstruction.
 If K is a filled Jordan compactum containing zero in its interior,
-$\operatorname{cap}(K)=1$, and a Laurent series with integer coefficients is holomorphic
+$\mathrm{cap}(K)=1$, and a Laurent series with integer coefficients is holomorphic
 on the exterior of $K$, then it is either rational or has $\partial K$ as a
 natural boundary. Indeed, suppose it extends through one boundary point.
 Indent the boundary inside a sufficiently small continuation neighborhood,
@@ -102,7 +102,7 @@ integer D and an algorithm for a fair extractor satisfying
 $$T(L)\le (1+b)L+D.$$
 
 One can alternatively supply, as input, a rational monic polynomial Q
-with all zeros in $\operatorname{int}(K_b)$ and minimum modulus above one on $\partial K_b$.
+with all zeros in $\mathrm{int}(K_b)$ and minimum modulus above one on $\partial K_b$.
 The procedure is not a claim of a small or practical value of D.
 
 ### Effective steps
@@ -140,10 +140,10 @@ The procedure is not a claim of a small or practical value of D.
 
 4. The contour kernel gives a computable bound
 
-   $$\|W_i\|_{\mathrm{Bernstein}}
-      \le C' S_*^{-M}(1+\delta)^{-i}\quad(i\ge1),$$
+   $$\lVert W_i\rVert_{\mathrm{Bernstein}}
+      \le C' S_{\ast}^{-M}(1+\delta)^{-i}\quad(i\ge1),$$
 
-   with S_*>1 and computably bounded C'. Choose M so this is below 1/8.
+   with $S_{\ast}>1$ and computably bounded $C'$. Choose M so this is below 1/8.
    Cauchy bounds provide effective convergence of W_0 and its derivatives.
    Its required strict derivative and interval inequalities can therefore
    be certified after increasing M. Then enumerate the elevation degree
@@ -165,14 +165,16 @@ $(1+b)L+R+1-bN$. The finitely many smaller $L$ are handled by separately
 fair dyadic rules with $T(L)\le2L$. Thus an explicit valid output of the
 procedure is
 
-$$D=\left\lceil\max\{R+1-bN,\ (1-b)(N-1),\ 0\}\right\rceil.$$
+```math
+D=\left\lceil\max\{R+1-bN,\ (1-b)(N-1),\ 0\}\right\rceil.
+```
 
 For example, fixing $N=16$ and requiring $R\ge16$ allows the simpler
 choice $D=R+1$.
 
 All choices are eventually certified strict inequalities. This establishes
 computability of some finite allowance, but does not give its numerical
-value at 1.380 or control its size as b approaches b_*.
+value at 1.380 or control its size as $b$ approaches $b_{\ast}$.
 
 ## 3. Audit scope
 

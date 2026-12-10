@@ -29,13 +29,13 @@ $$
 U(s)=f(p)+f(q),\qquad V(s)=\frac{f(p)-f(q)}{2p-1}
 $$
 
-are holomorphic on $\Omega_b=\{pq:\min(|p|,|q|)S^b<1\}$. The apparent singularity at $p=q$ is removable. Both Taylor series at zero are integral because the inverse branch satisfies $p=s+p^2$ and $2p-1$ has constant term $-1$. At least one is nonrational, since the pair recovers $f$.
+are holomorphic on $`\Omega_b=\{pq:\min(|p|,|q|)S^b<1\}`$. The apparent singularity at $p=q$ is removable. Both Taylor series at zero are integral because the inverse branch satisfies $p=s+p^2$ and $2p-1$ has constant term $-1$. At least one is nonrational, since the pair recovers $f$.
 
 In the reciprocal coordinate $t=1/s$, either series $G(1/t)$ is holomorphic outside
 
-$$
+```math
 K_b=\{0\}\cup\{1/(pq):\min(|p|,|q|)S^b\ge1\}.
-$$
+```
 
 [Pólya's determinant argument](https://doi.org/10.1007/BF01459120) gives the obstruction. The rational-integer case of [Habegger and Schmidt, Theorem 4.2](https://doi.org/10.1017/fms.2023.112) says that a convergent integer series at infinity extending holomorphically throughout the connected complement of a compact set of capacity less than one must be rational. Applied to both series this contradicts parity.
 
@@ -43,17 +43,17 @@ The affine manuscript gives the argument directly. When the capacity is below on
 
 ## How the construction works above the threshold
 
-For a filled Jordan set $K$, normalize the exterior conformal map to the exterior disk by $\Phi(t)=t/c+O(1)$ at infinity. Then $c=\operatorname{cap}(K)$. Equivalently this is the exponential scale of the smallest sup norm of monic polynomials,
+For a filled Jordan set $K$, normalize the exterior conformal map to the exterior disk by $\Phi(t)=t/c+O(1)$ at infinity. Then $c=\mathrm{cap}(K)$. Equivalently this is the exponential scale of the smallest sup norm of monic polynomials,
 
-$$
+```math
 c=\lim_{n\to\infty}\left(\min_{\substack{Q\ {\rm monic}\\\deg Q=n}}\|Q\|_K\right)^{1/n}.
-$$
+```
 
 This relation is part of the classical equivalence between the Chebyshev constant, transfinite diameter and logarithmic capacity developed by [Fekete](https://doi.org/10.1007/BF01504345) and [Szegő](https://doi.org/10.1007/BF01187465). The manuscript uses an explicit approximation on level curves. The polynomial part of $(c\Phi)^n$ is a monic normalization of a [Faber polynomial](https://doi.org/10.1007/BF01444293). On a fixed outer level curve its relative error is exponentially small, by integrating the negative Laurent part on an intermediate curve.
 
-For $\operatorname{cap}(K_b)>1$, choose a slightly smaller compact set inside $K_b$ still of capacity greater than one. The level-curve estimate and winding number place all zeros of a monic polynomial inside $K_b$ with modulus greater than one on its boundary. A rational perturbation, a large power and controlled coefficient rounding give the same strict inequalities for a monic **integer** polynomial $P$.
+For $\mathrm{cap}(K_b)>1$, choose a slightly smaller compact set inside $K_b$ still of capacity greater than one. The level-curve estimate and winding number place all zeros of a monic polynomial inside $K_b$ with modulus greater than one on its boundary. A rational perturbation, a large power and controlled coefficient rounding give the same strict inequalities for a monic **integer** polynomial $P$.
 
-The [Fekete–Szegő theorem](https://doi.org/10.1007/BF01187931) supplies the classical context. For a conjugation-invariant compact set of capacity at least one, every neighborhood contains infinitely many complete conjugate sets of algebraic integers. The proof in [Rumely, §6.1, Theorem 6.1.2](https://people.math.harvard.edu/~demarco/Math295/Rumely_Chapter6_FeketeSzego.pdf) constructs a monic integer polynomial with its entire unit lemniscate $\{|P|\le1\}$ in that neighborhood. The strict margin above one lets us fit a neighborhood inside $K_b$. At capacity one the neighborhood conclusion alone gives no such margin.
+The [Fekete–Szegő theorem](https://doi.org/10.1007/BF01187931) supplies the classical context. For a conjugation-invariant compact set of capacity at least one, every neighborhood contains infinitely many complete conjugate sets of algebraic integers. The proof in [Rumely, §6.1, Theorem 6.1.2](https://people.math.harvard.edu/~demarco/Math295/Rumely_Chapter6_FeketeSzego.pdf) constructs a monic integer polynomial with its entire unit lemniscate $`\{|P|\le1\}`$ in that neighborhood. The strict margin above one lets us fit a neighborhood inside $K_b$. At capacity one the neighborhood conclusion alone gives no such margin.
 
 The remaining steps convert a polynomial into actual decisions. For $d=\deg P$ put $H(s)=s^dP(1/s)$. The inequality $|s|^d<|H(s)|$ on the closed image domain makes a triangular series with prescribed parity converge on a neighborhood. Cauchy integrals decompose the analytic target into real Bernstein coefficients for each run length. Rounding along exact polynomial identities preserves the sum while enforcing the binomial bounds and parities. Each resulting integer $a$ in a class of size $m$ can be implemented by giving $(m+a)/2$ words the positive sign. These steps are proved in the [affine manuscript, Sections 3–6](global-affine-constant.tex).
 
@@ -62,12 +62,12 @@ The remaining steps convert a polynomial into actual decisions. For $d=\deg P$ p
 Let $\psi:\mathbb D\to\Omega_b$ be the normalized Riemann map fixing zero with positive derivative. Then $1/\psi(1/t)$ maps the exterior disk to the exterior of $K_b$, so
 
 $$
-\operatorname{cap}(K_b)=1/\psi'(0)=1/r(\Omega_b,0).
+\mathrm{cap}(K_b)=1/\psi'(0)=1/r(\Omega_b,0).
 $$
 
-The [radial argument](capacity-threshold-pass.md) proves strict increase and continuity in $b$, hence a unique root $b_*$ at capacity one. The [Bergman kernel formula](https://www.mas.ucy.ac.cy/nickp/lectncm.pdf#page=54) gives a convergent equation for it. With area-orthonormal polynomials $P_{j,b}$, the roots of $\pi\sum_{j=0}^n|P_{j,b}(0)|^2=1$ decrease weakly to $b_*$. These roots give upper approximations. The certified two-sided bracket comes from separate polynomial tests.
+The [radial argument](capacity-threshold-pass.md) proves strict increase and continuity in $b$, hence a unique root $b_{\ast}$ at capacity one. The [Bergman kernel formula](https://www.mas.ucy.ac.cy/nickp/lectncm.pdf#page=54) gives a convergent equation for it. With area-orthonormal polynomials $P_{j,b}$, the roots of $\pi\sum_{j=0}^n|P_{j,b}(0)|^2=1$ decrease weakly to $b_{\ast}$. These roots give upper approximations. The certified two-sided bracket comes from separate polynomial tests.
 
-At $b_*$ the inverse map $u=\psi^{-1}$ has derivative one at zero. Hence $u(s)^n=s^n+O(s^{n+1})$. Successive bounded real corrections impose integral Taylor coefficients of the required parity. On contours at distance of order $1/i$ from the active boundary, Schwarz–Pick bounds the size of the analytic target by $O(i)$ for large row index $i$. Each extra toss gives a fixed geometric gain in the coefficient estimates. Logarithmically many additional tosses absorb the polynomial loss and leave room for integer rounding.
+At $b_{\ast}$ the inverse map $u=\psi^{-1}$ has derivative one at zero. Hence $u(s)^n=s^n+O(s^{n+1})$. Successive bounded real corrections impose integral Taylor coefficients of the required parity. On contours at distance of order $1/i$ from the active boundary, Schwarz–Pick bounds the size of the analytic target by $O(i)$ for large row index $i$. Each extra toss gives a fixed geometric gain in the coefficient estimates. Logarithmically many additional tosses absorb the polynomial loss and leave room for integer rounding.
 
 [Section 3 of the critical-slope note](affine-optimality-and-finite-groups.md#3-a-single-rule-attaining-the-optimal-limiting-ratio) carries out the contour deformation and proves computability. It gives one rule attaining the minimum limsup for a fair bit. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) uses alternating Bernoulli factors and simultaneous coefficient bounds to turn that overhead into a logarithmic saving. Its converse combines estimates for cancellation between lengths with a weighted form of the Hankel determinant method at capacity one. The [regularity obstruction](critical-affine-regularity.md) explains why a critical rule cannot have a D-finite orientation series.
 
@@ -85,10 +85,10 @@ A nonzero integer polynomial has sup norm at least one on a filled Jordan compac
 
 | Fairness requirement | Geometric quantity | Consequence |
 | --- | --- | --- |
-| Global | $\operatorname{cap}(K_b)=1/r(\Omega_b,0)$ | Its crossing of one gives the exact unrestricted affine infimum. |
-| Separately on finite groups with unbounded minima | $\operatorname{cap}(\overline{\Omega_b})$ | Its crossing of one gives a lower bound for this restricted class. |
+| Global | $\mathrm{cap}(K_b)=1/r(\Omega_b,0)$ | Its crossing of one gives the exact unrestricted affine infimum. |
+| Separately on finite groups with unbounded minima | $\mathrm{cap}(\overline{\Omega_b})$ | Its crossing of one gives a lower bound for this restricted class. |
 
-[Pólya's area inequality](https://kjpearce100.github.io/mathwebsite/papers/bps.pdf) gives $\operatorname{cap}(\overline{\Omega_b})^2\ge |\Omega_b|/\pi$. The [sector calculation](../scripts/check_finite_group_gap.py) certifies $|\Omega_{4/9}|>\pi$ using only integers. [Section 2 of the finite-group proof](affine-optimality-and-finite-groups.md#2-a-uniform-gap-for-every-separately-balanced-finite-grouping) then gives a uniform strict gap above $13/9$. This use of area is distinct from Pólya's rationality criterion.
+[Pólya's area inequality](https://kjpearce100.github.io/mathwebsite/papers/bps.pdf) gives $\mathrm{cap}(\overline{\Omega_b})^2\ge |\Omega_b|/\pi$. The [sector calculation](../scripts/check_finite_group_gap.py) certifies $|\Omega_{4/9}|>\pi$ using only integers. [Section 2 of the finite-group proof](affine-optimality-and-finite-groups.md#2-a-uniform-gap-for-every-separately-balanced-finite-grouping) then gives a uniform strict gap above $13/9$. This use of area is distinct from Pólya's rationality criterion.
 
 ## Selected references
 
