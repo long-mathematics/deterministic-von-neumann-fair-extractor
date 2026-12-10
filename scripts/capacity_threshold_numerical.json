@@ -1,0 +1,217 @@
+{
+  "status": "exploratory_floating_point_not_a_certificate",
+  "method": "augmented Symm equation, Fourier product integration, beta-CDF grading",
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.17.0",
+  "grading_order": 4,
+  "mesh_size_convention": "total number of nodes on the full boundary",
+  "root_search_bracket": [
+    0.375,
+    0.38
+  ],
+  "convergence": [
+    {
+      "nodes": 128,
+      "b_estimate": 0.3775246297787236,
+      "C_estimate": 1.3775246297787236,
+      "at_estimated_root": {
+        "capacity": 0.9999999999999997,
+        "log_capacity": -3.219068951666683e-16,
+        "minimum_parameter_density": 0.00040916987287956537,
+        "discrete_residual_max": 4.908110533284659e-16
+      },
+      "validation": {
+        "disk_radius_2": {
+          "capacity": 2.0,
+          "log_capacity": 0.6931471805599453,
+          "minimum_parameter_density": 0.9999999999998466,
+          "discrete_residual_max": 4.551914400963142e-15,
+          "exact_capacity_evaluated_in_float64": 2.0,
+          "absolute_error": 0.0
+        },
+        "ellipse_semiaxes_2_and_1": {
+          "capacity": 1.5000000000000002,
+          "log_capacity": 0.4054651081081645,
+          "minimum_parameter_density": 0.9999999999998062,
+          "discrete_residual_max": 4.884981308350689e-15,
+          "exact_capacity_evaluated_in_float64": 1.5,
+          "absolute_error": 2.220446049250313e-16
+        },
+        "square_side_2": {
+          "capacity": 1.1803402261983937,
+          "log_capacity": 0.16580272420602366,
+          "minimum_parameter_density": 0.018554958777598544,
+          "discrete_residual_max": 2.831068712794149e-15,
+          "exact_capacity_evaluated_in_float64": 1.180340599016096,
+          "absolute_error": 3.7281770226549327e-07
+        }
+      }
+    },
+    {
+      "nodes": 256,
+      "b_estimate": 0.3775246297520534,
+      "C_estimate": 1.3775246297520534,
+      "at_estimated_root": {
+        "capacity": 0.9999999999999997,
+        "log_capacity": -3.614841740021576e-16,
+        "minimum_parameter_density": 0.0001008340485824195,
+        "discrete_residual_max": 2.2270629592401304e-16
+      },
+      "validation": {
+        "disk_radius_2": {
+          "capacity": 2.0,
+          "log_capacity": 0.6931471805599454,
+          "minimum_parameter_density": 0.9999999999995296,
+          "discrete_residual_max": 3.774758283725532e-15,
+          "exact_capacity_evaluated_in_float64": 2.0,
+          "absolute_error": 0.0
+        },
+        "ellipse_semiaxes_2_and_1": {
+          "capacity": 1.5000000000000002,
+          "log_capacity": 0.40546510810816455,
+          "minimum_parameter_density": 0.9999999999985008,
+          "discrete_residual_max": 1.021405182655144e-14,
+          "exact_capacity_evaluated_in_float64": 1.5,
+          "absolute_error": 2.220446049250313e-16
+        },
+        "square_side_2": {
+          "capacity": 1.1803405879818374,
+          "log_capacity": 0.16580303071374086,
+          "minimum_parameter_density": 0.0059723384934035105,
+          "discrete_residual_max": 1.2823075934420558e-14,
+          "exact_capacity_evaluated_in_float64": 1.180340599016096,
+          "absolute_error": 1.103425861792573e-08
+        }
+      }
+    },
+    {
+      "nodes": 512,
+      "b_estimate": 0.37752462975163564,
+      "C_estimate": 1.3775246297516357,
+      "at_estimated_root": {
+        "capacity": 1.000000000000001,
+        "log_capacity": 1.13485209234487e-15,
+        "minimum_parameter_density": 2.477875408870555e-05,
+        "discrete_residual_max": 5.110021622967108e-16
+      },
+      "validation": {
+        "disk_radius_2": {
+          "capacity": 2.0,
+          "log_capacity": 0.6931471805599453,
+          "minimum_parameter_density": 0.9999999999974385,
+          "discrete_residual_max": 1.199040866595169e-14,
+          "exact_capacity_evaluated_in_float64": 2.0,
+          "absolute_error": 0.0
+        },
+        "ellipse_semiaxes_2_and_1": {
+          "capacity": 1.5000000000000007,
+          "log_capacity": 0.40546510810816483,
+          "minimum_parameter_density": 0.9999999999965872,
+          "discrete_residual_max": 1.4988010832439613e-14,
+          "exact_capacity_evaluated_in_float64": 1.5,
+          "absolute_error": 6.661338147750939e-16
+        },
+        "square_side_2": {
+          "capacity": 1.1803405987160906,
+          "log_capacity": 0.16580303980794076,
+          "minimum_parameter_density": 0.0019014813941150874,
+          "discrete_residual_max": 1.199040866595169e-13,
+          "exact_capacity_evaluated_in_float64": 1.180340599016096,
+          "absolute_error": 3.000053538926295e-10
+        }
+      }
+    },
+    {
+      "nodes": 1024,
+      "b_estimate": 0.37752462975162926,
+      "C_estimate": 1.3775246297516293,
+      "at_estimated_root": {
+        "capacity": 1.0000000000000002,
+        "log_capacity": 1.3295933068894585e-16,
+        "minimum_parameter_density": 6.080517049417305e-06,
+        "discrete_residual_max": 5.551115123125783e-16
+      },
+      "validation": {
+        "disk_radius_2": {
+          "capacity": 1.9999999999999936,
+          "log_capacity": 0.6931471805599421,
+          "minimum_parameter_density": 0.9999999999851418,
+          "discrete_residual_max": 2.4646951146678475e-14,
+          "exact_capacity_evaluated_in_float64": 2.0,
+          "absolute_error": 6.439293542825908e-15
+        },
+        "ellipse_semiaxes_2_and_1": {
+          "capacity": 1.4999999999999993,
+          "log_capacity": 0.4054651081081639,
+          "minimum_parameter_density": 0.9999999999768474,
+          "discrete_residual_max": 7.716050021144838e-14,
+          "exact_capacity_evaluated_in_float64": 1.5,
+          "absolute_error": 6.661338147750939e-16
+        },
+        "square_side_2": {
+          "capacity": 1.1803405990082991,
+          "log_capacity": 0.1658030400555035,
+          "minimum_parameter_density": 0.0006021411553873051,
+          "discrete_residual_max": 4.4353409833775004e-13,
+          "exact_capacity_evaluated_in_float64": 1.180340599016096,
+          "absolute_error": 7.79687425733755e-12
+        }
+      }
+    },
+    {
+      "nodes": 2048,
+      "b_estimate": 0.3775246297516292,
+      "C_estimate": 1.3775246297516293,
+      "at_estimated_root": {
+        "capacity": 1.0000000000000007,
+        "log_capacity": 5.735461324438801e-16,
+        "minimum_parameter_density": 1.4911882684745648e-06,
+        "discrete_residual_max": 7.855076571647962e-16
+      },
+      "validation": {
+        "disk_radius_2": {
+          "capacity": 2.0000000000000027,
+          "log_capacity": 0.6931471805599467,
+          "minimum_parameter_density": 0.9999999999499125,
+          "discrete_residual_max": 4.241051954068098e-14,
+          "exact_capacity_evaluated_in_float64": 2.0,
+          "absolute_error": 2.6645352591003757e-15
+        },
+        "ellipse_semiaxes_2_and_1": {
+          "capacity": 1.5000000000000007,
+          "log_capacity": 0.4054651081081649,
+          "minimum_parameter_density": 0.9999999999336624,
+          "discrete_residual_max": 5.5344617777564054e-14,
+          "exact_capacity_evaluated_in_float64": 1.5,
+          "absolute_error": 6.661338147750939e-16
+        },
+        "square_side_2": {
+          "capacity": 1.1803405990158984,
+          "log_capacity": 0.1658030400619417,
+          "minimum_parameter_density": 0.0001901693215572309,
+          "discrete_residual_max": 3.426148253993233e-12,
+          "exact_capacity_evaluated_in_float64": 1.180340599016096,
+          "absolute_error": 1.9761969838327786e-13
+        }
+      }
+    }
+  ],
+  "endpoint_capacity_estimates": [
+    {
+      "b": 0.375,
+      "nodes": 2048,
+      "capacity": 0.9977818592134309,
+      "log_capacity": -0.002220604504767044,
+      "minimum_parameter_density": 1.4944531584088655e-06,
+      "discrete_residual_max": 8.881784197001252e-16
+    },
+    {
+      "b": 0.38,
+      "nodes": 2048,
+      "capacity": 1.0021732400003005,
+      "log_capacity": 0.002170881930068176,
+      "minimum_parameter_density": 1.487780581455164e-06,
+      "discrete_residual_max": 9.726260595532832e-13
+    }
+  ]
+}
