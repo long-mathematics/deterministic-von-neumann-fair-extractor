@@ -1,8 +1,8 @@
 # Deterministic von Neumann Fair Extraction: Optimal Pathwise Deadlines
 
-[**Hexagon 2612.01039**](https://hexagonmath.org/2612.01039) · [Paper PDF](logarithmic_capacity_fair_extraction.pdf) · [Proof of the improved bound](notes/critical-splicing.md#results)
+[**Hexagon submission 2612.01039 (PDF)**](logarithmic_capacity_fair_extraction.pdf) · [Proof of the improved bound](notes/critical-splicing.md#results)
 
-Since submitting the paper, we have lowered the upper bound on the least additive constant $D_{\ast}$ at the optimal slope from $50-2C_{\mathrm{opt}}\approx47.245$ to **$7/2$**. The Hexagon paper has not yet been revised to include this improvement.
+At the optimal slope, we have improved the upper bound on the least additive constant $D_{\ast}$ from $50-2C_{\mathrm{opt}}\approx47.245$ to **$7/2$**. The paper is awaiting moderator review at Hexagon and has not yet been revised to include this result.
 
 How quickly can a deterministic rule extract an exactly fair bit from independent tosses of a coin with unknown probability $p\in(0,1)$ of zero? The same rule must work for every bias, use no external randomness and terminate on **every nonconstant infinite binary sequence**.
 
