@@ -69,6 +69,18 @@ A RIES search recovered the known dyadic formula below. For the unrestricted slo
 
 A different extractor in the capacity manuscript achieves $T(L)\le C_{\mathrm{opt}}L-\kappa\log(L+1)+D_{\log}$ with $\kappa\approx0.28152$ and its own finite allowance. The logarithmic order is optimal. The best coefficient is open.
 
+### Entropy characterization and PSLQ search
+
+Let $\Omega_b$ be the domain in the $s=p(1-p)$ plane where $\min(|p|,|1-p|)(|p|+|1-p|)^b<1$. On its boundary, divide $|p|$ and $|1-p|$ by their sum and let $\eta$ be the smaller of the two probabilities. Let $A_b$ and $B_b$ be the averages of $-\log\eta$ and $-\log(1-\eta)$ under harmonic measure viewed from the origin. The capacity-one condition gives
+
+$$
+b_{\ast}=\frac{A_{b_{\ast}}-B_{b_{\ast}}}{A_{b_{\ast}}+B_{b_{\ast}}},\qquad C_{\mathrm{opt}}=1+b_{\ast}.
+$$
+
+Half the denominator is the average cross-entropy for fair binary labels. Both averages depend on the domain, so the characterization is implicit. [Derivation and bounds from the two harmonic witnesses](notes/entropy-and-capacity.md#a-global-log-loss-formula)
+
+A two-pass PSLQ search tested 365 integer-relation models drawn from coding theory, entropy and potential theory. The certified intervals excluded all 237 candidates from the 28-decimal pass. The full-precision pass found no candidate for the unrestricted slope, and the two controls recovered the known block formulas. [Search code](scripts/verified_constants/entropy_pslq.py) · [All 365 results](scripts/verified_constants/entropy_pslq_results.json) · [Witnesses and reproduction commands](scripts/verified_constants/README.md#entropy-and-pslq)
+
 ## 2. Individually balanced dyadic blocks
 
 Now require equal output probabilities **within each block** $N\le L<2N$ for every $N=2^k$ with $k\ge0$ and every bias. The sharp slope increases to
