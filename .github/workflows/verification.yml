@@ -65,6 +65,10 @@ jobs:
         run: |
           python3 scripts/splicing/verify.py > /tmp/splicing.txt
           diff -u scripts/splicing/verification.txt /tmp/splicing.txt
+      - name: Verify fast extraction and the uniform expected-cost bound
+        run: |
+          python3 scripts/fast/verify_fast.py > /tmp/fast-verification.txt
+          diff -u scripts/fast/verification.txt /tmp/fast-verification.txt
       - name: Check finite startups and output extensions
         run: |
           python3 scripts/check_uniform_ceiling_pass.py
