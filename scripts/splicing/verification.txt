@@ -1,0 +1,151 @@
+positive.cpp
+L 6 k 4 d 0 cost 14984882350
+L 7 k 5 d 1 cost 177338726086
+L 9 k 5 d 0 cost 7949156668
+L 10 k 6 d 1 cost 69603478528
+L 12 k 7 d 1 cost 1396694112
+L 15 k 8 d 1 cost 1373437928
+L 17 k 8 d 0 cost 1078815108
+L 18 k 9 d 1 cost 2411172232
+finite cost 284727763156 parts in 1000000000000
+L 57 k 24 d 1 cost 1033718478
+L 60 k 25 d 1 cost 3432282260
+L 65 k 27 d 1 cost 1067574620
+finite cost 6397592106 parts in 1000000000000
+block [100,200) d=0 max variance 36984807165
+block [100,200) d=1 max variance 33938968781
+cost 4941089888
+block [200,400) d=0 max variance 31691536123
+block [200,400) d=1 max variance 28413612210
+cost 957881340
+block [400,800) d=0 max variance 27243216682
+block [400,800) d=1 max variance 24019887928
+cost 168745214
+block [800,1600) d=0 max variance 23417358964
+block [800,1600) d=1 max variance 20402407928
+cost 26521224
+block [1600,3200) d=0 max variance 20122357250
+block [1600,3200) d=1 max variance 17381407358
+cost 24550308
+block [3200,5000) d=0 max variance 17316264069
+block [3200,5000) d=1 max variance 14839474231
+cost 44285400
+block cost 6163073374 parts in 1000000000000
+All positive-row bounds through degree 4999 passed.
+
+projected.cpp
+33 18109524898
+34 2568615978
+35 663196
+36 30368876
+37 140
+38 676206
+39 57205172
+40 4736166754
+41 16825659472
+42 3799454858
+43 7478518222
+44 208285558
+45 24881943474
+46 42160326154
+47 4249662488
+48 8104946156
+49 194693348
+50 791409320
+51 7771420
+52 2545421516
+53 5388640818
+54 138827286
+55 514110436
+56 3083338
+cost 142795975084 / 1000000000000
+
+w13.cpp
+1 760578 230769230769 2
+2 149972695 397435897435 2
+3 3698834454 539846153846 2
+4 29468068152 698716083916 505395488
+5 62590851046 931934731934 1940993058
+6 60579617352 954108391608 1091681686
+7 44225762643 957575757575 62951216
+8 9993562785 1000000000000 2
+9 2535422944 1000000000000 2
+10 321367224 1000000000000 2
+11 20091079 1000000000000 2
+12 544785 1000000000000 2
+13 42411 1000000000000 2
+cost 3601021466/1000000000000
+
+check_late_tail.py
+point, patch and cutoff inequalities passed
+roots 64, intervals 9824 depth 22
+minimum certified squared modulus 1091055797836929739836498 / 1208925819614629174706176
+
+check_residue.py
+Largest absolute residue < 1886 / 10^12
+
+check_digits.py
+Absolute digit ceilings in units of 1/10000: [10000, 983, 1158, 4447, 5492, 5144, 3752, 1986, 10436, 4990]
+First 8 digits have Euclidean norm below 1403 / 1000
+First 10 digits have Euclidean norm below 1818 / 1000
+
+w04.py
+3 1 upper squared norm < 863633 / 10^8
+3 2 upper squared norm < 3493374 / 10^8
+3 3 upper squared norm < 1303268 / 10^8
+4 1 upper squared norm < 57410 / 10^8
+4 2 upper squared norm < 2274497 / 10^8
+4 3 upper squared norm < 1169297 / 10^8
+4 4 upper squared norm < 228525 / 10^8
+
+check_gaussian.py
+Filtered geometry ceilings in units of 10^-10 [416543774, 139019196, 5379240893, 1813794874, 2022371268, 1081460001]
+Geometry ceilings in units of 10^-10 [130425287, 43970725, 1724306125, 581408729, 2974955574, 1590853029]
+Gaussian ceilings in units of 10^-10 [20189321134, 60670983534]
+Scalar checks passed
+
+startup4.py
+distinct prefixes 180
+remaining 124
+remaining 82
+remaining 42
+remaining 23
+remaining 18
+remaining 16
+remaining 14
+remaining 13
+remaining 12
+All surviving prefixes are attainable by row 4 alone.
+
+finite_balance.py
+Contour excludes degree >= 304.
+Leading bounds below 2 for 3 <= d < 304 except d=4,6, below 1 for d >= 54.
+Degree 18 excluded on 128 parity masks. Bound 941695/1048577
+Degree 20 excluded on 64 parity masks. Bound 1431113/2097152
+Degree 22 excluded directly.
+Degree 24 excluded on 2048 parity masks. Bound 13792033/16777216
+Degree 26 excluded on 4096 parity masks. Bound 87534745/134217728
+Degree 28 excluded on 8192 parity masks. Bound 444995651/536870911
+Degree 30 excluded directly.
+Degree 32 excluded directly.
+Degree 34 excluded directly.
+Degree 36 excluded directly.
+Degree 38 excluded directly.
+Degree 40 excluded directly.
+Degree 42 excluded directly.
+Degree 44 excluded directly.
+Degree 46 excluded directly.
+Degree 48 excluded directly.
+Degree 50 excluded directly.
+Degree 52 excluded directly.
+
+startup32.py
+Upper witness succeeds for every c > 27/19.
+Degree 32 forced. Antisymmetric part has degree below 25.
+s^15 46653595903630074487/20000000000000000000 <= coefficient <= 19552166/4590313
+s^14 47310683721098/6545313324715 <= coefficient <= 1904668664/221291993
+s^13 34674639693/3218982470 <= coefficient <= 2861229737/234787289
+s^12 1395899616/98482795 <= coefficient <= 14377005068/973601135
+No balanced assignment at c=27/19.
+
+All splice certificates passed.
