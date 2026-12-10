@@ -26,17 +26,39 @@ T(L) <= C L + D    for every L >= 1.
 
 More precisely, it constructs a rule at `C = 69/50` with a finite, existential startup allowance, and rules out a rule at `C = 11/8` with any finite additive constant. Thus the original conjecture is contradicted by the current research results (subject to independent verification). Even the earlier unrestricted lower bound of 16/13 in the grouped-block note excludes 1.
 
-The note also gives an exact characterization in terms of logarithmic capacity:
+### Exact characterization by logarithmic capacity
+
+The central theoretical result for the unrestricted affine problem is an exact geometric characterization of the optimal coefficient, not merely a pair of numerical bounds.
+
+For a complex variable `z` and a real parameter `b > 0`, define
 
 ```text
 S(z) = |z| + |1-z|
-K_b = {0} union {1/[z(1-z)] : min(|z|, |1-z|) S(z)^b >= 1},
-      where z ranges over the complex numbers.
+K_b = {0} union {1/[z(1-z)] : min(|z|, |1-z|) S(z)^b >= 1}.
+```
 
+Write `cap(K_b)` for the logarithmic capacity of this compact set. The theorem states
+
+```text
 C_opt = 1 + inf {b > 0 : cap(K_b) >= 1}.
 ```
 
-The numerical bounds are certified using degree-16 rational polynomials and outward-rounded interval arithmetic. The exact numerical value, attainment of the critical coefficient, and an explicit startup allowance for the 1.380 construction remain open.
+The sets `K_b` are filled Jordan compacta symmetric about the real axis and strictly nested as `b` increases. Logarithmic capacity measures their size in the sense of potential theory (equivalently, the leading coefficient of the normalized exterior conformal map is the reciprocal of the capacity).
+
+The theorem gives matching necessary and sufficient conditions away from the threshold:
+
+- **Obstruction:** if `cap(K_b) < 1`, no globally fair deterministic extractor admits the affine coefficient `1+b` with any finite additive constant.
+- **Construction:** if `cap(K_b) >= 1`, every coefficient `1+b'` with `b' > b` is achievable with a finite additive constant.
+
+The lower-bound argument combines analytic continuation of signed probability generating functions, parity constraints on integer Taylor coefficients and Hankel determinants. The upper-bound argument constructs an analytic target using monic polynomial approximation, represents it by real Bernstein packets and rounds the packets to integer signings while preserving parity, capacity constraints and exact global fairness.
+
+In particular, the problem of determining the optimal affine coefficient is reduced to a one-parameter problem in classical potential theory. The characterization concerns the **infimum**: it does not assert that the critical coefficient itself is attained or that the startup allowance can be chosen uniformly as the coefficient approaches the threshold.
+
+### Certified numerical bounds and remaining questions
+
+The bracket `1.375 <= C_opt <= 1.380` is certified using two degree-16 monic rational polynomials and outward-rounded interval arithmetic on the full boundary curves. For the lower endpoint, a polynomial has maximum modulus strictly below one on `K_(3/8)`. For the upper endpoint, a polynomial has all its roots strictly inside `K_(19/50)` and minimum boundary modulus strictly greater than one. These strict polynomial inequalities give the lower and upper tests, respectively, directly.
+
+The remaining questions include sharpening the capacity threshold, determining its arithmetic nature, deciding attainment at the endpoint, obtaining an explicit startup allowance for the 1.380 construction, and studying the best second-order stopping-time term. The geometric characterization alone does not resolve the uniform zero-additional-constant problem in Section 3.
 
 [Research note (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity certificate checker](scripts/check_capacity_bracket.py) · [Simpler 1.4 certificate checker](scripts/check_global_domain.py)
 
