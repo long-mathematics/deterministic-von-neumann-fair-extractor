@@ -10,7 +10,7 @@ For example, on `00001…` we have $L=4$. Glazer’s online convention counts th
 
 [Manuscript (PDF)](logarithmic_capacity_fair_extraction.pdf) · [Self-contained pdfLaTeX source](logarithmic_capacity_fair_extraction.tex) · [Exact checks](#reproducible-exact-checks)
 
-**Hexagon status** — Prepared for submission. No deposit or identifier has been confirmed.
+**Hexagon status** — Submitted on December 10, 2026 as **`hexagon:2612.01039`**. The PDF compiled successfully and the submission is awaiting moderator review. The manuscript and exact checks are available here during moderation.
 
 **The optimal leading coefficient is approximately 1.37752463.** The exact value is a logarithmic capacity threshold. It applies to every deterministic stopping rule in this model, including adaptive algorithms that never group run lengths into blocks.
 
@@ -304,7 +304,7 @@ No Lean formalization is claimed. `FORMALIZATION_PLAN.md` records a proposed dec
 
 ## Citation
 
-Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](logarithmic_capacity_fair_extraction.pdf), December 10, 2026. See [citation metadata](CITATION.cff).
+Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](logarithmic_capacity_fair_extraction.pdf), December 10, 2026. Hexagon submission `2612.01039`. See [citation metadata](CITATION.cff).
 
 ## License
 
