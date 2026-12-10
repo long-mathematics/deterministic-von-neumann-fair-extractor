@@ -10,3 +10,7 @@ date-released: 2026-12-10
 url: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/logarithmic_capacity_fair_extraction.pdf
 repository-code: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor
 license: CC-BY-4.0
+identifiers:
+  - type: other
+    value: "hexagon:2612.01039"
+    description: "Hexagon submission identifier"
