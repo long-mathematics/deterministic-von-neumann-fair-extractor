@@ -1,36 +1,27 @@
 # Deterministic von Neumann Fair Extraction: Optimal Pathwise Deadlines
 
-Let a coin have unknown bias `p in (0,1)`, with independent, identically distributed tosses. We seek a deterministic stopping rule, independent of `p` and using no external randomness, that outputs one bit. The two outputs must have equal probability for every `p in (0,1)`, and the rule must terminate on every nonconstant infinite binary sequence.
+How quickly can a deterministic rule extract an exactly fair bit from independent tosses of a coin with unknown probability $p\in(0,1)$ of zero? The same rule must work for every bias, use no external randomness and terminate on **every nonconstant infinite binary sequence**.
 
-Let `L >= 1` be the length of the maximal initial constant run: the first change occurs at toss `L+1`. Write `T(L)` for the worst-case number of tosses over all sequences with that run length, for either initial symbol. The bounds below are pathwise, not expected stopping-time bounds.
-
-The main problem is the unrestricted affine deadline. Two related formulations impose separate fairness within each dyadic block or remove the additive startup allowance.
+Let $L\ge1$ be the initial run length, so the first change occurs at toss $L+1$. Write $T(L)$ for the worst total number of tosses over **both initial symbols and all continuations** with that run length. This is a pathwise deadline. The three versions below differ in where fairness must hold and which startup allowances are permitted.
 
 ## 1. Unrestricted affine deadline
 
-Find the infimum `C_opt` of all coefficients `C` for which there exist a single deterministic fair extractor and a finite constant `D` satisfying
+**The optimal leading coefficient is approximately 1.37752463.** The exact value is a logarithmic capacity threshold. It applies to every deterministic stopping rule in this model, including adaptive algorithms that never group run lengths into blocks.
 
-```text
-T(L) <= C L + D    for every L >= 1.
-```
-
-**Scope.** The infimum ranges over **all deterministic stopping rules** in the model, including adaptive rules that use no blocks. The finite allowance `D` may depend on the rule and coefficient, but not on the bias, run length or input. Fairness is global. Organizing run lengths into blocks is optional; requiring each block or group to be fair separately changes the problem.
-
-**Universal lower bound.** Every such rule satisfies
+Define $C_{\mathrm{opt}}$ as the infimum of $C$ for which one globally fair rule satisfies $T(L)\le CL+D$ for every $L$. The finite constant $D$ may depend on the rule and coefficient, and must be independent of the bias, input and run length. Global fairness allows imbalances at different run lengths to cancel.
 
 $$
-\limsup_{L\to\infty}\frac{T(L)}{L}\ \ge\ C_{\mathrm{opt}}=1+b_*>1.3773.
+\boxed{\min_{\mathcal A}\ \limsup_{L\to\infty}\frac{T_{\mathcal A}(L)}{L}
+=C_{\mathrm{opt}}=1+b_*}
 $$
 
-Here $b_*$ is the unique capacity root defined below. A smaller limsup would give an affine deadline with a smaller coefficient by absorbing finitely many short runs into `D`. For each fixed run length, compactness and pathwise termination give a finite worst-case deadline. Even for adaptive decisions, we can pad all earlier stops to that deadline without changing any output. The resulting signed cylinder probabilities obey the same polynomial bounds for every rule.
-
-**Sharpness.** Every coefficient strictly above $C_{\mathrm{opt}}$ is achievable with some finite allowance. Whether a single rule achieves $T(L)\le C_{\mathrm{opt}}L+D$ with finite $D$ remains open.
-
-| Certified bounds | Numerical estimate (not certified) |
+| Certified strict bounds | Floating-point estimate |
 | --- | --- |
-| $1.3773 < C_{\mathrm{opt}} < 1.3777$ | $C_{\mathrm{opt}}\approx 1.37752463$ |
+| $1.3773<C_{\mathrm{opt}}<1.3777$ | $C_{\mathrm{opt}}\approx1.37752463$ |
 
-In particular, no rule achieves `1.3773 L + D` for any finite `D`, while a rule exists at `1.3777 L + D`.
+* **Universal lower bound.** Every rule has limsup at least $C_{\mathrm{opt}}$. Compactness gives a finite horizon for each fixed $L$. Padding shorter decisions to that horizon preserves their signs, so even a fully adaptive rule obeys the same integer polynomial constraints. A smaller limsup would give a forbidden affine bound after absorbing finitely many exceptions into $D$.
+* **Sharpness.** Every coefficient strictly above $C_{\mathrm{opt}}$ is achievable with a finite allowance. Moreover, [one computable rule for a fair bit](notes/affine-optimality-and-finite-groups.md#3-a-single-rule-attaining-the-optimal-limiting-ratio) satisfies $T(L)\le C_{\mathrm{opt}}L+O(\log(L+1))$. This proves the minimum in the display.
+* **Open endpoint.** Can one rule satisfy $T(L)\le C_{\mathrm{opt}}L+D$ with a fixed finite $D$? Logarithmic overhead proves attainment of the limiting ratio while leaving this stronger question open.
 
 ### Exact characterization by logarithmic capacity
 
@@ -49,15 +40,22 @@ $$
 
 Equivalently, let $\Omega_b$ be the image under $s=z(1-z)$ of the domain where $\min(|z|,|1-z|)S(z)^b<1$. Its conformal radius at zero is the reciprocal of $\operatorname{cap}(K_b)$, so the same root is characterized by $r(\Omega_{b_*},0)=1$.
 
-**Series form.** No closed form is known to us. For each $b$, orthonormalize $1,s,s^2,\ldots$ on $\Omega_b$ with respect to ordinary planar area $dA$, obtaining polynomials $P_{n,b}$. The [Bergman kernel formula, Section 2.4.1](https://www.mas.ucy.ac.cy/nickp/lectncm.pdf#page=54) gives the convergent series
+**Convergent approximations.** No closed form is known to us. Orthonormalize $1,s,s^2,\ldots$ on $\Omega_b$ for ordinary planar area, obtaining $P_{j,b}$. The Bergman kernel formula gives
 
 $$
-\operatorname{cap}(K_b)^2=\pi\sum_{n=0}^{\infty}|P_{n,b}(0)|^2.
+H_n(b)=\pi\sum_{j=0}^n |P_{j,b}(0)|^2,\qquad
+H_n(b)\uparrow\operatorname{cap}(K_b)^2.
 $$
 
-The polynomials are complete here because $\Omega_b$ is a star-shaped Jordan domain: radial dilations approximate square-integrable holomorphic functions in area norm, and each dilation is uniformly approximable by polynomials on the closure. Setting the right-hand side equal to one gives an implicit equation for $b_*$.
+Each equation $H_n(b_n)=1$ has a unique solution. The [proof of convergence](notes/affine-optimality-and-finite-groups.md#1-baseline-and-scope-of-the-lower-bound) gives $b_n\downarrow b_*$, with possible ties. The first equation, at $n=0$, is $\operatorname{area}(\Omega_{b_0})=\pi$. It also bounds the cost of balancing finite groups separately.
 
-The lower-bound argument combines analytic continuation of signed probability generating functions and parity constraints with Pólya's integer-series rationality theorem, proved directly using Hankel determinants. The polynomial construction is related to Fekete–Szegő; the upper argument then represents an analytic target by real Bernstein packets and rounds them to integer signings while preserving parity, capacity constraints and exact global fairness. The [companion note](notes/capacity-threshold-pass.md#4-conformal-radius-and-the-classical-capacity-theorems) gives precise references and explains the distinction at capacity 1.
+### Why classical potential theory enters
+
+Determinism gives integer coefficients for signed probabilities. Fairness glues the two initial orientations into one analytic function. Their incompatible parity conditions at zero and one force nonrationality. After the substitution $s=z(1-z)$ and inversion, [Pólya's rationality criterion](https://doi.org/10.1017/fms.2023.112) would force rationality if $\operatorname{cap}(K_b)<1$. This contradiction gives the lower bound.
+
+Above capacity one, Faber polynomials and integer rounding supply a construction related to [Fekete–Szegő](https://doi.org/10.1007/BF01187931). The extractor proof turns the analytic target into integer sign counts for actual words. At the crossing itself, a normalized conformal map and Schwarz–Pick estimates allow logarithmically many additional tosses to cover the loss in the coefficient bounds.
+
+[Guide to the proof and classical references](notes/potential-theory.md) · [Critical-slope construction and finite-group bound](notes/affine-optimality-and-finite-groups.md)
 
 ### Certified numerical bounds and remaining questions
 
@@ -65,7 +63,7 @@ The strict bounds follow from the [degree-64 certificates](notes/capacity-thresh
 
 The [numerical estimate](notes/numerical-capacity.md) uses a boundary integral equation. Mesh convergence and reference-shape checks support its accuracy but do not certify the quoted digits.
 
-The arithmetic nature of the threshold, affine endpoint attainment, a practical numerical startup allowance, and the optimal second-order stopping-time term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. It does not compute a usable allowance. The affine characterization does not resolve the uniform problem in Section 3.
+The arithmetic nature of the threshold and the optimal second-order term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. A practical numerical allowance remains unknown.
 
 [Affine manuscript (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity geometry and improved certificates](notes/capacity-threshold-pass.md) · [Degree-64 exact checker](scripts/capacity_threshold_pass.py) · [Original degree-16 checker](scripts/check_capacity_bracket.py)
 
@@ -73,7 +71,7 @@ The arithmetic nature of the threshold, affine endpoint attainment, a practical 
 
 Impose the additional requirement that for every dyadic block `N <= L < 2N`, where `N = 2^k` and `k >= 0`, the probability of outputting heads on that block must equal the probability of outputting tails on that block, for every bias. Equivalently, the output is fair conditional on the initial run length belonging to any one dyadic block. No cancellation of imbalance between different blocks is allowed.
 
-**Result:** the optimal leading coefficient under this requirement is
+The **optimal leading coefficient** under this requirement is
 
 ```text
 phi = (1 + sqrt(5))/2
@@ -94,56 +92,62 @@ s_N = max(0, floor(log_5(N)) - 3)
 T(L) <= min(2N, ceil(C_* L) - s_N).
 ```
 
-The September 20, 2026 manuscript proves optimality without complement symmetry at horizon `2N`, including robustness under `o(N)` additional horizon. Section 5 of the [grouped-block note](notes/grouped-extractor.pdf) removes the common-horizon assumption entirely: any affine deadline on all sufficiently large individually balanced dyadic blocks, with arbitrary finite per-level deadlines and without complement symmetry, must have `C >= C_*`. Thus the leading coefficient is sharp for separate dyadic balance itself, not merely for the particular construction.
+The September 20, 2026 manuscript proves optimality without complement symmetry at horizon `2N`, including robustness under `o(N)` additional horizon. Section 5 of the [grouped-block note](notes/grouped-extractor.pdf) removes the common-horizon assumption entirely. Any affine deadline on all sufficiently large individually balanced dyadic blocks, with arbitrary finite per-level deadlines and without complement symmetry, must have `C >= C_*`. Thus the leading coefficient is sharp for separate dyadic balance itself, not merely for the particular construction.
 
-The construction is uniform for dyadic `N >= 128`; the six smaller blocks have exact integer certificates. The manuscript also bounds the possible logarithmic improvement, extends fairness to exchangeable binary sources with almost surely finite initial runs, characterizes admissible block lengths at horizon `2N`, and gives a two-output-bit obstruction.
+The construction is uniform for dyadic `N >= 128`. The six smaller blocks have exact integer certificates. The manuscript also bounds the possible logarithmic improvement, extends fairness to exchangeable binary sources with almost surely finite initial runs, characterizes admissible block lengths at horizon `2N`, and gives a two-output-bit obstruction.
 
 [Manuscript (PDF)](deterministic_von_neumann_fair_extractor.pdf) · [LaTeX source](deterministic_von_neumann_fair_extractor.tex) · [Exact verifier](scripts/verify_glazer_critical.py) · [Finite packet certificates](scripts/certificates/finite_blocks.json) · [Recorded verification output](scripts/verification_output.txt) · [Supplementary checks](scripts/supplementary_checks.py)
 
+### What if several blocks are balanced together?
+
+Grouping run lengths for convenience is allowed in Section 1. Requiring **equal output masses within each group for every bias** has a provable cost.
+
+* For pairs of consecutive dyadic blocks $[N,4N)$ with $N$ a power of four, the [affine manuscript, Theorem 2](notes/global-affine-constant.pdf) gives the irrational lower bound $1.550520198955\ldots$ without a common horizon. The [grouped construction](notes/grouped-extractor.pdf) gives $1.585$. Sharpness remains open.
+* For **any** finite groups of run lengths with arbitrarily large minimum length, separate fairness implies the following bound. The groups may be nonconsecutive, and their finite sizes may grow without limit.
+
+$$
+\limsup_{L\to\infty}\frac{T(L)}{L}\ge 1+\beta\ge 1+b_0>\frac{13}{9},
+\qquad \operatorname{cap}(\overline{\Omega_\beta})=1.
+$$
+
+Here $\beta$ is the unique crossing for the closure of the original $s$-domain. The unrestricted threshold uses $K_b$ in the reciprocal plane. The [finite-group proof](notes/affine-optimality-and-finite-groups.md#2-a-uniform-gap-for-every-separately-balanced-finite-grouping) uses a nonzero integer polynomial for each group, Pólya's area inequality and an [exact sector certificate](scripts/check_finite_group_gap.py). In particular, **no partition into separately fair finite groups can attain the unrestricted optimum**. The bound for arbitrary groups need not be sharp.
+
 ## 3. Unrestricted uniform deadline with zero additional constant
 
-Find the optimal coefficient `C_zero` (the infimum over admissible coefficients) for the uniform integer deadline
+Keep the deterministic model and global fairness from Section 1. Let $C_{\mathrm{zero}}$ be the infimum of $C$ such that one rule satisfies $T(L)\le\lceil CL\rceil$ for **every** $L\ge1$, without a startup allowance or exceptions.
 
-```text
-T(L) <= ceil(C L)    for every L >= 1.
-```
+**Conjecture.** The optimum is $3/2$, attained by a rule satisfying $T(L)\le\lceil3L/2\rceil$ for every positive run length.
 
-**Assumptions:** the same global fairness and deterministic, bias-independent stopping requirements as in Section 1 apply, with no separate block-balance requirement. The ceiling accounts for integer toss counts, and no additional constant or exceptional startup range is permitted.
+$$
+C_{\mathrm{opt}}\le C_{\mathrm{zero}}\le\frac{317}{200}=1.585.
+$$
 
-**Conjecture:** `C_zero = 3/2`, attained by an extractor satisfying `T(L) <= ceil(3L/2)` for every positive run length.
+The lower bound follows because the ceiling adds less than one toss. The upper bound comes from the paired-block rule with $T(L)\le\lceil317L/200\rceil$. The paired-block lower bound exceeds $3/2$, so a solution of the conjecture must allow imbalance between those pairs. The unrestricted affine constructions meet the proposed ceiling for all sufficiently large $L$. The uniform result and its optimality remain open.
 
-**Current result:** balancing pairs of consecutive dyadic blocks gives
+The [uniform-ceiling note](notes/uniform-ceiling-pass.md) gives a complete finite feasibility hierarchy, endpoint compactness results, and exact separately fair startup certificates through `L=15` at coefficient 1.38 and through `L=31` at coefficient 1.48. These finite signings do not yet have compatible infinite tails. It also proves a useful constraint on the conjecture. A uniform 3/2 rule with asymptotic slope strictly below 3/2 would itself satisfy a strictly smaller uniform ceiling coefficient.
 
-```text
-T(L) <= ceil(317 L / 200) = ceil(1.585 L).
-1.3773 <= C_zero <= 1.585.
-```
-
-The lower bound follows from the unrestricted affine result in Section 1, since a ceiling deadline is an affine deadline with a bounded additive allowance. The affine constructions below 3/2 imply the conjectured ceiling deadline for all sufficiently large run lengths, but do not establish it uniformly. The 3/2 conjecture remains open.
-
-The [uniform-ceiling note](notes/uniform-ceiling-pass.md) gives a complete finite feasibility hierarchy, endpoint compactness results, and exact separately fair startup certificates through `L=15` at coefficient 1.38 and through `L=31` at coefficient 1.48. These finite signings do not yet have compatible infinite tails. It also proves a useful constraint on the conjecture: a uniform 3/2 rule with asymptotic slope strictly below 3/2 would itself satisfy a strictly smaller uniform ceiling coefficient.
-
-The grouped construction achieves separate fairness on `[N,4N)` for powers of four `N`. For this restricted grouped class the affine note proves the irrational lower bound 1.550520198955... for the leading coefficient, with no common-horizon restriction. Its sharpness remains open. In particular, the conjectured unrestricted 3/2 ceiling cannot be achieved while imposing that specific grouped balance requirement.
-
-**Rounding convention:** zero additional constant here means zero beyond the integer ceiling. The literal unrounded inequality `T(L) <= C L` for every positive `L` would force `C >= 2` at `L = 1`, and the known `2L` construction achieves that coefficient.
+**Rounding convention.** Zero additional constant means zero beyond the ceiling. The unrounded inequality $T(L)\le CL$ for all positive $L$ forces $C\ge2$ at $L=1$, and the known $2L$ construction achieves that coefficient.
 
 [Grouped-block note (PDF)](notes/grouped-extractor.pdf) · [LaTeX source](notes/grouped-extractor.tex) · [Exact checker](scripts/check_grouped_extractor.py)
 
 ## Summary
 
-| Formulation | Assumptions | Current coefficient bounds |
+| Formulation | Fairness and deadline | Result |
 | --- | --- | --- |
-| Unrestricted affine | Global fairness; finite additive allowance | 1.3773 to 1.3777; numerical estimate 1.37752463 |
-| Individually balanced dyadic blocks | Separate fairness on every dyadic block | Exactly 1.597987435665... |
-| Unrestricted uniform ceiling | Global fairness; no additional allowance | 1.3773 to 1.585 (conjectured 1.5) |
+| Affine infimum | Global, with a finite additive allowance | $C_{\mathrm{opt}}=1+b_*\approx1.37752463$ |
+| Minimum limsup | Global, one rule for a fair bit | $C_{\mathrm{opt}}$ attained with logarithmic overhead |
+| Individual dyadic blocks | Separate balance for each $[N,2N)$, $N=2^k$ | Exactly $1+2\log(\varphi)/\log 5\approx1.59798744$ |
+| Paired dyadic blocks | Separate balance for each $[N,4N)$, $N=4^k$ | From $1.550520198955\ldots$ to $1.585$ |
+| Arbitrary finite groups | Separate balance on finite sets with unbounded minima | At least $1+\beta>13/9$ |
+| Uniform ceiling | Global, no extra allowance at any length | $C_{\mathrm{opt}}\le C_{\mathrm{zero}}\le1.585$, conjectured $3/2$ |
 
-The manuscripts are model-assisted research drafts awaiting independent peer review. The numerical certificates provide exact computational checks of the specified inequalities, not a formal verification of the complete proofs.
+The manuscripts and proof notes are model-assisted research drafts awaiting independent peer review. The exact certificates verify specific finite inequalities. The general results depend on the mathematical proofs.
 
 ## Extensions and open questions
 
-**The same affine optimum for every fixed finite output alphabet.** For binary input, the [multi-output capacity theorem](notes/multi-output-capacity.md) proves `C_m = C_opt` for every fixed `m >= 2`, where `C_m` is the affine infimum for a uniform label among `m` values. Every coefficient above the same capacity threshold is achievable with a finite allowance depending on `m`. Coarsening labels and applying the corresponding lower obstruction gives the same infimum for every fixed nontrivial finite rational target distribution. Critical attainment remains open.
+**The same affine optimum for every fixed finite output alphabet.** For binary input, the [multi-output capacity theorem](notes/multi-output-capacity.md) proves `C_m = C_opt` for every fixed `m >= 2`, where `C_m` is the affine infimum for a uniform label among `m` values. Every coefficient above the same capacity threshold is achievable with a finite allowance depending on `m`. Coarsening labels and applying the corresponding lower obstruction gives the same infimum for every fixed nontrivial finite rational target distribution. The single-rule logarithmic-overhead theorem above is stated for a fair bit.
 
-The [extensions note](notes/extensions-grouped-pass.md) also gives elementary constructions for any nondegenerate finite loaded die. A prime-power output cardinality `m` has deadline `T_m(L) <= mL`. On binary input, an elementary construction gives `T_m(L) <= max(2m-3,4L+3)`, with startup cost of order `m`. A matching order is necessary at any fixed affine slope: `T_m(1) > m/e`.
+The [extensions note](notes/extensions-grouped-pass.md) also gives elementary constructions for any nondegenerate finite loaded die. A prime-power output cardinality `m` has deadline `T_m(L) <= mL`. On binary input, an elementary construction gives `T_m(L) <= max(2m-3,4L+3)`, with startup cost of order `m`. A matching order is necessary at any fixed affine slope because `T_m(1) > m/e`.
 
 More than two outputs are impossible if each dyadic block must balance separately, even with arbitrary finite horizons. Every universally fair rule in this model also remains fair for infinite exchangeable inputs with almost surely finite initial runs.
 
@@ -151,24 +155,26 @@ More than two outputs are impossible if each dyadic block must balance separatel
 | --- | --- |
 | Unique capacity-one threshold | Proved, with certified bracket above |
 | Arithmetic nature of the threshold | Open |
-| Affine endpoint attainment | Open; each fixed-allowance optimum is attained |
-| Constructing the affine startup allowance | Computable in principle; practical value not obtained |
-| Critical second-order term | Open; natural-boundary obstruction proved |
-| Uniform 3/2 ceiling and its optimality | Open; exact finite startup certificates and complete feasibility hierarchy |
+| Affine endpoint attainment | Open for bounded overhead at the optimal slope |
+| Constructing the affine startup allowance | Computable above the threshold, practical value unknown |
+| Critical second-order term | Logarithmic overhead suffices for a fair bit, bounded overhead open |
+| Uniform 3/2 ceiling and its optimality | Open, with finite startup certificates and a complete feasibility hierarchy |
 | Sharp coefficient for separately balanced groups `[N,4N)` | Open, between 1.550520198955... and 1.585 |
 | Fixed finite uniform outputs from a binary source | Optimal affine infimum equals `C_opt` for every fixed cardinality |
 | Fixed nontrivial finite rational target law | Optimal affine infimum equals `C_opt` |
-| Loaded finite dice | Pathwise linear constructions proved; optimal coefficients remain open |
+| Loaded finite dice | Pathwise linear constructions proved, optimal coefficients open |
 
-## History and related work
+## Classical references and related work
 
-Elliot Glazer posed the time-limited problem on Puzzling Stack Exchange in August 2024, initially for a loaded six-sided die and with a bonus asking for the best linear efficiency constant:
+The [annotated references](notes/potential-theory.md#selected-references) cover von Neumann’s pair rule, Carlson and Pólya on integer series, Faber polynomials, the Fekete–Szegő theorem, the Bergman kernel and the area inequality.
+
+Elliot Glazer posed the time-limited problem on Puzzling Stack Exchange in August 2024, initially for a loaded six-sided die and with a bonus asking for the best linear efficiency constant.
 
 - [Elliot Glazer, “Extracting a fair coin flip from a biased die, with a time limit”](https://puzzling.stackexchange.com/questions/127763/extracting-a-fair-coin-flip-from-a-biased-die-with-a-time-limit).
 
 There are two historical conventions for the parameter called `n`, differing by one. To avoid ambiguity, write `n_SE` for the Puzzling/Stack Exchange convention and `n_AMM` for the *Monthly* convention. In Glazer's Puzzling post and Wagon's answer, `n_SE` counts flips **through the first change**, so `n_SE=L+1`. In *Monthly* Problem 12592, the critical value `n_AMM` is the length of the maximal initial constant run, so `n_AMM=L`.
 
-Thus the conversion is:
+The conventions correspond as follows.
 
 ```text
 n_SE = L + 1
@@ -177,17 +183,17 @@ n_AMM = L
 2 n_SE - 3 = 2L - 1 = 2 n_AMM - 1
 ```
 
-Charles Wang proposed a `2 n_SE - 2` construction; Glazer pointed out a flaw in the initially posted version, and Wang edited the answer to make the recursion greedy. That corrected construction is valid and gives `2L`. Wang also proposed a recursive binary refinement with asymptotic coefficient `7/4`, but that refinement was later found to be invalid; Wagon's later account records that Peter Winkler pointed out the error and Wang acknowledged it. Stan Wagon later reported using the problem as a Macalester Problem of the Week; his posted answer describes recursive submissions and a formulaic construction found with Winkler, giving `2 n_SE - 3 = 2L - 1` in the binary case.
+Charles Wang proposed a `2 n_SE - 2` construction. Glazer pointed out a flaw in the initially posted version, and Wang edited the answer to make the recursion greedy. That corrected construction is valid and gives `2L`. Wang also proposed a recursive binary refinement with asymptotic coefficient `7/4`, but that refinement was later found to be invalid. Wagon's later account records that Peter Winkler pointed out the error and Wang acknowledged it. Stan Wagon later reported using the problem as a Macalester Problem of the Week. His posted answer describes recursive submissions and a formulaic construction found with Winkler, giving `2 n_SE - 3 = 2L - 1` in the binary case.
 
-Glazer subsequently posed the coin version as **Problem 12592** in *The American Mathematical Monthly*, March 2026. In that formulation `n_AMM=L`, so the requested bounds `2 n_AMM` and `max(2, 2 n_AMM - 1)` are exactly Wang's corrected `2L` bound and the Wagon--Winkler `2L-1` bound, expressed in the *Monthly* convention:
+Glazer subsequently posed the coin version as **Problem 12592** in *The American Mathematical Monthly*, March 2026. In that formulation `n_AMM=L`, so the requested bounds `2 n_AMM` and `max(2, 2 n_AMM - 1)` are exactly Wang's corrected `2L` bound and the Wagon--Winkler `2L-1` bound, expressed in the *Monthly* convention.
 
 - Elliot Glazer, Problem 12592, in D. H. Ullman, D. J. Velleman, S. Wagon, and D. B. West, “Problems and Solutions,” *American Mathematical Monthly* **133** (2026), no. 3, 290–300, p. 291, [doi:10.1080/00029890.2026.2599721](https://doi.org/10.1080/00029890.2026.2599721).
 
-The manuscript also cites the classical biased-source extraction literature of von Neumann, Hoeffding–Simons, Elias, Stout–Warren, Peres, Juels–Jakobsson–Shriver–Hillyer, and Pae–Loui. Those works largely optimize expected source cost, block efficiency, entropy efficiency, or related random-number-generation criteria; the present paper instead studies a pathwise worst-case deadline indexed by the observed initial-run length.
+The manuscript also cites the classical biased-source extraction literature of von Neumann, Hoeffding–Simons, Elias, Stout–Warren, Peres, Juels–Jakobsson–Shriver–Hillyer, and Pae–Loui. Those works largely optimize expected source cost, block efficiency, entropy efficiency, or related random-number-generation criteria. This paper studies a pathwise worst-case deadline indexed by the observed initial-run length.
 
 ## Reproducible exact checks
 
-Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The exact checkers use only the standard library; the optional numerical solver has separate dependencies.
+Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The exact checkers use only the standard library. The optional numerical solver has separate dependencies.
 
 ### Unrestricted affine bounds
 
@@ -198,6 +204,14 @@ python3 scripts/capacity_threshold_pass.py
 ```
 
 The original checkers certify 1.375 to 1.380 and a simpler upper bound of 1.4. The new degree-64 checker certifies 1.3773 to 1.3777. All use exact integer arithmetic with outward-rounded intervals.
+
+### Separately fair finite groups
+
+```sh
+python3 scripts/check_finite_group_gap.py
+```
+
+The checker verifies an outer corner for each of 1,024 sectors in the upper half-plane using integer bounds, then counts the reflected sectors as well. The [sector proof](notes/affine-optimality-and-finite-groups.md#exact-sector-certificate) explains why those inequalities imply containment in $\Omega_{4/9}$. The exact area of the union exceeds $\pi$.
 
 ### Finite startup certificates and extensions
 
@@ -234,7 +248,7 @@ The verifier's SHA-256 digest is
 07801d62aedf91b87e122bd96f53a9bd450d64dd4e265caaff364f3da0dced61
 ```
 
-which is the digest recorded in the manuscript. The extended run checks 471,442 packet sites for `N=1024`; all supplied checks use exact integer or rational arithmetic.
+which is the digest recorded in the manuscript. The extended run checks 471,442 packet sites for `N=1024`. All supplied checks use exact integer or rational arithmetic.
 
 ### Zero-additive-constant grouped construction
 
@@ -243,7 +257,7 @@ python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 4 1
 python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
 ```
 
-Compile the dyadic-block manuscript with:
+The dyadic-block manuscript builds with the following command.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error deterministic_von_neumann_fair_extractor.tex
