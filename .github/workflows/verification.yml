@@ -61,6 +61,10 @@ jobs:
           python3 scripts/critical_startup_eight.py
           python3 scripts/d16_proof.py
           python3 scripts/check_allowance.py
+      - name: Verify critical splicing and uniform ceiling certificates
+        run: |
+          python3 scripts/splicing/verify.py > /tmp/splicing.txt
+          diff -u scripts/splicing/verification.txt /tmp/splicing.txt
       - name: Check finite startups and output extensions
         run: |
           python3 scripts/check_uniform_ceiling_pass.py

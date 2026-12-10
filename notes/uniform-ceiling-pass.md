@@ -2,7 +2,7 @@
 
 This note studies deterministic fair extraction with pathwise deadlines. The input is an i.i.d. binary sequence with unknown zero probability `p in (0,1)`. The rule has no external randomness, must be exactly fair at every bias, and must terminate on every nonconstant sequence. Let `L` be the initial constant run length. Thus the first change occurs at `L+1`.
 
-**Status.** The unrestricted uniform `3/2` conjecture is not resolved here. The results below give a complete finite feasibility characterization, endpoint-attainment results, an explicit strict-slack lemma, a restriction on independent startup patches, and two exact finite startup certificates. None of these finite certificates is an infinite extractor at its displayed coefficient.
+**Current bound.** The [splicing construction](critical-splicing.md#results) meets every uniform ceiling with $c>27/19$, disproving the proposed optimum of $3/2$. This note gives the finite feasibility hierarchy, endpoint compactness, a strict-slack lemma, a parity restriction and two finite startup certificates. The [sharp result for the first 31 lengths](critical-splicing.md#appendix-g-the-exact-uniform-ceiling-for-the-first-31-lengths) requires separate fairness on that event.
 
 ## 1. Packet representation and a complete finite hierarchy
 
@@ -72,7 +72,7 @@ In particular:
 
 *Proof.* If the infimum is already attained there is nothing to prove. Otherwise take admissible `c_n` decreasing to `C_zero`. For each fixed `L`, their integer deadlines eventually equal `floor(C_zero L)+1`. Pad all rules to the deadlines of the first rule, then extract a subsequence whose decisions stabilize successively at each run length. The limiting rule satisfies (2), and fairness passes to the limit by the uniform tail bound just stated. When `C_zero L` is not integral, the right side of (2) equals its ceiling. ∎
 
-Consequently, endpoint nonattainment for the uniform ceiling problem would force the optimal coefficient to be rational. In particular, if the infimum were `3/2`, compactness alone would give the desired bound at odd `L` and at most one extra toss at even `L`; removing those even-run exceptions remains a substantive problem.
+Consequently, endpoint nonattainment for the uniform ceiling problem would force the optimal coefficient to be rational. For example, at $27/19$ the floor-plus-one deadline differs from the ceiling only at multiples of 19.
 
 ### Fixed additive constants
 
@@ -92,7 +92,7 @@ where `C_opt` is the unrestricted affine infimum. The affine endpoint is attaine
 
 *Proof.* For coefficients decreasing to `c_D`, the integer deadline `floor(cL+D)` stabilizes at `floor(c_D L+D)` for each fixed `L`; the preceding compactness argument now gives the exact endpoint. Increasing `D` enlarges the feasible class. Every finite real allowance is bounded above by a nonnegative integer allowance, so the infimum over integer `D` is precisely `C_opt`. This also proves the final equivalence. ∎
 
-This theorem isolates the remaining affine-endpoint issue: one must determine whether a minimizing sequence can keep its additive allowance bounded. Compactness does not itself supply such a bound.
+The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves affine endpoint attainment. The [splicing construction](critical-splicing.md) gives $c_D=C_{\rm opt}$ for all $D\ge7/2$.
 
 ## 3. Strict asymptotic slack defeats sharpness of a uniform coefficient
 
@@ -127,7 +127,7 @@ $$
 
 works. For `L<M`, the positive ceiling gap `c-(ceil(cL)-1)/L` is at least `1/(vL)`. For `L>=M`, the affine bound is at most `((a+c)/2)L`.
 
-**Consequence for the `3/2` conjecture.** If an affine rule with coefficient below `3/2` can be modified on finitely many run lengths so that it satisfies the uniform `3/2` ceiling, then that modified rule has a strictly better uniform coefficient. Such a patch would prove existence at `3/2` and simultaneously disprove the conjecture that `3/2` is the optimal infimum. This conclusion is conditional on constructing the actual fair patch; an eventual bound alone does not provide it.
+**Application.** The [uniform tree](critical-splicing.md#the-schedules) has asymptotic slope $C_{\rm opt}<3/2$ and satisfies the $3/2$ ceiling at every length. The lemma already implies a strict improvement. Its explicit deadline gives every coefficient above $27/19$.
 
 ## 4. Which startup cutoffs permit independent fairness?
 
@@ -143,7 +143,7 @@ $$
 
 This is equivalent to all the intermediate binomial coefficients of order `N` being even, which holds exactly for powers of two. Conversely, if `N` is a power of two, at horizon `N` the event consists of all nonconstant words. Each interior Hamming class has even cardinality `binom(N,k)` and can be split equally. ∎
 
-When a finite startup and its complementary tail are both separately fair, they can be spliced after observing the first change. But the cutoff must meet the lemma, and the tail deadline must hold from that cutoff onward. In the affine construction the tail starts at a chosen dyadic `N`, while the additive allowance depends on that construction. Its eventual `3/2` bound may begin later than `N`; simply moving the cutoff to that later point can destroy separate fairness. This is a genuine gap in the proposed patching route.
+A separately fair finite startup can be combined with a separately fair tail when each obeys the desired deadline on its own event. The [new construction](critical-splicing.md#how-the-splice-works) does this at $N=32$ for every $c>27/19$. For the tighter unrounded deadline $C_{\rm opt}L+1$, [Appendix F](critical-splicing.md#appendix-f-sharp-cutoff-for-separately-balanced-finite-sets-at-allowance-one) excludes every finite startup reaching length 16.
 
 ## 5. Exact finite startup certificates
 
@@ -164,12 +164,11 @@ Run:
 python3 scripts/check_uniform_ceiling_pass.py
 ```
 
-These certificates eliminate a startup obstruction through run length 15 at coefficient `1.38`, and through run length 31 at coefficient `1.48`. They do not provide compatible infinite tails. Feasibility at every finite cutoff in Theorem 1, or an explicit compatible tail construction, is still required to settle the uniform conjecture.
+The two certificates here concern only their respective finite events. The [31-row witness](../scripts/splicing/startup32.py) improves the second threshold and has a compatible infinite tail in the splicing construction.
 
 ## Remaining uniform questions
 
-1. Is `C_zero=3/2`, or can an infinite rule attain a smaller uniform ceiling coefficient?
-2. Can the complete rational feasibility hierarchy produce an exact obstruction near the proposed critical value?
-3. Can one construct a tail beginning at one of the certified cutoffs with the required ceiling and exactly matching global fairness?
-4. Is `C_zero` equal to `C_opt`, or does the startup constraint create a genuine gap?
-5. If the optimal uniform coefficient is rational, is its ceiling endpoint attained? Theorem 2 narrows a possible failure to the corresponding denominator multiples.
+1. Does $C_{\rm zero}=C_{\rm opt}$? By compactness, this is equivalent to $D_*\le1$. The [reduction at allowance one](critical-splicing.md#reduction-at-allowance-one) makes the tail starting at length 4 sufficient and necessary.
+2. Can an unrestricted rule meet the exact $27/19$ ceiling by allowing cancellations across the cutoff at 32?
+3. Can the rational feasibility hierarchy give a finite obstruction above the capacity threshold?
+4. If the optimal uniform coefficient is rational, is its ceiling endpoint attained? Theorem 2 narrows a possible failure to the corresponding denominator multiples.

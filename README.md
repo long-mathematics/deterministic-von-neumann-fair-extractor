@@ -8,11 +8,13 @@ For example, on `00001…` we have $L=4$. Glazer’s online convention counts th
 
 ## 1. Unrestricted affine deadline
 
-[Manuscript (PDF)](logarithmic_capacity_fair_extraction.pdf) · [Self-contained pdfLaTeX source](logarithmic_capacity_fair_extraction.tex) · [Exact checks](#reproducible-exact-checks)
+**The optimal leading coefficient is approximately 1.37752463.** A logarithmic capacity threshold gives its exact value. The lower bound applies to every deterministic stopping rule in this model, including adaptive algorithms that never group run lengths into blocks.
 
-**Hexagon status** — Submitted on December 10, 2026 as **`hexagon:2612.01039`**. The PDF compiled successfully and the submission is awaiting moderator review. The manuscript and exact checks are available here during moderation.
+The [critical splicing note](notes/critical-splicing.md#results) gives two further results. One computable rule achieves the optimal slope with **additive allowance $7/2$**. A different computable rule meets **every [uniform ceiling](#3-unrestricted-uniform-deadline-with-zero-additional-constant) with coefficient $c>27/19$**. This disproves the proposed optimum of $3/2$.
 
-**The optimal leading coefficient is approximately 1.37752463.** The exact value is a logarithmic capacity threshold. It applies to every deterministic stopping rule in this model, including adaptive algorithms that never group run lengths into blocks.
+[Capacity manuscript (PDF)](logarithmic_capacity_fair_extraction.pdf) · [LaTeX source](logarithmic_capacity_fair_extraction.tex) · [Splicing proofs](notes/critical-splicing.md) · [Exact checks](#reproducible-exact-checks)
+
+**Hexagon submission.** The capacity manuscript was submitted on December 10, 2026 as **`hexagon:2612.01039`**. Its last recorded status was awaiting moderator review. The linked PDF and source preserve that version. The splicing note gives the subsequent improvements to its startup and uniform bounds.
 
 Define $C_{\mathrm{opt}}$ as the infimum of $C$ for which one globally fair rule satisfies $T(L)\le CL+D$ for every $L$. The finite constant $D$ may depend on the rule and coefficient, and must be independent of the bias, input and run length. Global fairness allows imbalances at different run lengths to cancel.
 
@@ -39,13 +41,21 @@ where $x_-(1+2x_-)^{b_*}=1$ and all logarithms are natural. The ratio $T(L)/L$ c
 
 ### How much startup allowance is necessary?
 
-For the unrounded bound $T(L)\le C_{\mathrm{opt}}L+D$ let $D_*$ be the least real allowance over all deterministic decision trees. Compactness gives a minimum. A second computable construction gives the upper bound
+For the unrounded bound $T(L)\le C_{\mathrm{opt}}L+D$, let $D_*$ be the infimum of real allowances over all deterministic decision trees. Compactness makes it a minimum. The first change costs two tosses at $L=1$, giving the lower bound. [Theorem 1 of the splicing note](notes/critical-splicing.md#results) gives the upper bound.
 
 $$
-2-C_{\mathrm{opt}}\le D_*\le 50-2C_{\mathrm{opt}}<47.2454 .
+\boxed{2-C_{\mathrm{opt}}\le D_*\le\frac72.}
 $$
 
-The lower bound is forced at $L=1$. At that endpoint the remaining question reduces to a separately fair tail on $L\ge8$ with at most $\lfloor b_*(L-1)\rfloor$ tosses after the change. If we require separate balance on $1\le L<16$ and price **only that finite event**, the exact minimum is $12-8C_{\mathrm{opt}}\approx0.979803$. Global cancellation across the cutoff is allowed in the definition of $D_*$. The appendix gives the sign counts and the exhaustion proving the finite optimum.
+The construction balances $L=1,2,3$ together and handles $L\ge4$ with a separately fair infinite rule. The initial symbol matters even after the cutoff. With $q=1-p$, the tail construction makes the signed mass from a zero start equal to $F(pq)$ and the mass from a one start equal to $-F(qp)$. These cancel for every bias. The [construction](notes/critical-splicing.md#how-the-splice-works) accounts for the unequal probabilities $p^4$ and $q^4$ of the two initial runs.
+
+**Can we take $D=1$?** This remains open. The [reduction at allowance one](notes/critical-splicing.md#reduction-at-allowance-one) shows that $D_*\le1$ holds if and only if there is a separately fair rule on $L\ge4$ using at most $\lfloor b_*L\rfloor$ tosses after the change. This equivalence also holds for computable rules.
+
+There is a [sharp restriction on finite startups](notes/critical-splicing.md#appendix-f-sharp-cutoff-for-separately-balanced-finite-sets-at-allowance-one). At allowance one, any nonempty finite set of lengths balanced separately has maximum at most 15. Together with [startup parity](notes/uniform-ceiling-pass.md#4-which-startup-cutoffs-permit-independent-fairness), this limits the cutoffs for a nonempty separately balanced prefix $1\le L<N$ to $N\in\{2,4,8,16\}$. The manuscript gives the exact allowance $12-8C_{\mathrm{opt}}\approx0.979803$ for the finite event $1\le L<16$ alone. Global fairness permits cancellation across the cutoff, so this finite optimum gives no corresponding lower bound on $D_*$.
+
+Even without any assumption on the finite prefix, [Appendix H](notes/critical-splicing.md#appendix-h-a-separately-fair-tail-cannot-begin-arbitrarily-late-at-the-critical-slope) bounds how late a separately fair tail can start at any fixed allowance.
+
+At the lower endpoint $D=2-C_{\mathrm{opt}}$, the manuscript reduces the problem to a separately fair tail on $L\ge8$ with at most $\lfloor b_*(L-1)\rfloor$ tosses after the change.
 
 ### Exact characterization by logarithmic capacity
 
@@ -87,7 +97,7 @@ The strict bounds follow from the [degree-64 certificates](notes/capacity-thresh
 
 The [numerical estimate](notes/numerical-capacity.md) uses a boundary integral equation. Mesh convergence and reference-shape checks support its accuracy but do not certify the quoted digits.
 
-The arithmetic nature of the threshold and the optimal second-order term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. The explicit bound at the critical slope is proved in Appendix B of the new paper.
+The arithmetic nature of the threshold and the optimal second-order term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. The [splicing note](notes/critical-splicing.md) improves the allowance in Appendix B of the capacity manuscript.
 
 [Earlier affine manuscript (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity geometry and improved certificates](notes/capacity-threshold-pass.md) · [Degree-64 exact checker](scripts/capacity_threshold_pass.py) · [Original degree-16 checker](scripts/check_capacity_bracket.py)
 
@@ -126,7 +136,7 @@ The construction is uniform for dyadic `N >= 128`. The six smaller blocks have e
 
 Grouping run lengths for convenience is allowed in Section 1. Requiring **equal output masses within each group for every bias** has a provable cost.
 
-* For pairs of consecutive dyadic blocks $[N,4N)$ with $N$ a power of four, the [affine manuscript, Theorem 2](notes/global-affine-constant.pdf) gives the irrational lower bound $1.550520198955\ldots$ without a common horizon. The [grouped construction](notes/grouped-extractor.pdf) gives $1.585$. Sharpness remains open.
+* For pairs of consecutive dyadic blocks $[N,4N)$ with $N$ a power of four, the [affine manuscript, Theorem 2](notes/global-affine-constant.pdf) gives the irrational lower bound $1.550520198955\ldots$ without a common horizon. The [grouped construction](notes/grouped-extractor.pdf) gives $1.585$. Sharpness remains open. See the [source](notes/grouped-extractor.tex) and [exact checker](scripts/check_grouped_extractor.py).
 * For **any** finite groups of run lengths with arbitrarily large minimum length, separate fairness implies the following bound. The groups may be nonconsecutive, and their finite sizes may grow without limit.
 
 $$
@@ -138,21 +148,33 @@ Here $\beta$ is the unique crossing for the closure of the original $s$-domain. 
 
 ## 3. Unrestricted uniform deadline with zero additional constant
 
-Keep the deterministic model and global fairness from Section 1. Let $C_{\mathrm{zero}}$ be the infimum of $C$ such that one rule satisfies $T(L)\le\lceil CL\rceil$ for **every** $L\ge1$, without a startup allowance or exceptions.
-
-**Conjecture.** The optimum is $3/2$, attained by a rule satisfying $T(L)\le\lceil3L/2\rceil$ for every positive run length.
+Keep the deterministic model and global fairness of Section 1. Here $C_{\mathrm{zero}}$ is the infimum of coefficients $c$ for which a single rule satisfies $T(L)\le\lceil cL\rceil$ for **every** $L\ge1$. No extra tosses beyond the ceiling are allowed.
 
 $$
-C_{\mathrm{opt}}\le C_{\mathrm{zero}}\le\frac{317}{200}=1.585.
+\boxed{C_{\mathrm{opt}}\le C_{\mathrm{zero}}\le\frac{27}{19}
+  \approx1.42105263<\frac32.}
 $$
 
-The lower bound follows because the ceiling adds less than one toss. The upper bound comes from the paired-block rule with $T(L)\le\lceil317L/200\rceil$. The paired-block lower bound exceeds $3/2$, so a solution of the conjecture must allow imbalance between those pairs. The unrestricted affine constructions meet the proposed ceiling for all sufficiently large $L$. The uniform result and its optimality remain open. For decision trees, $C_{\mathrm{zero}}=C_{\mathrm{opt}}$ exactly when $D_*\le1$, by the compactness argument in the manuscript. This compares infima and does not assert attainment at the exact ceiling.
+The lower bound follows because the ceiling adds less than one toss. [Theorem 2 of the splicing note](notes/critical-splicing.md#results) gives a single computable tree satisfying both
 
-The [uniform-ceiling note](notes/uniform-ceiling-pass.md) gives a complete finite feasibility hierarchy, endpoint compactness results, and exact separately fair startup certificates through `L=15` at coefficient 1.38 and through `L=31` at coefficient 1.48. These finite signings do not yet have compatible infinite tails. It also proves a useful constraint on the conjecture. A uniform 3/2 rule with asymptotic slope strictly below 3/2 would itself satisfy a strictly smaller uniform ceiling coefficient.
+$$
+T(L)\le\left\lfloor\frac{27L}{19}\right\rfloor+1\quad(L\ge1),
+\qquad T(L)\le C_{\mathrm{opt}}L+\frac92\quad(L\ge81).
+$$
 
-**Rounding convention.** Zero additional constant means zero beyond the ceiling. The unrounded inequality $T(L)\le CL$ for all positive $L$ forces $C\ge2$ at $L=1$, and the known $2L$ construction achieves that coefficient.
+This tree meets every ceiling with $c>27/19$. For example, **$T(L)\le\lceil10L/7\rceil$ for all $L$**. Thus the $3/2$ deadline is feasible and its proposed optimality is false. The tree balances the [first 31 lengths](scripts/splicing/startup32.py) as one event and the entire infinite tail $L\ge32$ as another. The finite-group lower bound in Section 2 requires finite groups with arbitrarily large minimum length, so it does not apply to this split.
 
-[Grouped-block note (PDF)](notes/grouped-extractor.pdf) · [LaTeX source](notes/grouped-extractor.tex) · [Exact checker](scripts/check_grouped_extractor.py)
+**Why the strict inequality matters.** At $L=19$ the tree uses 28 tosses, while the exact $27/19$ ceiling permits 27. In fact, [Appendix G](notes/critical-splicing.md#appendix-g-the-exact-uniform-ceiling-for-the-first-31-lengths) rules out the exact ceiling for *every* tree required to balance $1\le L<32$ separately. In that class the infimum is exactly $27/19$ and is unattained. Whether any **globally** fair rule meets the exact $27/19$ ceiling remains open.
+
+For decision trees, compactness gives
+
+$$
+C_{\mathrm{zero}}=C_{\mathrm{opt}}\quad\Longleftrightarrow\quad D_*\le1.
+$$
+
+This compares infima. Attainment at the exact ceiling is a separate question. The [uniform-ceiling note](notes/uniform-ceiling-pass.md) gives the finite feasibility hierarchy and the endpoint compactness argument.
+
+**Rounding convention.** If the ceiling is removed as well, $T(L)\le cL$ for every positive $L$ forces $c\ge2$ at $L=1$. The known $2L$ construction attains that coefficient.
 
 ## Summary
 
@@ -160,10 +182,12 @@ The [uniform-ceiling note](notes/uniform-ceiling-pass.md) gives a complete finit
 | --- | --- | --- |
 | Affine infimum | Global, with a finite additive allowance | $C_{\mathrm{opt}}=1+b_*\approx1.37752463$ |
 | Minimum limsup | Global, one rule for a fair bit | $C_{\mathrm{opt}}$ attained with a logarithmic saving |
+| Allowance at the optimal slope | Global, $T(L)\le C_{\mathrm{opt}}L+D$ for every $L$ | $2-C_{\mathrm{opt}}\le D_*\le7/2$ |
 | Individual dyadic blocks | Separate balance for each $[N,2N)$, $N=2^k$ | Exactly $1+2\log(\varphi)/\log 5\approx1.59798744$ |
 | Paired dyadic blocks | Separate balance for each $[N,4N)$, $N=4^k$ | From $1.550520198955\ldots$ to $1.585$ |
 | Arbitrary finite groups | Separate balance on finite sets with unbounded minima | At least $1+\beta>13/9$ |
-| Uniform ceiling | Global, no extra allowance at any length | $C_{\mathrm{opt}}\le C_{\mathrm{zero}}\le1.585$, conjectured $3/2$ |
+| Uniform ceiling | Global, no extra allowance at any length | $C_{\mathrm{opt}}\le C_{\mathrm{zero}}\le27/19$ |
+| Uniform ceiling with separate startup | Also balance $1\le L<32$ as a single event | Feasible if and only if $c>27/19$ |
 
 The manuscripts and proof notes are model-assisted research drafts awaiting independent peer review. The exact certificates verify specific finite inequalities. The general results depend on the mathematical proofs.
 
@@ -180,9 +204,9 @@ More than two outputs are impossible if each dyadic block must balance separatel
 | Unique capacity-one threshold | Proved, with certified bracket above |
 | Arithmetic nature of the threshold | Open |
 | Affine endpoint attainment | Proved for a fair bit, with a logarithmic saving |
-| Constructing the affine startup allowance | A computable rule achieves $D=50-2C_{\mathrm{opt}}$. Whether $D\le1$ is possible remains open. |
+| Minimum affine allowance | $D_*\le7/2$ proved. The $D=1$ case reduces to a tail starting at $L=4$. |
 | Critical second-order term | Logarithmic order proved, optimal coefficient open |
-| Uniform 3/2 ceiling and its optimality | Open, with finite startup certificates and a complete feasibility hierarchy |
+| Uniform ceiling | Every $c>27/19$ works. The exact infimum and feasibility at $27/19$ are open. |
 | Sharp coefficient for separately balanced groups `[N,4N)` | Open, between 1.550520198955... and 1.585 |
 | Fixed finite uniform outputs from a binary source | Optimal affine infimum equals `C_opt` for every fixed cardinality |
 | Fixed nontrivial finite rational target law | Optimal affine infimum equals `C_opt` |
@@ -217,7 +241,7 @@ The earlier dyadic manuscript also cites the classical biased-source extraction 
 
 ## Reproducible exact checks
 
-Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The exact checkers use only the standard library. The optional numerical solver has separate dependencies.
+Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The exact Python checks use the standard library. The splicing suite also requires GNU C++17 with 128-bit integers. The optional numerical solver has separate dependencies.
 
 ### Unrestricted affine bounds
 
@@ -229,7 +253,16 @@ python3 scripts/capacity_threshold_pass.py
 
 The original checkers certify 1.375 to 1.380 and a simpler upper bound of 1.4. The new degree-64 checker certifies 1.3773 to 1.3777. All use exact integer arithmetic with outward-rounded intervals.
 
-### Critical allowance and exact finite reductions
+### Critical splicing and uniform ceilings
+
+```sh
+python3 scripts/splicing/verify.py > /tmp/splicing.txt
+diff -u scripts/splicing/verification.txt /tmp/splicing.txt
+```
+
+The [certificate guide](scripts/splicing/README.md) links the checks to the proof. They cover the finite cutoffs, the 31-row witness and obstruction, the interval bounds through degree 4999, and the constants for the analytic estimate from degree 5000 onward. The runner compiles into temporary directories and reproduces the [recorded output](scripts/splicing/verification.txt).
+
+### Capacity manuscript allowance and exact finite reductions
 
 ```sh
 python3 scripts/critical_startup_eight.py
@@ -284,12 +317,14 @@ The verifier's SHA-256 digest is
 
 which is the digest recorded in the manuscript. The extended run checks 471,442 packet sites for `N=1024`. All supplied checks use exact integer or rational arithmetic.
 
-### Zero-additive-constant grouped construction
+### Paired dyadic blocks with a uniform ceiling
 
 ```sh
 python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 4 16 64 256
 python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
 ```
+
+### Building the manuscripts
 
 Build the two manuscripts independently.
 
@@ -306,6 +341,8 @@ No Lean formalization is claimed. `FORMALIZATION_PLAN.md` records a proposed dec
 
 Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](logarithmic_capacity_fair_extraction.pdf), December 10, 2026. Hexagon submission `2612.01039`. See [citation metadata](CITATION.cff).
 
+For the improved allowance, uniform ceiling and finite obstructions, see [*Splicing at the Critical Slope for Deterministic Fair Extraction*](notes/critical-splicing.md), December 10, 2026, and its [certificates](scripts/splicing/README.md).
+
 ## License
 
-Code and repository infrastructure are provided under the [MIT License](LICENSE). The new [capacity manuscript](logarithmic_capacity_fair_extraction.pdf) is by Christopher D. Long and is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code and repository infrastructure are provided under the [MIT License](LICENSE). The [capacity manuscript](logarithmic_capacity_fair_extraction.pdf) is by Christopher D. Long and is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

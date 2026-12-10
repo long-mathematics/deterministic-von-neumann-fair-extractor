@@ -102,7 +102,7 @@ def verify(cert):
 
 def main():
     print(json.dumps({"certificates": [verify(c) for c in CERTIFICATES],
-        "scope": "Finite startup events only; the infinite uniform ceiling problem remains open."}, indent=2))
+        "scope": "This checker verifies only the two finite startup events."}, indent=2))
 
 
 if __name__ == "__main__":

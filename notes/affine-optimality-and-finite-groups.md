@@ -255,4 +255,4 @@ The proof gives an algorithm without a running-time estimate. Sufficiently large
 
 ### Interpretation
 
-The universal lower bound, combined with this single-rule construction, identifies the optimum of the limsup objective. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves the bounded-additive-constant endpoint and a negative logarithmic correction. The uniform $3/2$ ceiling for every run length also remains open. The gap in Section 2 concerns separate fairness on finite groups and does not restrict an algorithm merely for using dyadic data internally.
+The universal lower bound, combined with this single-rule construction, identifies the optimum of the limsup objective. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves the bounded-additive-constant endpoint and a negative logarithmic correction. The [splicing note](critical-splicing.md#results) proves that one rule meets every uniform ceiling with coefficient $c>27/19$. The gap in Section 2 concerns separate fairness on finite groups and does not restrict an algorithm merely for using dyadic data internally.

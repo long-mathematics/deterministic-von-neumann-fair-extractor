@@ -71,6 +71,12 @@ At $b_*$ the inverse map $u=\psi^{-1}$ has derivative one at zero. Hence $u(s)^n
 
 [Section 3 of the critical-slope note](affine-optimality-and-finite-groups.md#3-a-single-rule-attaining-the-optimal-limiting-ratio) carries out the contour deformation and proves computability. It gives one rule attaining the minimum limsup for a fair bit. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) uses alternating Bernoulli factors and simultaneous coefficient bounds to turn that overhead into a logarithmic saving. Its converse combines estimates for cancellation between lengths with a weighted form of the Hankel determinant method at capacity one. The [regularity obstruction](critical-affine-regularity.md) explains why a critical rule cannot have a D-finite orientation series.
 
+### Starting the infinite rule at a prescribed length
+
+The [splicing note](critical-splicing.md#how-the-splice-works) uses the same normalized conformal map to start the infinite rule at $L=N$. Its zero-initial signed mass has the form $p^NqG(p)=F(pq)$. Complementing the input and reversing the output gives $-q^NpG(q)=-F(pq)$ on the other orientation. This accounts for the unequal initial probabilities and lets the finite startup and infinite tail balance independently.
+
+The proof uses normalized squares of binomial probabilities in the Cauchy integrals. It bounds the first rows separately and controls the rest by a summable sequence of estimates. At $N=4$ this gives the critical slope with allowance $7/2$. At $N=32$ a different choice of initial coefficients permits a uniform ceiling with any coefficient above $27/19$.
+
 ## Why separate group balance costs more
 
 For a finite set $A$ of run lengths, the signed mass $J_A(p)$ of the zero-initial orientation is a polynomial. Parity makes $J_A(p)J_A(q)$ a nonzero integer polynomial in $s$. Separate fairness on $A$ lets us estimate each factor using whichever orientation is smaller. On every compact subset of $\Omega_b$ this forces the product uniformly to zero as $\min A\to\infty$ under an affine deadline of slope $1+b$.
