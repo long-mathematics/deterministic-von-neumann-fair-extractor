@@ -6,7 +6,7 @@ Let `L >= 1` be the length of the maximal initial constant run: the first change
 
 The main problem is the unrestricted affine deadline. Two related formulations impose separate fairness within each dyadic block or remove the additive startup allowance.
 
-## 1. Unrestricted affine deadline (main problem)
+## 1. Unrestricted affine deadline
 
 Find the infimum `C_opt` of all coefficients `C` for which there exist a single deterministic fair extractor and a finite constant `D` satisfying
 
@@ -18,13 +18,13 @@ T(L) <= C L + D    for every L >= 1.
 
 **Original conjecture:** `C_opt = 1`, meaning that every coefficient greater than 1 is achievable with some finite additive allowance. The coefficient 1 is the elementary lower limit because a fair rule cannot stop before the first change.
 
-**Current result:** the December 1, 2026 research note establishes
+**Current result:** the capacity theorem and exact degree-64 certificates give
 
 ```text
-1.375 <= C_opt <= 1.380.
+1.3773 <= C_opt <= 1.3777.
 ```
 
-More precisely, it constructs a rule at `C = 69/50` with a finite, existential startup allowance, and rules out a rule at `C = 11/8` with any finite additive constant. Thus the original conjecture is contradicted by the current research results (subject to independent verification). Even the earlier unrestricted lower bound of 16/13 in the grouped-block note excludes 1.
+The upper coefficient admits a rule with a finite additive allowance, while the lower coefficient is impossible with any finite allowance. The original conjecture is therefore contradicted by the current research results, which remain subject to independent peer review. The original affine manuscript proves the wider bracket 1.375 to 1.380; the [capacity companion note](notes/capacity-threshold-pass.md) supplies the improved certificates and proves uniqueness of the threshold.
 
 ### Exact characterization by logarithmic capacity
 
@@ -43,24 +43,32 @@ Write `cap(K_b)` for the logarithmic capacity of this compact set. The theorem s
 C_opt = 1 + inf {b > 0 : cap(K_b) >= 1}.
 ```
 
-The sets `K_b` are filled Jordan compacta symmetric about the real axis and strictly nested as `b` increases. Logarithmic capacity measures their size in the sense of potential theory (equivalently, the leading coefficient of the normalized exterior conformal map is the reciprocal of the capacity).
+The sets `K_b` are filled Jordan compacta symmetric about the real axis. Their capacity is continuous and strictly increasing, starting below 1 and tending to infinity. Thus there is a unique parameter `b_*` with
+
+```text
+cap(K_(b_*)) = 1,       C_opt = 1 + b_*.
+```
+
+Equivalently, let `Omega_b` be the image under `s = z(1-z)` of the domain where `min(|z|,|1-z|) S(z)^b < 1`. Then `cap(K_b)` is the reciprocal of the conformal radius of `Omega_b` at zero. The critical parameter is exactly where that conformal radius equals 1.
 
 The theorem gives matching necessary and sufficient conditions away from the threshold:
 
 - **Obstruction:** if `cap(K_b) < 1`, no globally fair deterministic extractor admits the affine coefficient `1+b` with any finite additive constant.
 - **Construction:** if `cap(K_b) >= 1`, every coefficient `1+b'` with `b' > b` is achievable with a finite additive constant.
 
-The lower-bound argument combines analytic continuation of signed probability generating functions, parity constraints on integer Taylor coefficients and Hankel determinants. The upper-bound argument constructs an analytic target using monic polynomial approximation, represents it by real Bernstein packets and rounds the packets to integer signings while preserving parity, capacity constraints and exact global fairness.
+The lower-bound argument combines analytic continuation of signed probability generating functions and parity constraints with Pólya's integer-series rationality theorem, proved directly using Hankel determinants. The polynomial construction is related to Fekete–Szegő; the upper argument then represents an analytic target by real Bernstein packets and rounds them to integer signings while preserving parity, capacity constraints and exact global fairness. The [companion note](notes/capacity-threshold-pass.md#4-conformal-radius-and-the-classical-capacity-theorems) gives precise references and explains the distinction at capacity 1.
 
 In particular, the problem of determining the optimal affine coefficient is reduced to a one-parameter problem in classical potential theory. The characterization concerns the **infimum**: it does not assert that the critical coefficient itself is attained or that the startup allowance can be chosen uniformly as the coefficient approaches the threshold.
 
 ### Certified numerical bounds and remaining questions
 
-The bracket `1.375 <= C_opt <= 1.380` is certified using two degree-16 monic rational polynomials and outward-rounded interval arithmetic on the full boundary curves. For the lower endpoint, a polynomial has maximum modulus strictly below one on `K_(3/8)`. For the upper endpoint, a polynomial has all its roots strictly inside `K_(19/50)` and minimum boundary modulus strictly greater than one. These strict polynomial inequalities give the lower and upper tests, respectively, directly.
+The bracket `1.3773 <= C_opt <= 1.3777` is certified using two degree-64 monic rational polynomials and outward-rounded integer interval arithmetic on the full boundary curves. The lower polynomial has maximum modulus strictly below one on `K_(3773/10000)`. The upper polynomial has all 64 roots strictly inside `K_(3777/10000)` and minimum boundary modulus strictly greater than one. These strict inequalities certify the two endpoints. The earlier degree-16 certificates remain available.
 
-The remaining questions include sharpening the capacity threshold, determining its arithmetic nature, deciding attainment at the endpoint, obtaining an explicit startup allowance for the 1.380 construction, and studying the best second-order stopping-time term. The geometric characterization alone does not resolve the uniform zero-additional-constant problem in Section 3.
+An optional floating-point solver gives **`C_opt approximately 1.37752463`**. This estimate is not certified; mesh convergence and reference-shape checks are documented [separately](notes/numerical-capacity.md). It does not replace the rigorous interval.
 
-[Research note (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity certificate checker](scripts/check_capacity_bracket.py) · [Simpler 1.4 certificate checker](scripts/check_global_domain.py)
+The arithmetic nature of the threshold, affine endpoint attainment, a practical numerical startup allowance, and the optimal second-order stopping-time term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. It does not compute a usable allowance. The affine characterization does not resolve the uniform problem in Section 3.
+
+[Affine manuscript (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity geometry and improved certificates](notes/capacity-threshold-pass.md) · [Degree-64 exact checker](scripts/capacity_threshold_pass.py) · [Original degree-16 checker](scripts/check_capacity_bracket.py)
 
 ## 2. Individually balanced dyadic blocks (sharp coefficient)
 
@@ -109,10 +117,12 @@ T(L) <= ceil(C L)    for every L >= 1.
 
 ```text
 T(L) <= ceil(317 L / 200) = ceil(1.585 L).
-1.375 <= C_zero <= 1.585.
+1.3773 <= C_zero <= 1.585.
 ```
 
-The lower bound follows from the unrestricted affine result in Section 1, since a ceiling deadline is an affine deadline with a bounded additive allowance. The affine construction at 1.380 also implies the conjectured 3/2 ceiling deadline for all sufficiently large run lengths, but it does not establish the uniform deadline for every run length. The 3/2 conjecture remains open.
+The lower bound follows from the unrestricted affine result in Section 1, since a ceiling deadline is an affine deadline with a bounded additive allowance. The affine constructions below 3/2 imply the conjectured ceiling deadline for all sufficiently large run lengths, but do not establish it uniformly. The 3/2 conjecture remains open.
+
+The [uniform-ceiling note](notes/uniform-ceiling-pass.md) gives a complete finite feasibility hierarchy, endpoint compactness results, and exact separately fair startup certificates through `L=15` at coefficient 1.38 and through `L=31` at coefficient 1.48. These finite signings do not yet have compatible infinite tails. It also proves a useful constraint on the conjecture: a uniform 3/2 rule with asymptotic slope strictly below 3/2 would itself satisfy a strictly smaller uniform ceiling coefficient.
 
 The grouped construction achieves separate fairness on `[N,4N)` for powers of four `N`. For this restricted grouped class the affine note proves the irrational lower bound 1.550520198955... for the leading coefficient, with no common-horizon restriction. Its sharpness remains open. In particular, the conjectured unrestricted 3/2 ceiling cannot be achieved while imposing that specific grouped balance requirement.
 
@@ -124,11 +134,32 @@ The grouped construction achieves separate fairness on `[N,4N)` for powers of fo
 
 | Formulation | Assumptions | Current coefficient bounds |
 | --- | --- | --- |
-| Unrestricted affine | Global fairness; finite additive allowance | 1.375 to 1.380 |
+| Unrestricted affine | Global fairness; finite additive allowance | 1.3773 to 1.3777; numerical estimate 1.37752463 |
 | Individually balanced dyadic blocks | Separate fairness on every dyadic block | Exactly 1.597987435665... |
-| Unrestricted uniform ceiling | Global fairness; no additional allowance | 1.375 to 1.585 (conjectured 1.5) |
+| Unrestricted uniform ceiling | Global fairness; no additional allowance | 1.3773 to 1.585 (conjectured 1.5) |
 
 The manuscripts are model-assisted research drafts awaiting independent peer review. The numerical certificates provide exact computational checks of the specified inequalities, not a formal verification of the complete proofs.
+
+## Extensions and open questions
+
+**The same affine optimum for every fixed finite output alphabet.** For binary input, the [multi-output capacity theorem](notes/multi-output-capacity.md) proves `C_m = C_opt` for every fixed `m >= 2`, where `C_m` is the affine infimum for a uniform label among `m` values. Every coefficient above the same capacity threshold is achievable with a finite allowance depending on `m`. Coarsening labels and applying the corresponding lower obstruction gives the same infimum for every fixed nontrivial finite rational target distribution. Critical attainment remains open.
+
+The [extensions note](notes/extensions-grouped-pass.md) also gives elementary constructions for any nondegenerate finite loaded die. A prime-power output cardinality `m` has deadline `T_m(L) <= mL`. On binary input, an elementary construction gives `T_m(L) <= max(2m-3,4L+3)`, with startup cost of order `m`. A matching order is necessary at any fixed affine slope: `T_m(1) > m/e`.
+
+More than two outputs are impossible if each dyadic block must balance separately, even with arbitrary finite horizons. Every universally fair rule in this model also remains fair for infinite exchangeable inputs with almost surely finite initial runs.
+
+| Question | Current status |
+| --- | --- |
+| Unique capacity-one threshold | Proved, with certified bracket above |
+| Arithmetic nature of the threshold | Open |
+| Affine endpoint attainment | Open; each fixed-allowance optimum is attained |
+| Constructing the affine startup allowance | Computable in principle; practical value not obtained |
+| Critical second-order term | Open; natural-boundary obstruction proved |
+| Uniform 3/2 ceiling and its optimality | Open; exact finite startup certificates and complete feasibility hierarchy |
+| Sharp coefficient for separately balanced groups `[N,4N)` | Open, between 1.550520198955... and 1.585 |
+| Fixed finite uniform outputs from a binary source | Optimal affine infimum equals `C_opt` for every fixed cardinality |
+| Fixed nontrivial finite rational target law | Optimal affine infimum equals `C_opt` |
+| Loaded finite dice | Pathwise linear constructions proved; optimal coefficients remain open |
 
 ## History and related work
 
@@ -157,16 +188,35 @@ The manuscript also cites the classical biased-source extraction literature of v
 
 ## Reproducible exact checks
 
-Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The checkers use only the standard library.
+Run these commands from the repository root with Python 3.10+ and assertions enabled (do not use `-O`). The exact checkers use only the standard library; the optional numerical solver has separate dependencies.
 
 ### Unrestricted affine bounds
 
 ```sh
 python3 scripts/check_capacity_bracket.py
 python3 scripts/check_global_domain.py
+python3 scripts/capacity_threshold_pass.py
 ```
 
-The first checker certifies the bounds 1.375 and 1.380 using rational polynomials and outward-rounded interval arithmetic; the second verifies a simpler upper certificate for 1.4.
+The original checkers certify 1.375 to 1.380 and a simpler upper bound of 1.4. The new degree-64 checker certifies 1.3773 to 1.3777. All use exact integer arithmetic with outward-rounded intervals.
+
+### Finite startup certificates and extensions
+
+```sh
+python3 scripts/check_uniform_ceiling_pass.py
+python3 scripts/check_extensions_pass.py
+python3 scripts/check_multi_output_capacity.py
+```
+
+These check the two complete finite startup signings, finite instances of the extension constructions and obstructions, and the formal congruences and bounded vector rounding used by the multi-output proof. The all-parameter analytic statements rely on the proofs in the accompanying notes.
+
+### Optional numerical capacity estimate
+
+```sh
+python3 scripts/capacity_threshold.py
+```
+
+This separate solver requires NumPy and SciPy. It uses floating-point quadrature and reports a non-rigorous estimate, reference-shape errors, and mesh convergence. It is not part of the exact certificate checks.
 
 ### Individually balanced dyadic blocks
 

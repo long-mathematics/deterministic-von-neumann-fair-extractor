@@ -1,0 +1,31 @@
+{
+  "certified_bracket": [
+    "1.3773",
+    "1.3777"
+  ],
+  "arithmetic": "integer dyadic intervals at 80 bits",
+  "checks": [
+    {
+      "b_numerator": 3773,
+      "b_denominator": 10000,
+      "degree": 64,
+      "direction": "below",
+      "intervals": 37440,
+      "max_depth": 26,
+      "modulus_squared_bound_numerator": 1208925169215994608519843,
+      "modulus_squared_bound_denominator": 1208925819614629174706176,
+      "upper_roots_inside": null
+    },
+    {
+      "b_numerator": 3777,
+      "b_denominator": 10000,
+      "degree": 64,
+      "direction": "above",
+      "intervals": 50720,
+      "max_depth": 27,
+      "modulus_squared_bound_numerator": 1208926576635241835073032,
+      "modulus_squared_bound_denominator": 1208925819614629174706176,
+      "upper_roots_inside": 64
+    }
+  ]
+}
