@@ -2,33 +2,38 @@
 
 How quickly can a deterministic rule extract an exactly fair bit from independent tosses of a coin with unknown probability $p\in(0,1)$ of zero? The same rule must work for every bias, use no external randomness and terminate on **every nonconstant infinite binary sequence**.
 
-Let $L\ge1$ be the initial run length, so the first change occurs at toss $L+1$. Write $T(L)$ for the worst total number of tosses over **both initial symbols and all continuations** with that run length. This is a pathwise deadline. The three versions below differ in where fairness must hold and which startup allowances are permitted.
-
-For example, on `00001…` we have $L=4$. Glazer’s online convention counts through the first change and gives $n=5$. His *Monthly* problem uses $n=L=4$. This distinction shifts additive constants. The [history and sources](#classical-references-and-related-work) give both translations.
+Let $L\ge1$ be the initial run length, so the first change occurs at toss $L+1$. Write $T(L)$ for the worst total number of tosses over **both initial symbols and all continuations** with that run length.
 
 ## 1. Unrestricted affine deadline
 
-**The optimal leading coefficient is approximately 1.37752463.** A logarithmic capacity threshold gives its exact value. The lower bound applies to every deterministic stopping rule in this model, including adaptive algorithms that never group run lengths into blocks.
+One [computable deterministic extractor](notes/critical-splicing.md#results) satisfies
 
-The [critical splicing note](notes/critical-splicing.md#results) gives two further results. One computable rule achieves the optimal slope with **additive allowance $7/2$**. A different computable rule meets **every [uniform ceiling](#3-unrestricted-uniform-deadline-with-zero-additional-constant) with coefficient $c>27/19$**. This disproves the proposed optimum of $3/2$.
+$$
+\boxed{T(L)\le CL+D=C_{\mathrm{opt}}L+\frac{7}{2}\qquad(L\ge1).}
+$$
+
+The **optimal slope** is $C=C_{\mathrm{opt}}=1+b_*\approx1.37752463$. Our **best proved allowance** at this slope is $D=7/2=3.5$. Whether a smaller allowance suffices remains open.
+
+**How this extractor works.** For $L=1,2,3$ it decides at the first change, balancing these three lengths together. For $L\ge4$ it uses a [separately fair infinite tail](notes/critical-splicing.md#how-the-splice-works). On `00001…`, the first change occurs at toss five. The extractor reads at most four more tosses, so **$T(4)\le9$**.
+
+We use $L=4$ here, as in Glazer’s *Monthly* problem. His [online convention](#classical-references-and-related-work) counts through the first change, giving $n=L+1=5$. This shift matters for $D$.
 
 [Capacity manuscript (PDF)](logarithmic_capacity_fair_extraction.pdf) · [LaTeX source](logarithmic_capacity_fair_extraction.tex) · [Splicing proofs](notes/critical-splicing.md) · [Exact checks](#reproducible-exact-checks)
 
-**Hexagon submission.** The capacity manuscript was submitted on December 10, 2026 as **`hexagon:2612.01039`**. Its last recorded status was awaiting moderator review. The linked PDF and source preserve that version. The splicing note gives the subsequent improvements to its startup and uniform bounds.
+### Why the slope is optimal
 
-Define $C_{\mathrm{opt}}$ as the infimum of $C$ for which one globally fair rule satisfies $T(L)\le CL+D$ for every $L$. The finite constant $D$ may depend on the rule and coefficient, and must be independent of the bias, input and run length. Global fairness allows imbalances at different run lengths to cancel.
+Global fairness allows imbalances at different run lengths to cancel. Define $C_{\mathrm{opt}}$ as the infimum of slopes $C$ for which a globally fair rule satisfies $T(L)\le CL+D$ with a finite $D$ independent of the bias, input and run length. The [capacity theorem](logarithmic_capacity_fair_extraction.pdf) gives
 
 $$
-\boxed{\min_{\mathcal A}\ \limsup_{L\to\infty}\frac{T_{\mathcal A}(L)}{L}
-=C_{\mathrm{opt}}=1+b_*}
+\min_{\mathcal A}\ \limsup_{L\to\infty}\frac{T_{\mathcal A}(L)}{L}
+=C_{\mathrm{opt}}=1+b_*.
 $$
 
-| Certified strict bounds | Floating-point estimate |
-| --- | --- |
-| $1.3773<C_{\mathrm{opt}}<1.3777$ | $C_{\mathrm{opt}}\approx1.37752463$ |
+The [certified bounds](#certified-numerical-bounds-and-remaining-questions) are $1.3773<C_{\mathrm{opt}}<1.3777$. The decimal above is a [numerical estimate](notes/numerical-capacity.md).
 
-* **Universal lower bound.** Every rule has limsup at least $C_{\mathrm{opt}}$. Compactness gives a finite horizon for each fixed $L$. Padding shorter decisions to that horizon preserves their signs, so even a fully adaptive rule obeys the same integer polynomial constraints. A smaller limsup would give a forbidden affine bound after absorbing finitely many exceptions into $D$.
-* **Attainment with a logarithmic saving.** A single computable deterministic rule satisfies the following bound with a finite constant independent of the bias, length and input.
+**Universal lower bound.** This applies even to adaptive rules that never group run lengths into blocks. Compactness gives a finite horizon for each fixed $L$. Padding earlier decisions to that horizon preserves their signs, so all rules obey the same integer polynomial constraints. A smaller limsup would give a forbidden affine bound after absorbing finitely many exceptions into $D$.
+
+**Logarithmic saving.** A different computable extractor satisfies the following bound with its own finite constant $D_{\log}$.
 
 $$
 T(L)\le C_{\mathrm{opt}}L-\kappa\log(L+1)+D_{\log},\qquad
@@ -37,17 +42,17 @@ $$
 
 where $x_-(1+2x_-)^{b_*}=1$ and all logarithms are natural. The ratio $T(L)/L$ converges to the optimum. This rule eventually saves any fixed number of tosses below the critical linear deadline.
 
-* **Limits on the saving.** For a bound of the same form with coefficient $\lambda$, the manuscript excludes every $\lambda\ge 3(1+b_*)/(4\log 2)\approx1.49051$, including equality. Thus the best uniform saving has logarithmic order. The exact coefficient is open. The decimals use the floating-point estimate of $b_*$.
+**Limits on the saving.** For a bound of the same form with coefficient $\lambda$, the manuscript excludes every $\lambda\ge 3(1+b_*)/(4\log 2)\approx1.49051$, including equality. Thus the best uniform saving has logarithmic order. The exact coefficient is open. The decimals use the floating-point estimate of $b_*$.
 
 ### How much startup allowance is necessary?
 
-For the unrounded bound $T(L)\le C_{\mathrm{opt}}L+D$, let $D_*$ be the infimum of real allowances over all deterministic decision trees. Compactness makes it a minimum. The first change costs two tosses at $L=1$, giving the lower bound. [Theorem 1 of the splicing note](notes/critical-splicing.md#results) gives the upper bound.
+Let $D_*$ be the least real allowance at the optimal slope. Compactness guarantees a minimum. The lower bound comes from $T(1)\ge2$ and the upper bound from the affine extractor above.
 
 $$
 \boxed{2-C_{\mathrm{opt}}\le D_*\le\frac72.}
 $$
 
-The construction balances $L=1,2,3$ together and handles $L\ge4$ with a separately fair infinite rule. The initial symbol matters even after the cutoff. With $q=1-p$, the tail construction makes the signed mass from a zero start equal to $F(pq)$ and the mass from a one start equal to $-F(qp)$. These cancel for every bias. The [construction](notes/critical-splicing.md#how-the-splice-works) accounts for the unequal probabilities $p^4$ and $q^4$ of the two initial runs.
+The affine extractor’s tail for $L\ge4$ accounts for the unequal probabilities $p^4$ and $q^4$ of the two initial runs, where $q=1-p$. Its signed masses $F(pq)$ and $-F(qp)$ cancel for every bias.
 
 **Can we take $D=1$?** This remains open. The [reduction at allowance one](notes/critical-splicing.md#reduction-at-allowance-one) shows that $D_*\le1$ holds if and only if there is a separately fair rule on $L\ge4$ using at most $\lfloor b_*L\rfloor$ tosses after the change. This equivalence also holds for computable rules.
 
@@ -97,7 +102,7 @@ The strict bounds follow from the [degree-64 certificates](notes/capacity-thresh
 
 The [numerical estimate](notes/numerical-capacity.md) uses a boundary integral equation. Mesh convergence and reference-shape checks support its accuracy but do not certify the quoted digits.
 
-The arithmetic nature of the threshold and the optimal second-order term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. The [splicing note](notes/critical-splicing.md) improves the allowance in Appendix B of the capacity manuscript.
+The arithmetic nature of the threshold and the optimal second-order term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold.
 
 [Earlier affine manuscript (PDF)](notes/global-affine-constant.pdf) · [LaTeX source](notes/global-affine-constant.tex) · [Capacity geometry and improved certificates](notes/capacity-threshold-pass.md) · [Degree-64 exact checker](scripts/capacity_threshold_pass.py) · [Original degree-16 checker](scripts/check_capacity_bracket.py)
 
@@ -155,7 +160,7 @@ $$
   \approx1.42105263<\frac32.}
 $$
 
-The lower bound follows because the ceiling adds less than one toss. [Theorem 2 of the splicing note](notes/critical-splicing.md#results) gives a single computable tree satisfying both
+The lower bound follows because the ceiling adds less than one toss. [Theorem 2 of the splicing note](notes/critical-splicing.md#results) gives a different computable extractor satisfying both
 
 $$
 T(L)\le\left\lfloor\frac{27L}{19}\right\rfloor+1\quad(L\ge1),
@@ -339,9 +344,11 @@ No Lean formalization is claimed. `FORMALIZATION_PLAN.md` records a proposed dec
 
 ## Citation
 
-Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](logarithmic_capacity_fair_extraction.pdf), December 10, 2026. Hexagon submission `2612.01039`. See [citation metadata](CITATION.cff).
+Christopher D. Long, [*Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction*](logarithmic_capacity_fair_extraction.pdf), December 10, 2026. [Citation metadata](CITATION.cff).
 
-For the improved allowance, uniform ceiling and finite obstructions, see [*Splicing at the Critical Slope for Deterministic Fair Extraction*](notes/critical-splicing.md), December 10, 2026, and its [certificates](scripts/splicing/README.md).
+**Hexagon submission.** The PDF and source preserve the version submitted as `hexagon:2612.01039`. Its last recorded status was awaiting moderator review.
+
+For the subsequent improvements to the allowance and uniform ceiling, see [*Splicing at the Critical Slope for Deterministic Fair Extraction*](notes/critical-splicing.md), December 10, 2026, and its [certificates](scripts/splicing/README.md).
 
 ## License
 
