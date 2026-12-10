@@ -52,10 +52,10 @@ Thus an infeasible profile always has a finite exact obstruction. This is a comp
 
 Let
 
-$$
+```math
  C_{\rm zero}=\inf\{c:\text{a fair rule satisfies }T(L)\le\lceil cL\rceil
                     \text{ for every }L\ge1\}.
-$$
+```
 
 The familiar `2L` construction makes the admissible set nonempty. Rules with a common finite deadline at each fixed `L` form a compact product of finite decision sets. Fairness is closed in this product, because the omitted probability beyond `L>=N` is bounded by `p^N+q^N`, independently of the rule.
 
@@ -78,9 +78,9 @@ Consequently, endpoint nonattainment for the uniform ceiling problem would force
 
 For a fixed real `D >= 0`, define
 
-$$
+```math
  c_D=\inf\{c:\exists\text{ fair rule with }T(L)\le cL+D\text{ for all }L\}.
-$$
+```
 
 **Theorem 3 (fixed-allowance attainment).** Every `c_D` is attained. Moreover, along nonnegative integer `D`, the sequence is nonincreasing and
 
@@ -98,32 +98,32 @@ The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves af
 
 **Theorem 4 (strict-slack lemma).** Suppose a rule satisfies `T(L) <= ceil(cL)` for every positive `L`, and
 
-$$
+```math
  \limsup_{L\to\infty}\frac{T(L)}L<c.
-$$
+```
 
 Then the same rule satisfies `T(L) <= ceil((c-epsilon)L)` for some `epsilon>0` and every positive `L`.
 
 *Proof.* Choose `a<c` and `M` so that `T(L)<=aL` whenever `L>=M`. For each `L<M`, the ceiling inequality gives the strict inequality `T(L)-1<cL`. There are only finitely many such positive gaps. Choose
 
-$$
+```math
  0<\epsilon<\min\left\{c-a,\min_{1\le L<M}
                   \left(c-\frac{T(L)-1}{L}\right)\right\}.
-$$
+```
 
 The tail satisfies the smaller deadline directly. On the finite prefix, `(c-epsilon)L>T(L)-1`, which is equivalent to `ceil((c-epsilon)L)>=T(L)`. ∎
 
 There is an explicit version. Suppose `c=u/v` is rational in lowest terms, `T(L)<=aL+D`, and `a<c`. Choose an integer
 
-$$
+```math
  M>\max\{1,2\max(D,0)/(c-a)\}.
-$$
+```
 
 Any
 
-$$
+```math
  0<\epsilon<\min\{(c-a)/2,1/(vM)\}
-$$
+```
 
 works. For `L<M`, the positive ceiling gap `c-(ceil(cL)-1)/L` is at least `1/(vL)`. For `L>=M`, the affine bound is at most `((a+c)/2)L`.
 
@@ -168,7 +168,7 @@ The two certificates here concern only their respective finite events. The [31-r
 
 ## Remaining uniform questions
 
-1. Does $C_{\rm zero}=C_{\rm opt}$? By compactness, this is equivalent to $D_*\le1$. The [reduction at allowance one](critical-splicing.md#reduction-at-allowance-one) makes the tail starting at length 4 sufficient and necessary.
+1. Does $C_{\rm zero}=C_{\rm opt}$? By compactness, this is equivalent to $D_{\ast}\le1$. The [reduction at allowance one](critical-splicing.md#reduction-at-allowance-one) makes the tail starting at length 4 sufficient and necessary.
 2. Can an unrestricted rule meet the exact $27/19$ ceiling by allowing cancellations across the cutoff at 32?
 3. Can the rational feasibility hierarchy give a finite obstruction above the capacity threshold?
 4. If the optimal uniform coefficient is rational, is its ceiling endpoint attained? Theorem 2 narrows a possible failure to the corresponding denominator multiples.

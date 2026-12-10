@@ -8,10 +8,10 @@ This note uses the analytic polynomial tests of [the unrestricted affine manuscr
 
 **Theorem.** For every fixed integer `m>=2`,
 
-$$
+```math
  \boxed{C_m=C_{\mathrm{opt}}
- =1+\inf\{b>0:\operatorname{cap}(K_b)\ge1\}.}
-$$
+ =1+\inf\{b>0:\mathrm{cap}(K_b)\ge1\}.}
+```
 
 More precisely, whenever the strict monic-polynomial upper test in the affine manuscript holds for `0<b<1`, there is a deterministic uniform `m`-output extractor with deadline `(1+b)L+D_m`. Thus every strict polynomial certificate used there, including the certificate at `b=3777/10000` in the [capacity-threshold note](capacity-threshold-pass.md), works for every fixed finite output cardinality with an `m`-dependent allowance.
 
@@ -21,9 +21,9 @@ This is an affine existence statement. It does not give a common allowance as `m
 
 Put `q=1-p`, `s=pq`, and
 
-$$
+```math
  D_0=\{p\in\mathbb C:|p|(|p|+|1-p|)^b<1\}.
-$$
+```
 
 The upper test supplies a monic integer polynomial `P` of degree `d` such that, with
 
@@ -87,9 +87,9 @@ $$
 
 The signed targets for the `m` colors are
 
-$$
+```math
  f_j=f\ (1\le j<m),\qquad f_m=-(m-1)f. \tag{4}
-$$
+```
 
 Their sum is zero, and each is congruent to `-p` modulo `m`. The same color allocation will be used on complementary input words. Antisymmetry, rather than an exchange of two output labels, will prove fairness.
 
@@ -119,10 +119,10 @@ For `|p|<1` the two subtracted terms have total modulus less than one. Equality 
 
 Increase `A` in (2) until
 
-$$
+```math
  h(0)=-1,\qquad h'(0)>100(Q+1),\qquad
  -1<h(p)<\eta\quad(0<p\le1). \tag{6}
-$$
+```
 
 Here is why these choices are possible. Increasing `A` increases `h'(0)` by `m` at each step. Once the derivative is positive, the lower inequality holds near zero. On `(0,1/2)` the target is negative, and increasing `A` moves it towards zero; on `(1/2,1)` it is positive and decreases. Near one the bound holds because `h(1)=1/(1+K/2)<eta/2`. On the remaining compact subintervals the damping factor is uniformly less than one, so a sufficiently large `A` supplies both inequalities. All subsequent increases preserve them.
 
@@ -136,17 +136,17 @@ $$
 
 inside its domain of holomorphy. Put
 
-$$
+```math
  \lambda_w=\frac{(1-w)\overline w}{|1-w|\,|w|},\quad
  \ell_w(p)=\frac{1-p+\lambda_wp}{1-w+\lambda_ww}.
-$$
+```
 
 The numerator has normalized Bernstein coefficient norm one; the denominator has modulus `S(w)=|w|+|1-w|`. For an integer `M`, let `r_i=M+floor(bi)`, set `E_0(w,p)=1` and `E_(i+1)(w,p)=(p/w)^(i+1) ell_w(p)^r_i`, and define
 
-$$
+```math
  W_i(p)=\frac1{2\pi i}\int_\Gamma h(w)
  \frac{E_i(w,p)-E_{i+1}(w,p)}{p^i(w-p)}\,dw. \tag{7}
-$$
+```
 
 The apparent singularities cancel. Each `W_i` is a real polynomial of degree at most `r_i`, and
 
@@ -156,16 +156,16 @@ $$
 
 The estimates in the affine manuscript give
 
-$$
- \|W_i\|_{r_i}\le C S_*^{-M}(1+\delta)^{-i}\quad(i\ge1),
- \qquad S_*=\min_\Gamma S(w)>1, \tag{8}
-$$
+```math
+ \|W_i\|_{r_i}\le C S_{\ast}^{-M}(1+\delta)^{-i}\quad(i\ge1),
+ \qquad S_{\ast}=\min_\Gamma S(w)>1, \tag{8}
+```
 
 where the norm is the normalized Bernstein coefficient norm. Also `W_0` and its derivatives converge uniformly to `h` on `[0,1]` as `M` increases, with `W_0(0)=-1` exactly. Consequently choose `M` so that
 
-$$
+```math
  W_0'(0)>50(Q+1),\quad -1<W_0(p)<2\eta\ (0<p\le1),
-$$
+```
 
 and the sum of the norms in (8), multiplied by `J(1)`, is less than `eta/4`. In particular, `h(1)=sum_i W_i(1)` gives `|W_0(1)|<eta`, which will ensure small upper boundary vectors.
 
@@ -241,10 +241,10 @@ form a unitriangular formal basis. Correct them successively by vectors in `m Z^
 
 For `r>=1`, the scalar column `v_(n,r)=p^(n+r)q^(R_n-r)` satisfies
 
-$$
+```math
  v_{n,r}=\sum_{t=0}^{d_n}{d_n\choose t}v_{n+1,r-1+t},
  \qquad d_n=1+R_{n+1}-R_n\in\{1,2\}.
-$$
+```
 
 Write `K_(n,r)` for parent minus children. Successive row elimination gives a locally finite representation
 
@@ -256,10 +256,10 @@ where every `gamma` is a real vector with coordinate sum zero. Local finiteness 
 
 Replace each `gamma` by a residual
 
-$$
+```math
  \Delta\in\gamma+m\mathbb Z^m_0,
  \qquad\mathbb Z^m_0=\{z\in\mathbb Z^m:\sum_jz_j=0\},
-$$
+```
 
 with every coordinate bounded in absolute value by `B_0=m(m-1)`, as follows.
 

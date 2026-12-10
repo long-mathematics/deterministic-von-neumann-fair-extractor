@@ -8,7 +8,7 @@ Research note and verification guide · 10 December 2026
 
 A deterministic rule observes independent binary tosses with unknown probability $p\in(0,1)$ of zero. It must terminate on every nonconstant sequence and give each output probability $1/2$ for every $p$. The initial constant run has length $L$, and the first change occurs at $L+1$. The worst total number read for that $L$, including both initial orientations, is $T(L)$.
 
-Write $C=1+b$ for the critical slope of the [capacity manuscript](../logarithmic_capacity_fair_extraction.tex). We use its characterization by conformal radius, its certified $0.3773<b<0.3777$, and its computability results. Everything below concerns deterministic trees. Our two upper bounds use different trees.
+Write $C=1+b$ for the critical slope of the [capacity manuscript](../logarithmic_capacity_fair_extraction.tex). We use its characterization by conformal radius, its certified $`0.3773<b<0.3777`$, and its computability results. Everything below concerns deterministic trees. Our two upper bounds use different trees.
 
 **Theorem 1.** There is a computable rule satisfying
 
@@ -16,7 +16,7 @@ $$
 T(L)\le CL+\frac72 \qquad(L\ge1).
 $$
 
-Consequently $2-C\le D_*\le7/2$, where $D_*$ is the best real allowance at slope $C$.
+Consequently $2-C\le D_{\ast}\le7/2$, where $D_{\ast}$ is the best real allowance at slope $C$.
 
 **Theorem 2.** There is a computable rule satisfying
 
@@ -33,9 +33,9 @@ $$
 
 Here $C_{\rm zero}$ denotes the infimum for the uniform ceiling. In particular $c=10/7$ works with no additive term outside the ceiling. This disproves optimality of $3/2$. The exact $27/19$ ceiling already fails on the separately balanced finite prefix. Consequently $27/19$ is the sharp infimum in the subclass that balances $L<32$ separately. Whether an unrestricted rule can satisfy the exact ceiling at $27/19$ remains open. At $L=19$ the displayed bound allows 28 tosses, while $\lceil27L/19\rceil$ allows only 27.
 
-**Theorem 3.** For the deadline $T(L)\le CL+1$, existence is equivalent to existence of a separately fair tail on $L\ge4$ with at most $\lfloor bL\rfloor$ reads after the change. Every nonempty finite set of lengths balanced separately under these deadlines has maximum at most 15, and 15 occurs. For a separately balanced prefix $1\le L<N$ with $N>1$, the only possible cuts are therefore $2,4,8,16$. The finite event $1\le L<32$ by itself has exact uniform ceiling condition $c>27/19$.
+**Theorem 3.** For the deadline $T(L)\le CL+1$, existence is equivalent to existence of a separately fair tail on $L\ge4$ with at most $\lfloor bL\rfloor$ reads after the change. Every nonempty finite set of lengths balanced separately under these deadlines has maximum at most 15, and 15 occurs. For a separately balanced prefix $`1\le L<N`$ with $N>1$, the only possible cuts are therefore $2,4,8,16$. The finite event $1\le L<32$ by itself has exact uniform ceiling condition $c>27/19$.
 
-The finite impossibilities concern separate balance. None imply that $D_*>1$. The equality $C_{\rm zero}=C$ is equivalent to $D_*\le1$ by the compactness argument in the capacity manuscript. Both remain open here.
+The finite impossibilities concern separate balance. None imply that $D_{\ast}>1$. The equality $C_{\rm zero}=C$ is equivalent to $D_{\ast}\le1$ by the compactness argument in the capacity manuscript. Both remain open here.
 
 ## How the splice works
 
@@ -67,12 +67,12 @@ Every increment is 0 or 1. At $L=80$ both formulas for the uniform tree give 33.
 
 Use the notation
 
-$$
+```math
 S(p)=|p|+|1-p|,\quad H(p)=|p| S(p)^b,\quad
  D_0=\{H<1\},\quad \mathcal D=D_0\cup(1-D_0),\quad \Omega=s(\mathcal D).
-$$
+```
 
-For a parameter $\beta$ attach the subscript $\beta$ to these sets when replacing $b$ by $\beta$, and write $K_\beta=\{0\}\cup\{1/s:s\notin\Omega_\beta\}$. In this notation $b=b_*$ is the unique parameter for which $K_b$ has logarithmic capacity one. At the critical slope the normalized map $u:\Omega\to\mathbb D$ has $u(0)=0$, $u'(0)=1$ and real Taylor coefficients. Write $\psi=u^{-1}$. The two targets are
+For a parameter $\beta$ attach the subscript $\beta$ to these sets when replacing $b$ by $\beta$, and write $`K_\beta=\{0\}\cup\{1/s:s\notin\Omega_\beta\}`$. In this notation $b=b_{\ast}$ is the unique parameter for which $K_b$ has logarithmic capacity one. At the critical slope the normalized map $u:\Omega\to\mathbb D$ has $u(0)=0$, $u'(0)=1$ and real Taylor coefficients. Write $\psi=u^{-1}$. The two targets are
 
 $$
 F_4(s)=s^4+(1-2s/5)\sum_{n\ge8}e_n u(s)^n,\qquad
@@ -117,10 +117,10 @@ $$
 
 First use finite sums of modes only. For the part of $G$ represented by modes, write $G_{\rm modes}$ and define real rows
 
-$$
+```math
 W_i(p)=\frac{1}{2\pi\mathrm i}\oint_{\partial\mathcal D}
  G_{\rm modes}(w)\frac{Y_i-Y_{i+1}}{p^i(w-p)}\,dw .
-$$
+```
 
 The polynomial quotient has degree at most $k_L$ since $P_k(w,w)=1$. Conjugation gives real coefficients. Cauchy's formula and telescoping give the desired germ, since after summing through row $i$ the remainder vanishes to order at least $i+1$ at zero. Cauchy's formula here can be obtained by taking interior limits since each finite sum is continuous up to the rectifiable boundary. The nonanalytic dependence of $h$ on $w$ occurs only in the telescoping kernels. Add the direct $q^3$ term to $W_0$ for $N=4$.
 
@@ -130,24 +130,24 @@ We normalize a coefficient of $p^j q^{k-j}$ by dividing it by $B_{kj}$. In each 
 
 For $i\ge1$ put $k=k_L$, $m=k_{L-1}$, $d=k-m$ and suppress $a$. Multiply the **unnormalized** coefficient of the kernel $(Y_i-Y_{i+1})/(p^i(w-p))$ by $w^{i+1+j}Q^{k-j}$. The result is
 
-$$
+```math
 H_j=\begin{cases}
  h_{k,j},&d=0,\\
  Qh_{m,j}+(\alpha_j-w^2)h_{m,j-1}/Q,&d=1,
  \end{cases}
  \qquad
  \alpha_j h_{m,j-1}=\sum_{\ell<j}(h_{m,\ell}-h_{k,\ell}).
-$$
+```
 
 The last formula is used only for $d=1$. Out-of-range masses are zero. To check it multiply back by $w-p=wq-Qp$, elevate degrees by $p+q=1$ and take cumulative sums through $j$. For $d=1$ the first polynomial contributes the convolution of $h_m$ with $(Q^2,2wQ,w^2)$ and the second contributes $h_k$ shifted by one. Appendix D bounds $\alpha_j$.
 
 On the upper half of the active arc use $w=r e^{ix}$, $x_0\le x\le\pi$. Put $\nu=|v'(w)|$, $A=|H_j|/\pi_{k,j}(a)$, and let $B$ be the same expression for $1-w$ and $1-a$. Put $U=1-2s/5$ for the affine case and $U=1$ for the uniform case. The squared mode norm is bounded by
 
-$$
+```math
 V_{ij}=\frac1\pi\int_{x_0}^{\pi}
  \frac{|w'|}{\nu(ry)^2}\,|U|^2 S^{2(bL-k)}
  \left(A+(r/y)^L B\right)^2\,dx . \tag{1}
-$$
+```
 
 Indeed, against a finite mode vector of unit Euclidean norm the polynomial in $v$ has squared integral one in the measure $\nu |dw|/(2\pi)$ on the active arc. Pair the two arcs at the same $v$, take the triangle inequality, and apply Cauchy–Schwarz. The two kernel magnitudes before the common factor $|U|$ are $S^{bL-k}A/(ry)$ and $S^{bL-k}(r/y)^L B/(ry)$ by $r S^b=1$. Conjugation halves the integration range. For the early uniform rows we use the complex difference before taking absolute values, as detailed below. Appendix A supplies a lower bound for $\nu$ by a tangent disk argument.
 
@@ -215,7 +215,7 @@ For a centered random variable in an interval of length two, the log moment gene
 
 ### Computation of the choice
 
-For the unprojected integrals each modal response has the form $\oint K(w)v(w)^n\,dw/(2\pi\mathrm i)$. Here $K$ is the **whole scalar integrand apart from the mode**, before folding the two arcs, and includes the common multiplier when present. It is continuous at both seams since $a=1/2$ on both sides. On each closed arc separately it has a holomorphic extension to a neighborhood. Indeed the polar curve is regular with nonzero radial derivative in its defining equation, and the real analytic parameter $a$ on it has such an extension by local inversion. On the reflected arc use the reflected parameter. All denominators are nonzero on the respective closed arcs. These neighborhoods and bounds for any fixed index are effective by implicit root isolation and finite covers as in the computability section of the capacity manuscript.
+For the unprojected integrals each modal response has the form $`\oint K(w)v(w)^n\,dw/(2\pi\mathrm i)`$. Here $K$ is the **whole scalar integrand apart from the mode**, before folding the two arcs, and includes the common multiplier when present. It is continuous at both seams since $a=1/2$ on both sides. On each closed arc separately it has a holomorphic extension to a neighborhood. Indeed the polar curve is regular with nonzero radial derivative in its defining equation, and the real analytic parameter $a$ on it has such an extension by local inversion. On the reflected arc use the reflected parameter. All denominators are nonzero on the respective closed arcs. These neighborhoods and bounds for any fixed index are effective by implicit root isolation and finite covers as in the computability section of the capacity manuscript.
 
 Subtract the polynomial of degree at most one interpolating the values of $K$ at the two seams. This does not change the integrals, by holomorphy of the polynomial times $v^n$. The boundary of $\Omega$ has
 
@@ -225,10 +225,10 @@ $$
 
 on the active parametrization. Its centered disk of radius $s_+$ is contained in $\Omega$. In the $s$-plane deform each arc to $(1-\delta)s$ for a sufficiently small fixed rational $\delta>0$, lifting the deformation along the original branch and leaving short radial connections at the endpoints. The collar avoids $1/4$, and the lift stays in the continuation neighborhood. This uses the radial interior property of $\Omega$ and $s^{-1}(\Omega)=\mathcal D$. The new compact inner pieces have $|u|\le r_0<1$ effectively. On each radial connection $s=(1-t)s_+$ Schwarz's lemma on the centered disk gives $|u(s)|\le1-t$. The subtracted kernel vanishes to at least first order in $t$, and the derivative of the lift is bounded. Hence the individual responses obey
 
-$$
+```math
 |a_n|\le C_0 r_0^n+C_1\int_0^1 t(1-t)^n\,dt
  =C_0 r_0^n+\frac{C_1}{(n+1)(n+2)}
-$$
+```
 
 with effective constants for that index. Endpoint integrals truncated at $t=\eta$ have errors $O(\eta^2)$. Interior values of $u$ and Taylor data are computable by the capacity manuscript. Thus each response and each selected infinite row coefficient is computable, and the finite germ identities pass to the limit.
 
@@ -255,7 +255,7 @@ Choose $\Delta_{ij}\in\gamma_{ij}+2\mathbb Z$ with $|\Delta_{ij}|<1+10^{-7}$ by 
 * At $j=k_i$ make $u_{i,k_i}-\Delta_{i-1,k_{i-1}}+\Delta_{i,k_i}$ a sign. The predecessor is zero initially. The first two terms have sum of modulus at most $\rho+1+10^{-7}<2$, and the congruence gives both sign options.
 * Elsewhere choose any member of the indicated coset satisfying the strict bound.
 
-The signs in the first two steps can be selected using the explicit odd integers obtained from $c$ and earlier even shifts. Only the strict residual test uses real approximations. The two sites are distinct since both schedules start at degrees of at least four. Thus $z=u+\sum\Delta_{ij}K_{ij}$ is integral with the prescribed parities and sign-valued edges. Positive-row interior perturbations are bounded in modulus by $(1+10^{-7})(2+c_{kj})$, accounting for the shift itself and the incoming multiplicities. On the projected rows the residue bound $1886\cdot10^{-12}$ is smaller than the reserved $\rho\,10^{-5}$, so the same total real-entry bounds hold there. When a degree increases, the incoming multiplicities sum to three at the two near-edge sites and four elsewhere. Since $B_{kj}-c_{kj}\ge1$, the tolerances give $|z_{ij}|< B_{kj}+2$. Parity gives $|z_{ij}|\le B_{kj}$. In row zero only one shift is present. In the uniform case the pre-rounding normalized modulus is below one. In the affine case the only extra interior direct contribution is one unnormalized unit at $j=1$, where $B=4$ and $4\rho+1+1+10^{-7}<6$. This completes the rounding.
+The signs in the first two steps can be selected using the explicit odd integers obtained from $c$ and earlier even shifts. Only the strict residual test uses real approximations. The two sites are distinct since both schedules start at degrees of at least four. Thus $z=u+\sum\Delta_{ij}K_{ij}$ is integral with the prescribed parities and sign-valued edges. Positive-row interior perturbations are bounded in modulus by $(1+10^{-7})(2+c_{kj})$, accounting for the shift itself and the incoming multiplicities. On the projected rows the residue bound $1886\cdot10^{-12}$ is smaller than the reserved $`\rho\,10^{-5}`$, so the same total real-entry bounds hold there. When a degree increases, the incoming multiplicities sum to three at the two near-edge sites and four elsewhere. Since $B_{kj}-c_{kj}\ge1$, the tolerances give $|z_{ij}|< B_{kj}+2$. Parity gives $|z_{ij}|\le B_{kj}$. In row zero only one shift is present. In the uniform case the pre-rounding normalized modulus is below one. In the affine case the only extra interior direct contribution is one unnormalized unit at $j=1$, where $B=4$ and $4\rho+1+1+10^{-7}<6$. This completes the rounding.
 
 The resulting formal series converges normally in $D_0$ by the bound $\sum_i |p|^i S(p)^{k_i}$, since $k_i=bi+O(1)$. Equality of germs implies equality on $D_0$, hence at every real bias. This proves Theorems 1 and 2.
 
@@ -280,9 +280,9 @@ $$
 
 divided in squared norm by $y^2$. For a profile $\lfloor v_L+\delta\rfloor$ use
 
-$$
+```math
 k-bL\ge\max\{k-.3777L,\ \delta-\epsilon-(1\text{ if }d=0\text{ else }.3777)\}.
-$$
+```
 
 The increment case follows by using $k=k_{L-1}+1$. Enumerate every $L,k,d$ consistent with the separate interval constraints, allowing overcounts. For the uniform rows through 80 use the actual $k_L$. The projected rows were handled separately. When the binomial denominator becomes very large in the tolerance calculation the code can stop at a smaller partial binomial coefficient, making the tolerance more restrictive.
 
@@ -343,15 +343,15 @@ The programs verify finite inequalities and certificate data. The analytic estim
 
 ## Appendix A. The tangent disk and the basic first-row estimate
 
-Work at $b=b_*$ and $N=4$. We first estimate the individual modes $u(s)^n$, $n\ge8$, before applying the multiplier. The calculation is valid in degrees $3\le M\le4$. In Theorem 1 we use $M=4$, place $s^4/(p^4 q)=q^3$ in the first row by degree elevation, and bound the extra multiplier in (1) by $1.5$ in modulus. The same Cauchy subtractions remain valid with this multiplier because it is holomorphic and does not decrease the two orders of vanishing. The estimates in this appendix are for finite combinations, so the reference contour can be the actual $\partial\mathcal D$, with positive orientation.
+Work at $b=b_{\ast}$ and $N=4$. We first estimate the individual modes $u(s)^n$, $n\ge8$, before applying the multiplier. The calculation is valid in degrees $3\le M\le4$. In Theorem 1 we use $M=4$, place $s^4/(p^4 q)=q^3$ in the first row by degree elevation, and bound the extra multiplier in (1) by $1.5$ in modulus. The same Cauchy subtractions remain valid with this multiplier because it is holomorphic and does not decrease the two orders of vanishing. The estimates in this appendix are for finite combinations, so the reference contour can be the actual $\partial\mathcal D$, with positive orientation.
 
 ### The boundary measure
 
 Write $w=r e^{ix}$, $y=|1-w|$, $S=r+y$, $a=r/S$ on the active arc $H(w)=r S^b=1$, $r\le y$. Put $v(w)=u(w(1-w))$, $\nu=|v'(w)|$ on the open arc. We have
 
-$$
+```math
 .71<r<.83,\quad 1.65<S<2.44,\quad .29<a\le.5,\quad \cos x\le .61.
-$$
+```
 
 The first two follow from the negative endpoint and $S_{\min}=2^{1/(1+b)}$. Also $a\ge.71/2.44>.29$, and $\cos x\le1/(2\cdot2^{-b/(1+b)})$ at the seam and decreases along the upper half-arc. Implicit differentiation gives $|dw/dx|\le r\sqrt{1+(br/S)^2}<.85$.
 
@@ -363,7 +363,7 @@ $$
 
 by Cauchy--Schwarz and weighted arithmetic-geometric means. Its center is $c=br^2/[S(y+br)]$ and radius $R=|w-c|$. Set $\sigma=c/r=b a/[S(1-a+ba)]<.17$, $h=1-2\sigma\cos x>.792$, $d=(R^2-c^2)/R=rh/\sqrt{h+\sigma^2}>.87r$. In particular the disk contains zero.
 
-Let $m$ map this disk to the unit disk fixing zero. Then $|m'(0)|=1/d$ and $|m'(w)|=d/r^2$. Write $v\circ m^{-1}(z)=zg(z)$ where $|g|\le1$ and $|g(0)|=d$ since $v'(0)=1$. Schwarz–Pick gives $|g(t m(w))|\le(d+t)/(1+dt)$ for $0<t<1$. The value at $t=1$ has modulus one. Taking radial derivatives, using reflection at regular points, gives
+Let $m$ map this disk to the unit disk fixing zero. Then $|m'(0)|=1/d$ and $|m'(w)|=d/r^2$. Write $v\circ m^{-1}(z)=zg(z)$ where $|g|\le1$ and $|g(0)|=d$ since $v'(0)=1$. Schwarz–Pick gives $|g(t m(w))|\le(d+t)/(1+dt)$ for $`0<t<1`$. The value at $t=1$ has modulus one. Taking radial derivatives, using reflection at regular points, gives
 
 $$
 \nu\ge\frac{2d}{r^2(1+d)}\ge\frac{2(.87)}{.83(1+.83\cdot.87)}>1.2.
@@ -373,7 +373,7 @@ Hence $|dw/dx|/\nu\le3/4$. At the two ends pointwise derivatives are unnecessary
 
 ### Exact first-row identity
 
-Let $P_M(w,p)=\sum_{k=0}^M h_k(a)(p/w)^k((1-p)/(1-w))^{M-k}$ with $h_k=\pi_k^2/\sum\pi_\ell^2$ and $\pi_k=\binom Mk a^k(1-a)^{M-k}$. Set $C_j(a)=\sum_{k<j}h_k(a)$. On the reflected arc use $a=|w|/S$ again. Write $D_j$ for the **unnormalized** degree-$M$ coefficient of the first kernel $(1-(p/w)P_M)/(w-p)$. Multiplying by $w-p=w(1-p)-(1-w)p$ and summing the first $j+1$ coefficient equations after multiplication by $w^k(1-w)^{M+1-k}$ gives
+Let $P_M(w,p)=\sum_{k=0}^M h_k(a)(p/w)^k((1-p)/(1-w))^{M-k}$ with $h_k=\pi_k^2/\sum\pi_\ell^2$ and $\pi_k=\binom Mk a^k(1-a)^{M-k}$. Set $`C_j(a)=\sum_{k<j}h_k(a)`$. On the reflected arc use $a=|w|/S$ again. Write $D_j$ for the **unnormalized** degree-$M$ coefficient of the first kernel $(1-(p/w)P_M)/(w-p)$. Multiplying by $w-p=w(1-p)-(1-w)p$ and summing the first $j+1$ coefficient equations after multiplication by $w^k(1-w)^{M+1-k}$ gives
 
 $$
 D_j w^{j+1}(1-w)^{M+1-j}
@@ -390,9 +390,9 @@ $$
 
 Combining reflected and active arcs by the triangle inequality, then using Cauchy--Schwarz with the preceding boundary measure, the squared mode norm of the normalized first-row response at $j$ is at most
 
-$$
+```math
 \frac{3}{4\pi}\int_{x_0}^{\pi}\big(B_j(r,y)+B_j(y,r)\big)^2\,dx,
-$$
+```
 
 where $x_0=\arccos(1/(2\cdot2^{-b/(1+b)}))>28/32$. The checker proves this is less than $7/200$ for every $j$ and $3\le M\le4$.
 
@@ -425,14 +425,14 @@ $$
 
 Then $e_n=[z^n]F(\psi(z))$ satisfies
 
-$$
+```math
 \|(e_{32},\ldots,e_{39})\|_2<1.403,\qquad
  \|(e_{32},\ldots,e_{41})\|_2<1.818 .
-$$
+```
 
 The first inequality only requires the coefficients through degree 39.
 
-Let $P$ be the degree-64 monic polynomial specified by the rational root data in UPPER in [capacity_threshold_pass.py](../scripts/capacity_threshold_pass.py) (here only monicity and the root data are needed). Its roots are strictly in $K_{.3773}$ and $|P|>19/20$ on $\partial K_{.3773}$ by the exact certificate in [check_late_tail.py](../scripts/splicing/check_late_tail.py). Since $b_* > .3773$, the points $1/\psi(z)$ for $0<|z|<1$ are in the exterior of that compact set. The maximum principle and Schwarz's lemma for a zero of order 64 at the origin show that
+Let $P$ be the degree-64 monic polynomial specified by the rational root data in UPPER in [capacity_threshold_pass.py](../scripts/capacity_threshold_pass.py) (here only monicity and the root data are needed). Its roots are strictly in $K_{.3773}$ and $|P|>19/20$ on $\partial K_{.3773}$ by the exact certificate in [check_late_tail.py](../scripts/splicing/check_late_tail.py). Since $b_{\ast} > .3773$, the points $1/\psi(z)$ for $0<|z|<1$ are in the exterior of that compact set. The maximum principle and Schwarz's lemma for a zero of order 64 at the origin show that
 
 $$
 h(z)=\frac{19/20}{z^{64}P(1/\psi(z))}
@@ -470,7 +470,7 @@ Summing the squares of the unrounded bounds yields the claimed norms.
 
 ## Appendix C. First row of the uniform tail
 
-Use $w$ on the active arc, $Q=1-w$, $s=wQ$, $a=|w|/(|w|+|Q|)$, $v=u(s)$. Write $C_j(a)=\sum_{k<j}h_{13,k}(a)$ and set
+Use $w$ on the active arc, $Q=1-w$, $s=wQ$, $a=|w|/(|w|+|Q|)$, $v=u(s)$. Write $`C_j(a)=\sum_{k<j}h_{13,k}(a)`$ and set
 
 $$
 1000(\alpha_0,\ldots,\alpha_{13})
@@ -503,10 +503,10 @@ $$
 
 Indeed the change in $2\pi i A_{jn}$ is an integral of $P_j(s-.684)u(s)^n/s^{32}$ around $\partial\Omega$. This is zero by analyticity, including at the origin since $n\ge32$. Consequently Bessel's inequality gives
 
-$$
+```math
 \sum_{n\ge32}|A_{jn}|^2\le
  V_j=\frac1\pi\int_{x_0}^{\pi}\frac{|dw/dx|}{|v'(w)|}|R_j(w)|^2\,dx.
-$$
+```
 
 The coefficient at $j=0$ is exactly one with no residual.
 
@@ -514,10 +514,10 @@ In [w13.cpp](../scripts/splicing/w13.cpp), the integers in row $j$ of `data0` di
 
 The sum of the checked two-sided costs, before the fixed-prefix factor, satisfies
 
-$$
+```math
 \sum_{j=1}^{13}2\exp\!\left(-\frac{(.99999(1-|b_j|))^2}{2V_j}\right)
  \le \frac{3601021466}{10^{12}} < .004.
-$$
+```
 
 The [runner](../scripts/splicing/verify.py) compiles and executes this check with assertions and overflow checks enabled.
 
@@ -525,11 +525,11 @@ The [runner](../scripts/splicing/verify.py) compiles and executes this check wit
 
 For $k\ge 2$, $a\in[.29,.71]$, put $h_{k,j}=\pi_{k,j}^2/J_k$ with $\pi_{k,j}=\binom{k}{j}a^j(1-a)^{k-j}$, $J_k=\sum_j\pi_{k,j}^2$. Extend by zero. Set $t_j=j/k$ and
 
-$$
+```math
 z_j=\frac{\sum_{\ell<j}(h_{k-1,\ell}-h_{k,\ell})}{h_{k-1,j-1}}
  \quad(1\le j\le k),\qquad
  d(t)=a+(1-2a)t,\qquad \theta(t)=\frac{a^2(2-a-t)}{d(t)} .
-$$
+```
 
 Then
 
@@ -546,19 +546,19 @@ $$
 
 satisfy
 
-$$
+```math
 \sum_{\ell<j}h_{k,\ell}R_\ell
  =\lambda h_{k-1,j-1}(z_j-f_j).
-$$
+```
 
 This follows by telescoping, since $(1-t_j)^2 h_{k,j}=\lambda h_{k-1,j}$ and $\rho^2t_j^2 h_{k,j}=\lambda h_{k-1,j-1}$. The sum over all $0\le \ell\le k$ vanishes. Thus decreasing residuals prove a lower bound, increasing residuals an upper bound.
 
 Writing $\theta_j=\theta(t_j)$, we have
 
-$$
+```math
 (1-t_j)^2(1-\theta_j)+\rho^2t_j^2\theta_j=(1-a)^2,\qquad
  \theta_j-\theta_{j+1}=\frac{2a^2(1-a)^2}{k\,d(t_j)d(t_{j+1})}.
-$$
+```
 
 For $f_j=\theta_j$, the residuals are $(1-a)^2-\lambda+(1-t_j)^2(\theta_j-\theta_{j+1})$, decreasing because $(1-t)/d(t)$ and $(1-t)/d(t+1/k)$ decrease. For $f_j=\theta_{j-1}$ they are $(1-a)^2-\lambda+\rho^2t_j^2(\theta_{j-1}-\theta_j)$, increasing because $t/d(t)$ and $t/d(t-1/k)$ increase. Denominators are positive even on $[-1/k,1+1/k]$ in the stated parameter range.
 
@@ -575,13 +575,13 @@ Its modulus is bounded by the larger endpoint value under the preceding interval
 
 We first give an auxiliary estimate at $D=15/4$ without the multiplier. The last part of this appendix treats $D=7/2$ with the multiplier. The comparison in [Verification of positive-row bounds](#verification-of-positive-row-bounds) shows how this latter estimate covers both schedules, including the rational approximation error.
 
-Let $b_*\in[.3773,.3777]$, write $b=b_*$, take $D=15/4$, and set $k=\lfloor bL+D-1\rfloor\ge5000$, $m=\lfloor b(L-1)+D-1\rfloor$, $d=k-m\in\{0,1\}$. The following estimate applies to the squared-binomial rows with all weights retained. It also holds at larger $D$ whenever $L\ge2.6k$.
+Let $b_{\ast}\in[.3773,.3777]$, write $b=b_{\ast}$, take $D=15/4$, and set $k=\lfloor bL+D-1\rfloor\ge5000$, $m=\lfloor b(L-1)+D-1\rfloor$, $`d=k-m\in\{0,1\}`$. The following estimate applies to the squared-binomial rows with all weights retained. It also holds at larger $D$ whenever $L\ge2.6k$.
 
 **Claim.** In every column $0\le j\le k$, the squared mode norm is at most
 
-$$
+```math
 .013\,(5000/k)^{1/4}.
-$$
+```
 
 For coefficient thresholds of at least $.999$, the sum of the two-sided subgaussian bounds over the whole range $k\ge5000$ is below $10^{-9}$.
 
@@ -593,7 +593,7 @@ $$
 r=a^\eta,\quad S=r/a,\quad y=(1-a)S,\quad x=(1+r^2-y^2)/2.
 $$
 
-Here $a$ increases from $a_0$ at $y-r=1$ to $1/2$. In particular $.294<a_0<.295$, as checked below. Write
+Here $a$ increases from $a_0$ at $y-r=1$ to $1/2$. In particular $`.294<a_0<.295`$, as checked below. Write
 
 $$
 c=\frac{br^2}{S(y+br)},\quad
@@ -627,9 +627,9 @@ $$
 
 At $j=0$ we can take $\alpha_j=\theta(0)$ since $T=0$. Let $B$ denote the analogous factor after replacing $(w,a)$ by $(1-w,1-a)$ with the same $j$. If $h=(r/y)^L$, then by the two-arc estimate and $(A+hB)^2\le(1+h)(A^2+hB^2)$ it suffices to bound
 
-$$
+```math
 V=\int_{a_0}^{1/2}f_d(a)\,[A^2+(A^2+B^2)h+B^2 h^2]\, da.
-$$
+```
 
 ### Bounds used in the integral
 
@@ -637,7 +637,7 @@ The script [check_gaussian.py](../scripts/splicing/check_gaussian.py) certifies 
 
 | Range | $f_0$ | $f_1$ |
 |---|---:|---:|
-| $a_0<a<.30$ | $.0135/\sqrt{a-a_0}$ | $.0045/\sqrt{a-a_0}$ |
+| $`a_0<a<.30`$ | $.0135/\sqrt{a-a_0}$ | $.0045/\sqrt{a-a_0}$ |
 | $.30\le a<.35$ | $.175$ | $.059$ |
 | $.35\le a\le.50$ | $.30$ | $.16$ |
 
@@ -658,13 +658,13 @@ Indeed $-(y-r)'=S(2+(1-\eta)(1-2a)/a)$ is positive decreasing. The table implies
 
 For $v=a(1-a)$, Parseval gives
 
-$$
+```math
 J_m=\frac{1}{\pi}\int_0^\pi(1-4v\sin^2(t/2))^m\,dt
  \ge\frac{1}{\pi\sqrt v}\int_0^1(1-u^2)^m\,du
  \ge\frac{1}{2\sqrt{\pi(m+1)v}}.
-$$
+```
 
-Here $1/\sqrt v<\pi$ and the last step uses the beta integral and $\Gamma(m+3/2)^2\le\Gamma(m+1)\Gamma(m+2)$. For $0<z<1$, Stirling's inequality at the binomial mode and exponential tilting give
+Here $1/\sqrt v<\pi$ and the last step uses the beta integral and $\Gamma(m+3/2)^2\le\Gamma(m+1)\Gamma(m+2)$. For $`0<z<1`$, Stirling's inequality at the binomial mode and exponential tilting give
 
 $$
 \pi_{k,j}\le (2\pi k z(1-z))^{-1/2}e^{-2k(z-a)^2}.
@@ -679,7 +679,7 @@ $$
  \le C_d (1+u+u^2/2),\qquad u=1000(z-a)^2,\qquad C_0=2.1,\ C_1=6.1.
 $$
 
-Thus $A^2\le C_d e^{-3.8k(z-a)^2}$ there. For $|z-a|>.05$, including the two endpoints, use $\pi_{k,j}\le e^{-2k(z-a)^2}$ from tilting and $|G_d|<90$ since $E,T\le.294^{-2}$ and $.70<r,y<1.73$. Therefore throughout the arc, with $R=(5000/k)^{1/4}$,
+Thus $A^2\le C_d e^{-3.8k(z-a)^2}$ there. For $|z-a|>.05$, including the two endpoints, use $\pi_{k,j}\le e^{-2k(z-a)^2}$ from tilting and $|G_d|<90$ since $E,T\le.294^{-2}$ and $`.70<r,y<1.73`$. Therefore throughout the arc, with $R=(5000/k)^{1/4}$,
 
 $$
 A^2\le C_d e^{-3.8k(z-a)^2}+3\cdot10^{-14}R.
@@ -708,20 +708,20 @@ On $a<.49$ their contribution is less than $10^{-12}R$ by $h\le e^{-.104k}$ and 
 
 Write $(l_d,m_d,n_d)$ for the three numerical entries in the column of $f_d$ in the table, omitting the singular factor. Put $T_0=19000$. For $z\ge.324$, the principal Gaussian term contributes at most
 
-$$
+```math
 C_d\left(2l_d\sqrt{.006}\,e^{-T_0(.024)^2}+n_d\sqrt{\pi/T_0}\right)R
  <.01256 R.
-$$
+```
 
 Indeed on the first interval the distance is at least $.024$, and the remaining integral is bounded by the whole-line Gaussian integral. Each term at $3.8k$ is bounded by $R$ times its value at $T_0$.
 
 For $z<.324$ the corresponding bound is
 
-$$
+```math
 C_d\left(2\sqrt2\,l_d T_0^{-1/4}+m_d\sqrt{\pi/T_0}
             +.15n_d e^{-T_0(.026)^2}\right)R
  <.01156 R.
-$$
+```
 
 For the first interval use layer integration. On $|a-z|\le t$ the integral of $(a-a_0)^{-1/2}$ is at most $2\sqrt{2t}$. This yields the displayed first term with an extra factor $\Gamma(5/4)\le1$ by log convexity. These estimates prove $V<.013R$.
 
@@ -734,7 +734,7 @@ $$
 
 For this inequality use the decreasing-integrand test and then $t=(k/5000)^{1/4}$ with $t^7\le e^{7(t-1)}$.
 
-### The $D=7/2$ variant with multiplier $1-2s/5$
+### The *D* = 7/2 variant with multiplier 1 − 2*s*/5
 
 The same floor schedule with $D=7/2$ and a common multiplier $1-2s/5$ on the modes has the bound
 
@@ -754,7 +754,7 @@ The same script verifies the following bounds, with overlapping ranges.
 
 | Range | $\tilde f_0$ | $\tilde f_1$ |
 |---|---:|---:|
-| $a_0<a\le.35$ | $.042/\sqrt{a-a_0}$ | $.014/\sqrt{a-a_0}$ |
+| $`a_0<a\le.35`$ | $.042/\sqrt{a-a_0}$ | $.014/\sqrt{a-a_0}$ |
 | $.30\le a\le.50$ | $.54$ | $.182$ |
 | $.35\le a\le.50$ | $.21$ | $.11$ |
 
@@ -762,15 +762,15 @@ Write $l_d,m_d,n_d$ for the three numerical entries of the relevant column as be
 
 For $z\ge.325$, use the first and second rows of the new table on the two sides of $.30$. The Gaussian contribution is at most
 
-$$
+```math
 C_d\left(2l_d\sqrt{.006}\,e^{-T_0(.025)^2}+m_d\sqrt{\pi/T_0}\right)R<.0146R.
-$$
+```
 
-For $z<.325$, split at $.35$. By log convexity $2\sqrt2\,\Gamma(5/4)\le2\pi^{1/4}<2.67$. Thus the corresponding bound is
+For $z<.325$, split at $.35$. By log convexity $`2\sqrt2\,\Gamma(5/4)\le2\pi^{1/4}<2.67`$. Thus the corresponding bound is
 
-$$
+```math
 C_d\left(2.67\,l_d T_0^{-1/4}+.15 n_d\,e^{-T_0(.025)^2}\right)R<.0201R.
-$$
+```
 
 Adding the bounds gives the stated variance estimate. In the final cost argument replace $38.38$ by $24.46<.999^2/(2\cdot.0204)$ to get the bound $.002$.
 
@@ -836,10 +836,10 @@ For $e=\deg P$, the coefficient of $z^e$ in this Laurent polynomial is $(51/50)^
 
 Take any palindrome $(w_0,\ldots,w_{e-1})$ of positive total $W$. On the space of polynomials divisible by $pq$ define a linear functional by
 
-$$
+```math
 F(p^kq^{e-k})=(-1)^k\sum_{j=k}^{e-1}w_j\quad(1\le k<e),
 \qquad F(p^kq)=0\quad(k\ge e).
-$$
+```
 
 The first list is a basis through degree $e$, and each successive element of the second adds a new degree. Palindromicity gives, by checking the first basis,
 
@@ -849,10 +849,10 @@ $$
 
 Write $F_{t,k}=F(p^kq^{t-k})$. The rule $F_{t,k}=F_{t+1,k}+F_{t+1,k+1}$ evaluates all entries, working down from degree $e$ and also up using the specified zero right edges. In particular $F_{t,k}=0$ for $k\ge e$. The two representations now give
 
-$$
+```math
 |[p^e]P|\le\sum_{L\in S,\ L<e} B_{e,L},\qquad
 B_{e,L}=\frac2W\sum_{j=0}^{r_L}{r_L\choose j}|F_{L+1+r_L,L+j}|.
-$$
+```
 
 The function `leading` computes these numbers exactly. With $w$ the coefficients of
 
@@ -860,7 +860,7 @@ $$
 (1+12z+4z^2+12z^3+z^4)(1+z)^{e-5}
 $$
 
-for $7\le e\le303$, and with $(1,2,1)$ and $(1,6,6,6,1)$ for degrees 3 and 5, their sum over *all* $L<e$ is below 2 throughout these ranges. It is below 1 for $54\le e\le303$.
+for $7\le e\le303$, and with $(1,2,1)$ and $(1,6,6,6,1)$ for degrees 3 and 5, their sum over *all* $`L<e`$ is below 2 throughout these ranges. It is below 1 for $54\le e\le303$.
 
 Now $A$ is integral by parity and antisymmetric. If nonzero it has odd degree at least 3 since it vanishes at 0 and 1. Its leading coefficient is even. Indeed write an integer polynomial uniquely as $U(s)+pV(s)$ over $\mathbb Z$ by $p^2=p-s$ and the distinct leading degrees. Antisymmetry gives $2U+V=0$. The estimates contradict this even nonzero leading coefficient, so $A=0$. Thus $J=X(s)$ for $X\in\mathbb Z[s]$.
 
@@ -868,13 +868,13 @@ Now $A$ is integral by parity and antisymmetric. If nonzero it has odd degree at
 
 Suppose $\max S\ge16$. The estimates imply $18\le d\le52$, with $d$ even, and integer leading coefficient of modulus one. Therefore $N=d$ by reduction modulo 2. Reversing both signs if necessary, take $X_{d/2}=1$, where $X_i=[s^i]X$.
 
-For each such degree, `EXTRA` supplies the left half of another palindromic sequence with leading zeros suppressed. The corresponding sum over all $L<d$ is below 1 except at $18,20,24,26,28$. For these degrees, parity determines the set $S$ from the binary coefficients of $X$ by
+For each such degree, `EXTRA` supplies the left half of another palindromic sequence with leading zeros suppressed. The corresponding sum over all $`L<d`$ is below 1 except at $18,20,24,26,28$. For these degrees, parity determines the set $S$ from the binary coefficients of $X$ by
 
 $$
 \sum_{L\in S}p^L\equiv\sum_{i=1}^{d/2}X_i p^i(1+p)^{i-1}\pmod2.
 $$
 
-At degrees 18 and 20 we further force the top coefficients of $X$, in decreasing order, to be $(1,2)$ and $(1,2,3,3)$ respectively. Here is how to check the additional inequalities. Each listed functional in `FUNCTIONALS` gives values on $p^kq^{H-k}$ for $1\le k<H$, where $H=d+r_{d-1}$, with trailing zeros suppressed. Write $b_j=F(s^j)$ by padding to degree $H$. For the coefficient $X_i$ being bounded, all $b_j$ with $1\le j<i$ vanish. The row bounds give
+At degrees 18 and 20 we further force the top coefficients of $X$, in decreasing order, to be $(1,2)$ and $(1,2,3,3)$ respectively. Here is how to check the additional inequalities. Each listed functional in `FUNCTIONALS` gives values on $p^kq^{H-k}$ for $`1\le k<H`$, where $H=d+r_{d-1}$, with trailing zeros suppressed. Write $b_j=F(s^j)$ by padding to degree $H$. For the coefficient $X_i$ being bounded, all $b_j$ with $`1\le j<i`$ vanish. The row bounds give
 
 $$
 b_i X_i+\sum_{j>i}b_j X_j
@@ -937,18 +937,18 @@ are integral. Indeed every integer polynomial is uniquely $U(s)+pV(s)$ with inte
 
 For
 
-$$
+```math
 d\in\{25,27,29,31\}\cup\{32,33,\ldots,45\},
-$$
+```
 
 we verify that any of these polynomials $P$ having degree at most $d$ satisfies $|[p^d]P|<2$. Here is the test implemented in `leading`.
 
 Take a palindromic integer sequence $w_0,\ldots,w_{d-1}$ of positive sum $W$. The table `SPLITS` supplies the left half, including the central entry for odd $d$, with initial zeros suppressed. Define a linear functional on polynomials divisible by $pq$ by
 
-$$
+```math
 F(p^k q^{d-k})=(-1)^k\sum_{j=k}^{d-1}w_j\quad(1\le k<d),
 \qquad F(p^k q)=0\quad(k\ge d).
-$$
+```
 
 The first list is a basis through degree $d$, and the remaining list adds one element in each higher degree. Write $F_{t,k}=F(p^kq^{t-k})$. Then $F_{t,k}=F_{t+1,k}+F_{t+1,k+1}$ fills all lower rows and also the upper rows by working backward from the zero right edges. In particular $F_{t,k}=0$ for $k\ge d$.
 
@@ -977,7 +977,7 @@ $$
 b_j=F(s^j)=\sum_{k=0}^{45-2j}{45-2j\choose k}F_{45,j+k}.
 $$
 
-For both functionals $b_j=0$ when $1\le j<i$. The two signs of $b_i$ give opposite bounds from
+For both functionals $b_j=0$ when $`1\le j<i`$. The two signs of $b_i$ give opposite bounds from
 
 $$
 b_i X_i+\sum_{j>i}b_j X_j\le
@@ -997,7 +997,7 @@ The last interval contains no integer, a contradiction. This proves the claim ev
 
 ## Appendix H. A separately fair tail cannot begin arbitrarily late at the critical slope
 
-Write $b=b_*$ and $C=1+b$ for the critical parameter and slope of the capacity theorem. As there, $s=p(1-p)$, $q=1-p$, $S=|p|+|q|$ and $H(p)=|p|S^b$. Let $\Omega$ denote the image under $s$ of the region $\min(H(p),H(q))<1$. Write $u:\Omega\to\mathbb D$ for the conformal bijection with $u(0)=0$ and $u'(0)=1$, and put $\psi=u^{-1}$.
+Write $b=b_{\ast}$ and $C=1+b$ for the critical parameter and slope of the capacity theorem. As there, $s=p(1-p)$, $q=1-p$, $S=|p|+|q|$ and $H(p)=|p|S^b$. Let $\Omega$ denote the image under $s$ of the region $\min(H(p),H(q))<1$. Write $u:\Omega\to\mathbb D$ for the conformal bijection with $u(0)=0$ and $u'(0)=1$, and put $\psi=u^{-1}$.
 
 **Theorem.** Suppose the two signs have equal unconditional mass on the event $L\ge N$ at every real bias, and assume the deadline $T(L)\le CL+D$ for all $L\ge N$. For $N\ge100$ we have
 
@@ -1005,9 +1005,9 @@ $$
 \frac N{25000}\le\log(1536 N^2)+(D-1)_+\log 3 .
 $$
 
-In particular, a globally fair rule with $D\le1$ cannot balance $L<N$ separately at any cutoff $N\ge900000$. At a power-of-two cutoff this excludes every $N\ge 2^{20}$. No symmetry or common horizon is assumed. This argument uses only the tail. Appendix F gives a much stronger cutoff when the finite part must balance too.
+In particular, a globally fair rule with $D\le1$ cannot balance $`L<N`$ separately at any cutoff $N\ge900000$. At a power-of-two cutoff this excludes every $N\ge 2^{20}$. No symmetry or common horizon is assumed. This argument uses only the tail. Appendix F gives a much stronger cutoff when the finite part must balance too.
 
-### A certified point with $H(p)<|u(s)|$
+### A certified point with *H*(*p*) < |*u*(*s*)|
 
 Take $p_0=-2/5$, $s_0=-14/25$ and $z_0=u(s_0)$. We first show
 
@@ -1021,7 +1021,7 @@ $$
 |P(t)|>19/20\quad(t\in\partial K_a).
 $$
 
-The test uses the same outward-rounded rational arc boxes, exact monotone endpoint comparisons and strict interior root test as the degree-64 certificates. The 9824 intervals have maximum depth 22 and the certified lower bound on squared modulus is $1091055797836929739836498/2^{80}$. The maximum principle gives $|1/P|\le20/19$ throughout the exterior of $K_a$. Since $a<b$, $\Omega\subset\Omega_a$. Thus $(19/20)/P(1/\psi(z))$ is analytic in the disk, bounded by one, and has a zero of order 64 at zero. By Schwarz's lemma
+The test uses the same outward-rounded rational arc boxes, exact monotone endpoint comparisons and strict interior root test as the degree-64 certificates. The 9824 intervals have maximum depth 22 and the certified lower bound on squared modulus is $1091055797836929739836498/2^{80}$. The maximum principle gives $|1/P|\le20/19$ throughout the exterior of $K_a$. Since $`a<b`$, $\Omega\subset\Omega_a$. Thus $(19/20)/P(1/\psi(z))$ is analytic in the disk, bounded by one, and has a zero of order 64 at zero. By Schwarz's lemma
 
 $$
 h(z)=\frac{19/20}{z^{64}P(1/\psi(z))},\qquad |h|\le1,\qquad h(0)=19/20 .
@@ -1074,7 +1074,7 @@ In particular on the above patch $|g(z)|\le24B\exp(-N/1250)$.
 On $|z|=R=1-1/N$, Koebe's one-quarter and distortion theorems for the normalized univalent map $\psi$ give
 
 $$
-\operatorname{dist}(\psi(z),\partial\Omega)
+\mathrm{dist}(\psi(z),\partial\Omega)
  \ \ge\ \frac{1-R^2}{4}|\psi'(z)|
  \ \ge\ \frac{(1-R)^2}{4(1+R)^2}
  \ \ge\ \frac1{16N^2}.
@@ -1084,7 +1084,7 @@ Write $r_{\partial}\le2$ for the boundary radius of $\Omega$ on the ray through 
 
 ### The two-constants estimate
 
-On $|z|<R$ outside the patch, the harmonic function
+On $`|z|<R`$ outside the patch, the harmonic function
 
 $$
 w(z)=\frac{\log\left|(z-z_0)/(R-z\overline{z_0}/R)\right|}{\log(\delta/2)}

@@ -81,10 +81,10 @@ Q_r(x)\equiv \left(\sum_{i=1}^d x_i\right)^{h_r}\pmod{\ell^a}.
 $$
 
 Indeed Frobenius gives the congruence modulo $\ell$ before taking the
-$M$th power. If $A\equiv B\pmod{\ell}$, then
+$M\text{th}$ power. If $A\equiv B\pmod{\ell}$, then
 $A^{\ell^{a-1}}\equiv B^{\ell^{a-1}}\pmod{\ell^a}$. This follows
 inductively by the binomial theorem: a congruence modulo $\ell^k$
-improves to one modulo $\ell^{k+1}$ on raising to the $\ell$th power.
+improves to one modulo $\ell^{k+1}$ on raising to the $\ell\text{th}$ power.
 This argument also applies when $\ell=2$.
 
 A word in $R_{r+1}$ has its first $h_r$ letters in $R_r$, since every
@@ -116,7 +116,7 @@ the required pathwise termination condition and supplies a simple
 purely multiplicative deadline. The sharper optimal affine coefficient
 for binary sources is identified in Section 5.
 
-## 3. Arbitrary output cardinality with a coefficient independent of $m$
+## 3. Arbitrary output cardinality with a coefficient independent of *m*
 
 **Theorem 3.** For every $d,m\ge2$, put
 
@@ -126,18 +126,18 @@ $$
 
 There is a deterministic uniform $m$-output extractor such that
 
-$$
+```math
 \boxed{T_{d,m}(L)\le
 \max\{dh_0+1,\ d^2L+d+1\}.}
 \tag{2}
-$$
+```
 
 In particular, for a binary source and every fixed $m\ge2$,
 
-$$
+```math
 \boxed{T_{2,m}(L)\le \max\{2m-3,\ 4L+3\}.}
 \tag{3}
-$$
+```
 
 Thus the affine slope can be bounded by four independently of the number
 of requested output values; the finite startup allowance depends on $m$.
@@ -149,10 +149,10 @@ for binary sources, without a quantitative bound on its allowance.
 length $h_0$ active. At a subsequent horizon $H=dN+1$, where $N$ was
 the previous horizon, write
 
-$$
+```math
 B_H(\mathbf n)=\binom{H}{n_1,\ldots,n_d},\qquad
 \rho_H(\mathbf n)=B_H(\mathbf n)\bmod m\in\{0,\ldots,m-1\}.
-$$
+```
 
 Retain exactly $\rho_H(\mathbf n)$ words of each type, chosen from
 descendants of the $d$ constant words of length $N$. Such descendants
@@ -175,7 +175,7 @@ equally among the outputs, again lexicographically. This proves exact
 fairness at every stage.
 
 After horizon $h_r$, every residual sequence has initial run at least
-$h_{r-1}$. If $L<h_0$, stopping occurs by $h_1=dh_0+1$. Otherwise,
+$h_{r-1}$. If $`L<h_0`$, stopping occurs by $h_1=dh_0+1$. Otherwise,
 at the first stage $r\ge2$ with $h_{r-1}>L$, one has
 $h_{r-2}\le L$, and
 
@@ -197,11 +197,11 @@ unknown real probabilities, or restarting on a tail that might be constant.
 **Proposition 3a.** Any binary uniform $m$-output rule in this model must
 satisfy
 
-$$
+```math
 T_m(1)\ge t_m,\qquad
 t_m:=\min\{t\ge2:m(t-1)^{t-1}\le t^t\}.
 \tag{4}
-$$
+```
 
 In particular, $T_m(1)>m/e$. A bound $T_m(L)\le CL+D$ therefore requires
 $D\ge t_m-C$. At any fixed slope, a startup allowance growing at least
@@ -219,7 +219,7 @@ $$
 $$
 
 This is the exact integer inequality in (4). Its reciprocal is
-$t(1+1/(t-1))^{t-1}<et$, giving $m<et$. $\square$
+$`t(1+1/(t-1))^{t-1}<et`$, giving $`m<et`$. $\square$
 
 Thus the $O(m)$ startup in Theorem 3 has the correct order as the number
 of output values grows, although its constant has not been optimized.
@@ -235,17 +235,17 @@ One can deduce this from the de Finetti representation, but the following
 finite sampling argument proves precisely the assertion needed here.
 
 **Proof.** Write $A_j$ for output $j$. Fix $N$, and choose
-$H\ge\max_{L<N}T(L)$. If a worst-case profile was not specified in
+$`H\ge\max_{L<N}T(L)`$. If a worst-case profile was not specified in
 advance, these maxima still exist: for each fixed $L$, the corresponding
 two-symbol or finite-alphabet cylinder set is compact, and its finite
 stopping cylinders form an open cover.
 
 The bounded, first-$H$-coordinate function
 
-$$
+```math
 F_{H,j}=\mathbf1_{\{\tau\le H,A_j\}}
 -\frac1m\mathbf1_{\{\tau\le H\}}
-$$
+```
 
 has absolute i.i.d. expectation at most
 $\Pr(\tau>H)\le\sum_i p_i^N$, because the eventual output is uniform.
@@ -280,7 +280,7 @@ fairness of the dyadic construction is a separate property. Infinite
 exchangeability and almost-sure finite initial run are essential to this
 formulation; arbitrary dependent binary sources are not included.
 
-## 5. The binary capacity threshold is independent of $m$
+## 5. The binary capacity threshold is independent of *m*
 
 This section uses the analytic lower test proved in
 [the affine manuscript](global-affine-constant.tex).
@@ -290,10 +290,10 @@ The matching upper test is proved in the companion note
 **Proposition 5.** Let $C_m$ denote the infimum of affine coefficients
 for uniform $m$-output extraction from a binary source. Then
 
-$$
-C_m\ge 1+\inf\{b>0:\operatorname{cap}(K_b)\ge1\}
+```math
+C_m\ge 1+\inf\{b>0:\mathrm{cap}(K_b)\ge1\}
 =C_{\rm opt}.
-$$
+```
 
 **Proof.** Suppose a rule has deadline $(1+b)L+D$. Fix one output
 category and let $A(p)$ be its probability restricted to inputs starting
@@ -312,7 +312,7 @@ $P,Q$ to vanish modulo $\ell$, a contradiction.
 The same symmetric transforms
 $U(s)=f(p)+f(1-p)$ and
 $V(s)=(f(p)-f(1-p))/(2p-1)$, $s=p(1-p)$, have integral Taylor
-coefficients. At least one is nonrational. If $\operatorname{cap}(K_b)<1$,
+coefficients. At least one is nonrational. If $\mathrm{cap}(K_b)<1$,
 the manuscript's monic-polynomial/Hankel argument forces both to be
 rational. Thus the same obstruction holds. $\square$
 
@@ -361,10 +361,10 @@ $$
 
 **Proposition 6.** If
 
-$$
+```math
 \sum_{j=1}^{2d}\max\{g_j(b),4g_j(b)\}<0,
 \tag{5}
-$$
+```
 
 no affine coefficient $1+b$ is possible for rules separately fair on
 all sufficiently large groups $[N,4N)$, $N$ a power of four.
@@ -406,7 +406,7 @@ This search is not an optimality proof and is not a certified bound.
 | Prime-power outputs from any finite alphabet | Elementary purely multiplicative $T(L)\le mL$ |
 | Arbitrary fixed uniform outputs from binary source | Exact affine infimum $C_m=C_{\rm opt}$; companion capacity proof |
 | Fixed nontrivial rational output laws from binary source | Exact affine infimum $C_{\rm opt}$; companion capacity proof |
-| An explicit elementary binary deadline for every $m$ | $T(L)\le\max\{2m-3,4L+3\}$ |
+| An explicit elementary binary deadline for every $m$ | $`T(L)\le\max\{2m-3,4L+3\}`$ |
 | Startup dependence on output cardinality | Linear order in $m$ is necessary at any fixed slope |
 | Exchangeable-source extension | Holds for every universally fair rule in this model |
 | Capacity lower obstruction for $m$ outputs | Same obstruction as for one fair bit |

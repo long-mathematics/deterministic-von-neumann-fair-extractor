@@ -11,15 +11,15 @@ extractor coefficient uses the analytic theorem in that manuscript.
 
 For $b\ge0$, put $S(p)=|p|+|1-p|$ and
 
-$$
+```math
 K_b=\{0\}\cup\{1/[p(1-p)]:\min(|p|,|1-p|)S(p)^b\ge1\}.
-$$
+```
 
 **Proposition.** Each $K_b$ is a compact set of the form
 
-$$
+```math
 K_b=\{r e^{i\theta}:0\le r\le R_b(\theta)\},
-$$
+```
 
 where $R_b(\theta)>0$ is continuous jointly in $b$ and $\theta$. Its boundary
 is a Jordan curve, and $R_b(\theta)$ increases strictly with $b$.
@@ -31,24 +31,24 @@ $$
 w=\sqrt{1-4s},\qquad p=(1-w)/2,\qquad q=(1+w)/2,
 $$
 
-with $\operatorname{Re}w\ge0$, so $x=|p|\le y=|q|$. Away from the branch
+with $`\mathrm{Re}\,w\ge0`$, so $x=|p|\le y=|q|$. Away from the branch
 point and its real cut, direct differentiation gives
 
-$$
+```math
 A:=\frac{d\log x}{d\log\rho}
- =\frac12+\frac12\operatorname{Re}\frac1w\ge\frac12,
-$$
+ =\frac12+\frac12\mathrm{Re}\,\frac1w\ge\frac12,
+```
 
 and
 
-$$
+```math
 \frac{dS}{d\log\rho}
-=\frac S2-\frac{y-x}{2}\operatorname{Re}\frac1w
+=\frac S2-\frac{y-x}{2}\mathrm{Re}\,\frac1w
 \ge\frac{S-1}{2}\ge0.
-$$
+```
 
 For the inequality, use $y-x\le|q-p|=|w|$ and
-$0\le\operatorname{Re}(1/w)\le1/|w|$. On the positive real ray beyond
+$0\le\mathrm{Re}(1/w)\le1/|w|$. On the positive real ray beyond
 $s=1/4$, both moduli equal $\sqrt\rho$, and the same monotonicity follows
 directly. Continuity handles the branch point. Therefore
 
@@ -73,18 +73,18 @@ proves compactness and that zero is an interior point. $\square$
 
 ## 2. The capacity is continuous and strictly increasing
 
-**Theorem.** The function $c(b)=\operatorname{cap}(K_b)$ is continuous and
+**Theorem.** The function $c(b)=\mathrm{cap}(K_b)$ is continuous and
 strictly increasing on $[0,\infty)$. Moreover,
 
 $$
 c(0)\le\frac34<1,\qquad \lim_{b\to\infty}c(b)=\infty.
 $$
 
-Consequently there is a unique $b_*>0$ satisfying $c(b_*)=1$, and the
+Consequently there is a unique $b_{\ast}>0$ satisfying $c(b_{\ast})=1$, and the
 unrestricted capacity characterization can be written
 
 $$
-\boxed{C_{\mathrm{opt}}=1+b_*.}
+\boxed{C_{\mathrm{opt}}=1+b_{\ast}.}
 $$
 
 **Proof.** Joint radial continuity is uniform in angle on compact
@@ -102,9 +102,9 @@ for some $\delta>0$, giving $c(b')\ge(1+\delta)c(b)>c(b)$.
 For $b=0$, write $x=|p|=1\le y=|q|$ on one boundary arc. The triangle
 inequality gives $1\le y\le2$. Writing $t=1/(pq)$, direct algebra yields
 
-$$
-\operatorname{Re}t=(3-y^2)/2,\qquad |t|^2=1/y^2.
-$$
+```math
+\mathrm{Re}\,t=(3-y^2)/2,\qquad |t|^2=1/y^2.
+```
 
 Therefore
 
@@ -143,7 +143,7 @@ The branch point $s=1/4$ is never on the boundary because $F_b(1/4,0)=1/2$.
 The formula extends continuously across the positive real ray by the
 explicit equal-modulus formula there. On each compact $b$ interval it
 therefore has a positive minimum $m$ and finite maximum $M$. For
-$b_1<b_2$ in that interval,
+$`b_1<b_2`$ in that interval,
 
 $$
 e^{m(b_2-b_1)}c(b_1)\le c(b_2)\le e^{M(b_2-b_1)}c(b_1).
@@ -165,9 +165,9 @@ underflow at the larger slope denominators.
 
 The new degree-64 certificates prove
 
-$$
+```math
 1.3773<C_{\mathrm{opt}}<1.3777.
-$$
+```
 
 The lower contour has 37,440 certified subintervals (maximum depth 26).
 The upper contour has 50,720 certified subintervals (maximum depth 27),
@@ -188,9 +188,9 @@ the extraction theorem.
 
 Put
 
-$$
+```math
 \Omega_b=\{p(1-p):\min(|p|,|1-p|)(|p|+|1-p|)^b<1\}.
-$$
+```
 
 The radial proof above shows that $\Omega_b$ is a bounded simply connected
 Jordan domain containing zero. If $\psi:\mathbb D\to\Omega_b$ is normalized
@@ -205,10 +205,10 @@ $$
 maps the exterior disk onto the exterior of $K_b$. Thus
 
 $$
-\operatorname{cap}(K_b)=\frac{1}{r(\Omega_b,0)}.
+\mathrm{cap}(K_b)=\frac{1}{r(\Omega_b,0)}.
 $$
 
-Equivalently, $b_*$ is the unique parameter for which the conformal radius
+Equivalently, $b_{\ast}$ is the unique parameter for which the conformal radius
 of $\Omega_b$ at zero equals one.
 
 The lower rationality test belongs to the classical Pólya theorem on
@@ -231,14 +231,14 @@ polynomial whose unit lemniscate lies in a prescribed neighborhood.
 See Theorem 6.1.2 and its proof in
 [Rumely, *Capacity Theory on Algebraic Curves*, Section 6.1](https://people.math.harvard.edu/~demarco/Math295/Rumely_Chapter6_FeketeSzego.pdf).
 Here the stricter requirement that all zeros lie inside $K_b$ and
-$|P|>1$ on its boundary is used only when $\operatorname{cap}(K_b)>1$.
+$|P|>1$ on its boundary is used only when $\mathrm{cap}(K_b)>1$.
 The capacity-one neighborhood theorem does not settle endpoint
 attainment. The passage from such a polynomial to bounded, integral
 extraction packets is the additional construction in the affine manuscript.
 
 ## 5. Questions not settled by this pass
 
-- The arithmetic nature of $b_*$, or of $C_{\mathrm{opt}}$, remains open.
+- The arithmetic nature of $b_{\ast}$, or of $C_{\mathrm{opt}}$, remains open.
   A numerical approximation cannot establish rationality, irrationality,
   algebraicity or transcendence.
 - The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves attainment at the critical coefficient and gives a second rule with an explicit allowance. The minimum numerical allowance remains open.

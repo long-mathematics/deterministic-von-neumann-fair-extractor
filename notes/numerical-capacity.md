@@ -4,7 +4,7 @@ The optional solver [`capacity_threshold.py`](../scripts/capacity_threshold.py)
 gives the floating-point estimate
 
 $$
-\boxed{b_*\approx0.37752462975,\qquad C_{\mathrm{opt}}\approx1.37752462975.}
+\boxed{b_{\ast}\approx0.37752462975,\qquad C_{\mathrm{opt}}\approx1.37752462975.}
 $$
 
 These are numerical estimates, with no certified error enclosure. The
@@ -30,13 +30,13 @@ For a parametrization $z:[0,2\pi]\to\partial K_b$, write the equilibrium
 measure as $d\mu=\rho(\theta)d\theta/(2\pi)$. Its logarithmic potential
 on the boundary satisfies the augmented form of Symm's equation
 
-$$
+```math
 \frac1{2\pi}\int_0^{2\pi}
  \log|z(\theta)-z(\tau)|\rho(\tau)\,d\tau=c,
 \qquad
 \frac1{2\pi}\int_0^{2\pi}\rho(\tau)\,d\tau=1,
-\qquad c=\log\operatorname{cap}(K_b).
-$$
+\qquad c=\log\mathrm{cap}(K_b).
+```
 
 Both the density and $c$ are unknown. Keeping the mass constraint and $c$
 in the same linear system avoids the degeneracy of an unaugmented
@@ -78,12 +78,12 @@ implementation is claimed here.
 
 Set $x=|p|\le y=|1-p|$ on one arc. The boundary condition gives
 
-$$
+```math
 y=x^{-1/b}-x,\qquad
-\operatorname{Re}p=\frac{1+x^2-y^2}{2},\qquad
-\operatorname{Im}p=\sqrt{x^2-(\operatorname{Re}p)^2},\qquad
+\mathrm{Re}\,p=\frac{1+x^2-y^2}{2},\qquad
+\mathrm{Im}\,p=\sqrt{x^2-(\mathrm{Re}\,p)^2},\qquad
 z=\frac1{p(1-p)}.
-$$
+```
 
 The negative-real endpoint is determined by the unique positive solution
 $x_-(1+2x_-)^b=1$, and the positive-real endpoint by
@@ -98,7 +98,7 @@ The square removes the square-root parametrization singularity at the
 smooth negative-real endpoint. Reflection joins the two arcs; the
 positive-real corner occurs at $\phi=0=2\pi$. Derivatives are evaluated
 analytically by the chain rule. Brent's method locates the zero of the
-computed $\log\operatorname{cap}(K_b)$ inside $[0.375,0.380]$.
+computed $\log\mathrm{cap}(K_b)$ inside $[0.375,0.380]$.
 
 ## Convergence and validation
 
@@ -106,7 +106,7 @@ The recorded run uses NumPy 2.3.5, SciPy 1.17.0, float64 arithmetic and
 grading order four. Here **$N$ counts nodes on the entire boundary**, so
 there are $N/2$ nodes on each half-arc.
 
-| $N$ | Estimated $b_*$ |
+| $N$ | Estimated $b_{\ast}$ |
 | ---: | ---: |
 | 128 | 0.377524629778724 |
 | 256 | 0.377524629752053 |
@@ -144,9 +144,9 @@ For additional normalization checks, the computed values near the
 original certified endpoints are
 
 $$
-\log\operatorname{cap}(K_{0.375})\approx-0.00222060450477,
+\log\mathrm{cap}(K_{0.375})\approx-0.00222060450477,
 \qquad
-\log\operatorname{cap}(K_{0.380})\approx+0.00217088193007.
+\log\mathrm{cap}(K_{0.380})\approx+0.00217088193007.
 $$
 
 The complete machine-readable output, including the 2048-node square
@@ -176,10 +176,10 @@ checkers and is not required by the exact-verification workflow.
 
 Let
 
-$$
+```math
 D=\{p:\min(|p|,|1-p|)(|p|+|1-p|)^b<1\},\qquad
 \Omega_b=\{p(1-p):p\in D\}.
-$$
+```
 
 The radial description proves that $\Omega_b$ is a bounded simply
 connected Jordan domain containing zero. If $F:\mathbb D\to\Omega_b$
@@ -193,13 +193,13 @@ $$
 maps the exterior disk conformally onto the exterior of $K_b$. Hence
 
 $$
-\operatorname{cap}(K_b)=\frac1{r(\Omega_b,0)}.
+\mathrm{cap}(K_b)=\frac1{r(\Omega_b,0)}.
 $$
 
 Thus the reciprocal-conformal-radius characterization is correct for the
 image domain in the $s=p(1-p)$ plane. The quadratic map is not globally
 univalent on $D$, so its image domain must be specified. If instead one
-starts with $D_0=\{p:|p|(|p|+|1-p|)^b<1\}$, its image is the same:
+starts with $`D_0=\{p:|p|(|p|+|1-p|)^b<1\}`$, its image is the same:
 $D=D_0\cup(1-D_0)$ and $p(1-p)$ is invariant under $p\mapsto1-p$.
 
 ## References
