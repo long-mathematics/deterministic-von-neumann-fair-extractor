@@ -1,16 +1,26 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying capacity manuscript."
-title: "Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction"
-type: article
+message: "Please cite the paper published on Hexagon."
+title: "Deterministic von Neumann Fair Extraction: Optimal Pathwise Deadlines"
+type: software
 authors:
   - family-names: Long
     given-names: Christopher D.
     orcid: "https://orcid.org/0009-0002-7614-381X"
-date-released: 2026-12-10
-url: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/logarithmic_capacity_fair_extraction.pdf
 repository-code: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor
-license: CC-BY-4.0
-identifiers:
-  - type: other
-    value: "hexagon:2612.01039"
-    description: "Hexagon submission identifier"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction"
+  authors:
+    - family-names: Long
+      given-names: Christopher D.
+      orcid: "https://orcid.org/0009-0002-7614-381X"
+  year: 2026
+  date-published: "2026-12-10"
+  version: "v1"
+  url: https://hexagonmath.org/2612.01039v1
+  license: CC-BY-4.0
+  identifiers:
+    - type: other
+      value: "hexagon:2612.01039v1"
+      description: "Hexagon paper identifier, version 1"
