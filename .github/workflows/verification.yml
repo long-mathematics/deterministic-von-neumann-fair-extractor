@@ -76,6 +76,20 @@ jobs:
           diff -u scripts/extensions_pass_verification.json /tmp/extensions_pass.json
           python3 scripts/check_multi_output_capacity.py
 
+  capacity:
+    name: Verify capacity intervals and arithmetic exclusions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check harmonic witnesses, area quadrature and exact arithmetic
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" \
+            sagemath/sagemath@sha256:e068670ae5863b54b2550e72437ec637b0283acb0dc712c8584c124dbf44e667 \
+            sage -python /repo/scripts/verified_constants/run_checks.py
+
   paper:
     name: Build manuscript
     runs-on: ubuntu-24.04

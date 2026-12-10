@@ -1,0 +1,43 @@
+
+   Your target value: T = 0.377524629751641579                   mrob.com/ries
+
+     x = sqrt(1/7)                               for x = T + 0.000439843 {49}
+     x = 1/(sqrt(e)+1)                           for x = T + 1.6039e-05  {61}
+     x = 5"/(1/6^e)                              for x = T + 6.80563e-06 {86}
+ atan2((1/x),e) = sqrt(pi)-1                     for x = T + 4.14727e-06 {85}
+     x = phi"/6-1/x                              for x = T - 4.12122e-06 {85}
+ cospi(x) = (1/ln(4))^3                          for x = T - 1.28279e-06 {85}
+ cospi(sqrt(cospi(x))) = -ln(sqrt(2))            for x = T - 7.49204e-07 {92}
+     x = sqrt((1/(e+phi))/phi)                   for x = T + 3.80069e-07 {92}
+ cospi(atan2(x)) = atan2(sqrt(2),pi)             for x = T - 7.54493e-08 {92}
+     x = (phi-ln(3))-atan2(1,7)                  for x = T + 1.5726e-08  {108}
+ sinpi(tanpi(ln(x))) = sqrt(pi)/7                for x = T - 1.48464e-08 {103}
+     x = (1+e)"/(1/(sqrt(2)+6^2))                for x = T + 4.34422e-09 {112}
+ tanpi(x^sqrt(3)) = (8/pi^2)^2                   for x = T - 2.95945e-09 {117}
+     x = (sqrt(e^(1-atan2(1,2)))-ln(2))^2        for x = T - 1.25475e-09 {124}
+ tanpi(x) = (sqrt(5)/ln(3))^sqrt(phi)            for x = T - 7.09682e-10 {123}
+     x = sqrt(1/(7 phi)"/3)^(e^3)                for x = T + 4.88518e-10 {127}
+     x = atan2(3,7"/pi)/(log_(sqrt(2))(3))       for x = T + 3.78408e-10 {129}
+     x = (sqrt(2)"/pi/3+1/x)/9                   for x = T - 3.02823e-10 {128}
+ cospi(cospi(x)) = sqrt(e^(phi"/2))-sqrt(pi)     for x = T - 1.84437e-10 {129}
+     x = -(2 atan2(pi,5))+atan2(2,(1/7))         for x = T + 4.07171e-11 {130}
+ cospi(log_(3/x)(x)) = atan2(atan2(2,pi),6)      for x = T - 1.73824e-11 {135}
+     x = 1/((atan2(sqrt(1+pi),2))^2+x)-sqrt(x)   for x = T + 6.58507e-12 {138}
+ sinpi(sinpi(x)^2) = x^sinpi(cospi(1/(1+e)))     for x = T - 1.9284e-13  {134}
+                  (for more results, use the option '-l6')
+
+  atan2(s,c) = Angle of ray from origin through point (c,s)  pi = 3.14159...
+  atan2(s) = Angle of ray from origin through point (1,s)
+  log_A(B) = logarithm to base A of B = ln(B) / ln(A)  cospi(X) = cos(pi * x)
+  e = base of natural logarithms, 2.71828...  sinpi(X) = sin(pi * x)
+  ln(x) = natural logarithm or log base e  tanpi(X) = tan(pi * x)
+  phi = the golden ratio, (1+sqrt(5))/2  sqrt(x) = square root
+  A"/B = Ath root of B
+
+                         --LHS--      --RHS--      -Total-
+     max complexity:          81           77          158
+          dead-ends:   160923454    356709058    517632512  Time: 38.154
+        expressions:    11740092     24696177     36436269
+           distinct:     4639007      4982412      9621419  Memory: 751872KiB
+
+        Total equations tested:          23113444144884 (2.311e+13)

@@ -1,0 +1,22 @@
+
+   Your target value: T = 0.59798743566544015                    mrob.com/ries
+
+ tanpi(x) = -pi                                  for x = T + 0.000105826 {52}
+     x = (pi-e)^x                                for x = T + 4.99629e-05 {71}
+ tanpi(ln(x)) = pi^e                             for x = T + 1.31905e-05 {80}
+     x = 1/ln(9)+1/7                             for x = T - 1.06795e-05 {83}
+     x = sqrt(1/2+e)/3                           for x = T - 1.75872e-06 {84}
+     x = ln(phi^2)/ln(5)                         for x = T - 2.1684e-19  {90}
+  (Stopping now because best match is within 4.88e-19 of target value.)
+
+  e = base of natural logarithms, 2.71828...  tanpi(X) = tan(pi * x)
+  ln(x) = natural logarithm or log base e  sqrt(x) = square root
+  phi = the golden ratio, (1+sqrt(5))/2  pi = 3.14159...
+
+                         --LHS--      --RHS--      -Total-
+     max complexity:          49           43           92
+          dead-ends:       23262        44322        67584  Time: 0.002
+        expressions:        1386         2457         3843
+           distinct:        1133         1435         2568  Memory: 207952 B
+
+        Total equations tested:                 1625855 (1.626e+06)
