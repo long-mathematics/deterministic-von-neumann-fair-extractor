@@ -50,6 +50,16 @@ jobs:
           python3 scripts/check_grouped_extractor.py scripts/verify_glazer_critical.py 1024 --reserve-only
           python3 scripts/check_capacity_bracket.py
           python3 scripts/check_global_domain.py
+      - name: Check improved capacity certificates
+        run: |
+          python3 scripts/capacity_threshold_pass.py > /tmp/capacity_threshold_pass.json
+          diff -u scripts/capacity_threshold_pass_verification.json /tmp/capacity_threshold_pass.json
+      - name: Check finite startups and output extensions
+        run: |
+          python3 scripts/check_uniform_ceiling_pass.py
+          python3 scripts/check_extensions_pass.py > /tmp/extensions_pass.json
+          diff -u scripts/extensions_pass_verification.json /tmp/extensions_pass.json
+          python3 scripts/check_multi_output_capacity.py
 
   paper:
     name: Build manuscript
