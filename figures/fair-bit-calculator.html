@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How many flips for one fair bit?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f5f8;
+      color: #152c41;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1060px;
+      margin: auto;
+      padding: 1.3rem 1.8rem 3rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4.4vw, 2.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin: 0.45rem 0;
+    }
+    p {
+      margin: 0.6em 0;
+      color: #40596e;
+    }
+    header p {
+      max-width: 55em;
+    }
+    .tag {
+      letter-spacing: 0.11em;
+      font-weight: 700;
+      color: #007864;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+    }
+    section {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #d6e0e9;
+      padding: 1.1rem 1.35rem;
+      margin-top: 1.25rem;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    input[type="number"] {
+      font-variant-numeric: tabular-nums;
+      width: 8.6em;
+      padding: 0.26em 0.5em;
+      border: 1px solid #adbecd;
+      border-radius: 7px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #007864;
+      cursor: ew-resize;
+    }
+    label,
+    summary {
+      font-weight: 650;
+    }
+    .control {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .row {
+      display: flex;
+      gap: 0.6em;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid #c6d4df;
+      border-radius: 0.6em;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.42em 0.9em;
+    }
+    button[aria-pressed="true"] {
+      background: #152c41;
+      color: white;
+      border-color: #152c41;
+    }
+    button:hover {
+      border-color: #007864;
+    }
+    #baseline,
+    #note,
+    .legend,
+    details,
+    footer {
+      font-size: 0.9rem;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.1rem;
+    }
+    .legend span {
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.25em;
+    }
+    #plot {
+      width: 100%;
+      display: block;
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+    table {
+      font-size: 0.965rem;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      border-collapse: collapse;
+    }
+    tr + tr {
+      border-top: 1px solid #e3e9ed;
+    }
+    td,
+    th {
+      padding: 0.55rem 0.25rem;
+      text-align: right;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:first-child {
+      font-weight: 600;
+    }
+    th {
+      font-size: 0.83rem;
+      color: #506377;
+    }
+    .best {
+      background: #edf9f5;
+    }
+    #choice {
+      padding: 0.5em 0;
+      font-size: 1.05rem;
+      color: #00725f;
+      font-weight: 600;
+    }
+    #err {
+      color: #a52414;
+      font-size: 0.85rem;
+    }
+    a {
+      color: #254bb3;
+      text-underline-offset: 0.17em;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details p {
+      margin-top: 0.8em;
+    }
+    footer {
+      margin-top: 1.5em;
+      line-height: 2;
+    }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+    #aux {
+      margin-top: 0.8em;
+      color: #647586;
+    }
+    #print {
+      margin-top: 0.5em;
+    }
+    @media (max-width: 740px) {
+      .control {
+        grid-template-columns: 1fr;
+        gap: 0.5em;
+      }
+      main {
+        padding: 1rem 0.65rem;
+      }
+      header {
+        padding: 0.2em;
+      }
+      section {
+        padding: 0.8rem 0.65rem;
+      }
+      body {
+        font-size: 15px;
+      }
+      button {
+        padding: 0.4em 0.63em;
+      }
+      td,
+      th {
+        font-size: 0.8rem;
+        padding: 0.53rem 0.12rem;
+      }
+      .legend {
+        font-size: 0.76rem;
+      }
+      .tag {
+        font-size: 0.67rem;
+      }
+      input[type="range"] {
+        height: 25px;
+      }
+    }
+
+    #choice {
+      color: #a72b15;
+    }
+    .best {
+      background: #fff3ef;
+    }
+    .legend .fast {
+      color: #b8371e;
+      font-weight: 650;
+    }
+    #baseline {
+      margin-bottom: 0.75rem;
+    }
+    #aux {
+      font-size: 0.86rem;
+    }
+    .table-window {
+      overflow-x: auto;
+    }
+    #plot {
+      margin: 0.35rem auto;
+    }
+    #note {
+      margin: 0;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #3554cc;
+      outline-offset: 2px;
+    }
+    @media (max-width: 480px) {
+      .legend {
+        gap: 0.25rem 0.75rem;
+      }
+      td,
+      th {
+        font-size: 0.72rem;
+      }
+      td:first-child {
+        max-width: 7.6em;
+      }
+      button {
+        font-size: 0.8rem;
+      }
+      th:nth-child(n + 2) {
+        min-width: 4.95em;
+      }
+      main {
+        padding: 0.65rem 0.45rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="tag">Deterministic fair extraction</div>
+      <h1>How many flips for one fair bit?</h1>
+      <p>
+        Choose the probability <i>p</i> of heads (the symbol 0). All five extractors give a fair bit without
+        knowing <i>p</i>. The fast rule uses fewer than <b>0.0967 extra flips</b> on average at every bias.
+      </p>
+    </header>
+    <section>
+      <div class="control">
+        <label
+          >p &nbsp;<input
+            aria-label="Probability of heads"
+            type="number"
+            id="prob"
+            value="0.5"
+            min="0"
+            max="1"
+            step="any"
+            inputmode="decimal"
+        /></label>
+        <input
+          aria-label="Select the probability of heads"
+          id="slide"
+          type="range"
+          step="0.0001"
+          min="0.0001"
+          max="0.9999"
+          value="0.5"
+        />
+        <div class="row" id="examples">
+          <button>0.1</button><button>0.1412</button><button>0.25</button><button>0.4</button
+          ><button>0.5</button><button>0.9</button>
+        </div>
+      </div>
+      <div id="err" role="status"></div>
+      <p id="baseline"></p>
+      <div class="row" style="margin: 1em 0 0.7em">
+        <button id="extra" aria-pressed="true">Extra flips after first change</button
+        ><button id="total" aria-pressed="false">Total flips per bit</button
+        ><button id="zoom" aria-pressed="false">Zoom in on the fast rule</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        id="plot"
+        role="img"
+        aria-label="Comparison over all biases"
+      ></svg>
+      <p id="note"></p>
+      <div id="choice" aria-live="polite"></div>
+      <div class="table-window">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Unknown bias</th>
+              <th scope="col">Extra flips</th>
+              <th scope="col">Total flips</th>
+              <th scope="col">vs. von Neumann</th>
+            </tr>
+          </thead>
+          <tbody id="data"></tbody>
+        </table>
+      </div>
+      <p id="aux"></p>
+      <h2>Two benchmarks</h2>
+      <table>
+        <tbody id="compare"></tbody>
+      </table>
+      <p id="note2">
+        The known-bias rule can stop before the first change. The Shannon limit measures the average cost
+        per bit in a long output stream. Neither benchmark competes in the first table.
+      </p>
+      <noscript>Enable JavaScript for the calculator and chart.</noscript>
+    </section>
+    <section>
+      <details>
+        <summary>Formulas, assumptions and reproducibility</summary>
+        <p>
+          Write <i>q</i> = 1 − <i>p</i>. The first run has length <i>L</i>. Every constant prefix has
+          probability approaching 1 for some biases, so a universally fair rule cannot stop on it. The
+          expected cost of observing the first change is <b>B = 1/(pq) − 1</b>. Extra flips measure mean
+          cost minus B. Von Neumann consumes disjoint pairs until a pair differs, for a mean of 1/(pq).
+        </p>
+        <p>
+          The fast bound covers two rules with the same startup. For initial run lengths below 16, only
+          <i>L</i> = 7 needs more flips after the change. Once 16 equal symbols appear, mixed blocks are
+          balanced by weight. The two versions differ only on an exceptional prefix of 16(<i>i</i> + 1)
+          equal symbols followed by 16 opposite symbols. One has the optimal slope with allowance 78. The
+          executable version uses dyadic merging and stops by 2<i>L</i> except at <i>L</i> = 7, where it
+          stops by flip 24.
+        </p>
+        <p>
+          For each orientation (<i>x</i>, <i>y</i>) = (<i>p</i>, <i>q</i>) or (<i>q</i>, <i>p</i>), write
+          <i>D</i> = 1 + <i>x</i> + ⋯ + <i>x</i>¹⁵. The overhead bound sums three quantities over both
+          orientations.
+        </p>
+        <ul>
+          <li>
+            The startup contributes Σ <i>c</i><sub>mk</sub><i>x</i><sup>7+k</sup><i>y</i><sup>1+m−k</sup>,
+            using the continuation counts in the proof.
+          </li>
+          <li>The blocks contribute <i>x</i>¹⁶(1 + <i>y</i> + 13<i>y</i>²)/<i>D</i>.</li>
+          <li>
+            The remaining work contributes at most 78<i>x</i>¹⁶<i>y</i>¹⁵/<i>D</i> +
+            16<i>x</i>³²<i>y</i>¹⁴/<i>D</i>².
+          </li>
+        </ul>
+        <p>
+          The two earlier spliced extractors use their full scheduled suffixes. Their mean overhead is Σ<sub
+            >ℓ≥1</sub
+          >
+          k<sub>ℓ</sub>(qp<sup>ℓ</sup> + pq<sup>ℓ</sup>). The affine rule has k = 0 through ℓ = 3, then k =
+          ⌊bℓ + 5/2⌋. The uniform-ceiling rule follows the 31-row witness, then k = ⌊8ℓ/19⌋ through 80, and
+          k = ⌊bℓ + 7/2⌋ thereafter. Early termination on forced suffixes could reduce the costs. Both rules
+          guarantee finite stopping times for each fixed initial run length.
+        </p>
+        <p>
+          The plots use b ≈ 0.37752462975, the numerical capacity estimate. The proved range is 0.3773 &lt;
+          b &lt; 0.3777. Values are numerical estimates. If the 50,000-term cap leaves a material geometric
+          tail, its linear contribution is summed exactly and the fractional part of the floor is replaced
+          by 1/2. The resulting absolute error for a fixed b is at most half the remaining probability mass
+          apart from rounding.
+        </p>
+        <p>
+          Streaming Elias has emitted zero bits at time n for exactly one word in each class with an odd
+          binomial coefficient. Factoring the survival probabilities over the binary digits of n gives the
+          mean first-bit time ∏<sub>j≥0</sub>(1 + p<sup>2ʲ</sup> + q<sup>2ʲ</sup>). Its long-run cost
+          approaches the Shannon limit.
+        </p>
+        <p>
+          The known-bias threshold algorithm is used as stated, with no special shortcut at ties. Its
+          expected cost is 1/(2pq). With known p = 1/2, taking the first flip directly would of course
+          suffice. The Shannon cost is 1/H₂(p), where H₂(p) = −p log₂ p − q log₂ q.
+        </p>
+      </details>
+    </section>
+    <footer>
+      <a
+        href="https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/notes/fast-fair-extraction.pdf"
+        >Fast rule and proof</a
+      >
+      ·
+      <a
+        href="https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/notes/critical-splicing.md#the-schedules"
+        >Splicing schedules</a
+      >
+      ·
+      <a
+        href="https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/scripts/splicing/startup32.py"
+        >31-row witness</a
+      >
+      · <a href="https://arxiv.org/abs/0910.5952">Streaming Elias, §III</a> ·
+      <a href="https://en.wikipedia.org/wiki/Fair_coin#A_better_algorithm_when_P(H)_is_known"
+        >Known-bias rule</a
+      >
+      · <a href="https://hexagonmath.org/2612.01039v1">Capacity paper</a>
+    </footer>
+  </main>
+  <script>
+    const kStart = [
+      0, 0, 0, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+    ];
+    const b = 0.37752462975;
+    // Triples of suffix length, zero count and number of continuing words.
+    const continuations = [
+      [0, 0, 1],
+      [1, 0, 1],
+      [2, 0, 1],
+      [2, 1, 1],
+      [3, 0, 1],
+      [3, 1, 2],
+      [3, 2, 1],
+      [4, 0, 1],
+      [4, 1, 3],
+      [4, 2, 3],
+      [5, 0, 1],
+      [5, 1, 4],
+      [5, 2, 5],
+      [5, 3, 3],
+      [6, 0, 1],
+      [6, 1, 5],
+      [6, 2, 9],
+      [6, 3, 8],
+      [6, 4, 1],
+      [7, 0, 1],
+      [7, 1, 6],
+      [7, 2, 14],
+      [7, 3, 4],
+      [7, 4, 9],
+      [8, 0, 1],
+      [8, 1, 7],
+      [8, 2, 20],
+      [8, 3, 18],
+      [8, 4, 13],
+      [8, 5, 9],
+      [9, 0, 1],
+      [9, 1, 8],
+      [9, 2, 27],
+      [9, 3, 38],
+      [9, 4, 7],
+      [9, 5, 22],
+      [10, 1, 9],
+      [10, 2, 35],
+      [10, 3, 65],
+      [10, 5, 29],
+      [10, 6, 22],
+      [11, 2, 44],
+      [11, 3, 100],
+      [11, 5, 12],
+      [11, 6, 51],
+      [11, 7, 1],
+      [12, 3, 144],
+      [12, 6, 63],
+      [12, 7, 52],
+      [13, 3, 144],
+      [13, 6, 23],
+      [13, 7, 115],
+      [14, 4, 69],
+      [14, 7, 138],
+      [15, 7, 69],
+    ];
+    function fastBound(x, y) {
+      let d = 1,
+        startup = 0;
+      for (let j = 1; j < 16; j++) d = 1 + x * d;
+      for (const [m, k, c] of continuations) startup += c * x ** (7 + k) * y ** (1 + m - k);
+      return (
+        startup +
+        (x ** 16 * (1 + y + 13 * y * y)) / d +
+        (78 * x ** 16 * y ** 15) / d +
+        (16 * x ** 32 * y ** 14) / (d * d)
+      );
+    }
+    function costs(p) {
+      if (!(p > 0 && p < 1)) throw Error("Use a probability strictly between 0 and 1.");
+      const r = Math.min(p, 1 - p),
+        q = 1 - r,
+        s = q * r,
+        v = 1 / s,
+        base = v - 1;
+      const h = -(r * Math.log(r) + q * Math.log1p(-r)) / Math.LN2;
+      let aff = 0,
+        uni = 0,
+        l = 1,
+        xr = r,
+        xq = q;
+      for (; l <= 50000 && l * r < 39; l++) {
+        const w = q * xr + r * xq;
+        if (l > 3) aff += w * Math.floor(b * l + 2.5);
+        uni += w * (l < 32 ? kStart[l] : l <= 80 ? Math.floor((8 * l) / 19) : Math.floor(b * l + 3.5));
+        xq *= q;
+        xr *= r;
+      }
+      // The omitted geometric tails have conditional means l+q/r and l+r/q.
+      // Substitute the midpoint of the one-flip floor interval only on these tails.
+      const mass = xr + xq,
+        linear = b * (mass * l + xq * (q / r) + xr * (r / q));
+      aff += linear + mass * 2;
+      uni += linear + mass * 3;
+      // Stable evaluation of the Elias product after subtracting the first-change cost.
+      let z = 0;
+      for (let k = 2; k <= 64; k *= 2) z += Math.log1p(-(s ** k) / ((1 + r ** k) * (1 + q ** k)));
+      const ec = 1 - 1 / (2 + s) + (2 * Math.expm1(z)) / (s * (2 + s));
+      const fast = fastBound(r, q) + fastBound(q, r);
+      return {
+        p,
+        base,
+        extra: [1, aff, uni, ec, fast],
+        total: [v, base + aff, base + uni, base + ec, base + fast, v / 2, 1 / h],
+        mass,
+      };
+    }
+    const $ = (id) => document.getElementById(id);
+    const names = [
+      "Von Neumann",
+      "Affine (D = 3.5)",
+      "Uniform ceiling",
+      "Streaming Elias, first bit",
+      "Fast (upper bound)",
+      "Known bias",
+      "Shannon limit",
+    ];
+    const colors = ["#152c41", "#3554cc", "#007864", "#a1357b", "#c93920", "#96600c", "#637488"];
+    const dashes = ["", "", "10 4", "3 3", "", "10 4 2 4", "5 4"];
+    const grid = Array.from({ length: 1201 }, (_, i) => {
+      let p = 0.00001 + i * (0.99998 / 1200);
+      return costs(p);
+    });
+    let p = 0.5,
+      mode = "extra",
+      dims;
+    function fmt(x) {
+      return x > 1e5 ? x.toExponential(3) : x.toFixed(5);
+    }
+    function lineStyle(i) {
+      return (
+        ' stroke="' +
+        colors[i] +
+        '" stroke-width="' +
+        (i === 4 ? 3.45 : 2.55) +
+        '" fill="none" stroke-dasharray="' +
+        (dashes[i] || "none") +
+        '"'
+      );
+    }
+    function draw() {
+      const ext = mode === "extra",
+        zoom = mode === "zoom",
+        series = zoom ? [4] : ext ? [0, 1, 2, 3, 4] : [0, 1, 2, 3, 4, 5, 6],
+        sv = $("plot");
+      const W = Math.max(sv.clientWidth, 300),
+        H = W < 520 ? 320 : 410,
+        L = W < 520 ? 36 : 42,
+        R = W - 14,
+        B = H - 40,
+        T = 14;
+      const x = (t) => L + (R - L) * t;
+      const y = (t) =>
+        B -
+        (B - T) *
+          (zoom ? t / 0.11 : Math.log(t / (ext ? 0.025 : 0.9)) / Math.log(ext ? 22 / 0.025 : 56 / 0.9));
+      dims = { L, R, W, H, T, B, x, y };
+      sv.setAttribute("viewBox", "0 0 " + W + " " + H);
+      sv.setAttribute(
+        "aria-label",
+        zoom
+          ? "Mean overhead bound for the fast extractor"
+          : ext
+            ? "Expected extra flips above the first-change baseline"
+            : "Total expected flips and the two benchmarks",
+      );
+      const label = (x, y, t, a = "middle") =>
+        '<text x="' +
+        x +
+        '" y="' +
+        y +
+        '" text-anchor="' +
+        a +
+        '" font-size="12" fill="#40596e">' +
+        t +
+        "</text>";
+      let m =
+        '<defs><clipPath id="crop"><rect x="' +
+        L +
+        '" y="' +
+        T +
+        '" width="' +
+        (R - L) +
+        '" height="' +
+        (B - T) +
+        '"/></clipPath></defs>';
+      if (ext)
+        m +=
+          '<rect x="' +
+          L +
+          '" y="' +
+          y(1) +
+          '" width="' +
+          (R - L) +
+          '" height="' +
+          (B - y(1)) +
+          '" fill="#eff9f7"/>';
+      for (const n of zoom
+        ? [0, 0.02, 0.04, 0.06, 0.08, 0.1]
+        : ext
+          ? [0.03, 0.05, 0.1, 0.2, 0.5, 1, 2, 4, 8, 16]
+          : [1, 2, 3, 4, 6, 10, 20, 40])
+        m +=
+          '<path d="M' +
+          L +
+          " " +
+          y(n) +
+          "H" +
+          R +
+          '" stroke="#d9e5e9"/>' +
+          label(L - 8, y(n) + 4, n, "end");
+      for (let i = 0; i <= 10; i += W < 540 ? 2 : 1)
+        m +=
+          '<path d="M' +
+          x(i / 10) +
+          " " +
+          T +
+          "V" +
+          B +
+          '" stroke="#e4ebef"/>' +
+          label(x(i / 10), B + 17, i / 10);
+      m += label((R + L) / 2, B + 35, "Probability of heads, p");
+      m += '<g clip-path="url(#crop)">';
+      let lg = "";
+      for (const i of series) {
+        const path = grid
+          .map((z) => x(z.p).toFixed(2) + "," + y(z[zoom ? "extra" : mode][i]).toFixed(2))
+          .join(" ");
+        m += '<polyline points="' + path + '" ' + lineStyle(i) + "/>";
+        lg +=
+          '<span class="' +
+          (i === 4 ? "fast" : "") +
+          '"><svg width="29" height="10" aria-hidden="true"><path d="M0 5H29" ' +
+          lineStyle(i) +
+          "/></svg>" +
+          names[i] +
+          "</span>";
+      }
+      if (zoom) {
+        m +=
+          '<path d="M' +
+          L +
+          " " +
+          y(0.0967) +
+          "H" +
+          R +
+          '" stroke="#9d3528" stroke-dasharray="6 5" stroke-width="1.3"/>';
+        m += label(x(0.5), y(0.0967) - 8, "Bound &lt; 0.0967");
+        for (const t of [0.141159, 0.5, 0.858841]) {
+          const yy = y(costs(t).extra[4]);
+          m +=
+            '<circle cx="' +
+            x(t) +
+            '" cy="' +
+            yy +
+            '" r="4.3" fill="#c93920" stroke="white" stroke-width="1.5"/>';
+          m += label(x(t), yy + (t === 0.5 ? 21 : 32), fmt(costs(t).extra[4]));
+        }
+      }
+      if (ext)
+        for (const [r, i] of [
+          [0.232272182075, 2],
+          [0.3200690776, 1],
+        ])
+          for (const t of [r, 1 - r])
+            m +=
+              '<circle cx="' + x(t) + '" cy="' + y(1) + '" r="4" stroke="white" fill="' + colors[i] + '"/>';
+      sv.innerHTML = m + '<g id="marker"></g></g>';
+      $("legend").innerHTML = lg;
+      $("note").textContent = zoom
+        ? "Linear scale. The fast bound peaks near p = 0.1412 and 0.8588. It tends to 0.0625 at both ends."
+        : ext
+          ? "Logarithmic scale. Shading marks savings over von Neumann. Dots on the horizontal line mark ties with the earlier affine and uniform rules."
+          : "Logarithmic scale. All costs diverge as p approaches 0 or 1. The two benchmarks use different assumptions.";
+      update(p);
+    }
+    function update(t, typed = false) {
+      if (!(t > 0 && t < 1 && Number.isFinite(1 / t))) {
+        $("err").textContent =
+          "Enter a probability strictly between 0 and 1. The chart keeps the last valid value.";
+        return;
+      }
+      $("err").textContent = "";
+      p = t;
+      if (!typed) $("prob").value = t;
+      $("slide").value = t;
+      const m = costs(p),
+        { x, y, T, B } = dims;
+      let pt =
+        '<path d="M' +
+        x(p) +
+        " " +
+        T +
+        "V" +
+        B +
+        '" stroke="#354250" stroke-opacity=".5" stroke-dasharray="4 3"/>';
+      m[mode === "zoom" ? "extra" : mode].forEach((n, i) => {
+        if (mode === "zoom" && i !== 4) return;
+        pt +=
+          '<circle cx="' +
+          x(p) +
+          '" cy="' +
+          y(n) +
+          '" r="4.6" stroke-width="1.6" fill="' +
+          colors[i] +
+          '" stroke="white"/>';
+      });
+      $("marker").innerHTML = pt;
+      $("baseline").textContent =
+        "At p = " + p + ", the first change takes " + fmt(m.base) + " flips on average.";
+      const best = m.extra.indexOf(Math.min(...m.extra));
+      $("choice").textContent =
+        "The fast rule saves at least " +
+        (Math.floor((1 - m.extra[4]) * 1e5) / 1e5).toFixed(5) +
+        " flips on average compared with von Neumann at this bias.";
+      $("data").innerHTML = m.extra
+        .map((n, i) => {
+          const pc = (100 * (n - 1)) / m.total[0];
+          return (
+            '<tr class="' +
+            (i === best ? "best" : "") +
+            '"><td style="color:' +
+            colors[i] +
+            '">' +
+            names[i] +
+            "</td><td>" +
+            fmt(n) +
+            "</td><td>" +
+            fmt(m.total[i]) +
+            "</td><td>" +
+            (i === 0 ? "—" : (pc > 0 ? "+" : "") + pc.toFixed(2) + "%") +
+            "</td></tr>"
+          );
+        })
+        .join("");
+      $("compare").innerHTML = [5, 6]
+        .map(
+          (i) =>
+            '<tr><td style="color:' +
+            colors[i] +
+            '">' +
+            names[i] +
+            "</td><td>" +
+            fmt(m.total[i]) +
+            (i === 5 ? " flips" : " flips per bit") +
+            "</td></tr>",
+        )
+        .join("");
+      $("aux").textContent =
+        "The fast row uses the proved upper bound, within 0.000000037 flips of either mean. Values are rounded. The affine and uniform rows use the numerical estimate of the optimal slope." +
+        (m.mass > 1e-7
+          ? " The large-run tail approximation contributes at most " +
+            (m.mass * 0.5).toPrecision(3) +
+            " flips of error at this slope."
+          : "");
+    }
+    for (const k of ["extra", "total", "zoom"])
+      $(k).onclick = () => {
+        mode = k;
+        for (const z of ["extra", "total", "zoom"]) $(z).setAttribute("aria-pressed", z === mode);
+        draw();
+      };
+    $("slide").oninput = (ev) => update(+ev.target.value);
+    $("prob").oninput = (ev) => update(+ev.target.value, true);
+    $("examples").onclick = (ev) => {
+      if (ev.target.tagName === "BUTTON") update(+ev.target.textContent);
+    };
+    function pick(ev) {
+      const r = $("plot").getBoundingClientRect();
+      let t = (((ev.clientX - r.left) * dims.W) / r.width - dims.L) / (dims.R - dims.L);
+      update(Math.max(0.0001, Math.min(0.9999, Math.round(10000 * t) / 10000)));
+    }
+    $("plot").onpointerdown = pick;
+    $("plot").onpointermove = (ev) => {
+      if (ev.buttons === 1) pick(ev);
+    };
+    window.addEventListener("resize", draw);
+    draw();
+  </script>
+</html>
