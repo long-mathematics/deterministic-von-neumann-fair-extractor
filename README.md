@@ -14,57 +14,56 @@ Find the infimum `C_opt` of all coefficients `C` for which there exist a single 
 T(L) <= C L + D    for every L >= 1.
 ```
 
-**Assumptions:** the extractor and constants must work for every unknown bias and every nonconstant sequence. The constant `D` may depend on the chosen extractor and coefficient, but not on the bias, run length or input sequence. Fairness is global; neither individual run lengths nor individual dyadic blocks are required to balance separately.
+**Scope.** The infimum ranges over **all deterministic stopping rules** in the model, including adaptive rules that use no blocks. The finite allowance `D` may depend on the rule and coefficient, but not on the bias, run length or input. Fairness is global. Organizing run lengths into blocks is optional; requiring each block or group to be fair separately changes the problem.
 
-**Original conjecture:** `C_opt = 1`, meaning that every coefficient greater than 1 is achievable with some finite additive allowance. The coefficient 1 is the elementary lower limit because a fair rule cannot stop before the first change.
+**Universal lower bound.** Every such rule satisfies
 
-**Current result:** the capacity theorem and exact degree-64 certificates give
+$$
+\limsup_{L\to\infty}\frac{T(L)}{L}\ \ge\ C_{\mathrm{opt}}=1+b_*>1.3773.
+$$
 
-```text
-1.3773 <= C_opt <= 1.3777.
-```
+Here $b_*$ is the unique capacity root defined below. A smaller limsup would give an affine deadline with a smaller coefficient by absorbing finitely many short runs into `D`. For each fixed run length, compactness and pathwise termination give a finite worst-case deadline. Even for adaptive decisions, we can pad all earlier stops to that deadline without changing any output. The resulting signed cylinder probabilities obey the same polynomial bounds for every rule.
 
-The upper coefficient admits a rule with a finite additive allowance, while the lower coefficient is impossible with any finite allowance. The original conjecture is therefore contradicted by the current research results, which remain subject to independent peer review. The original affine manuscript proves the wider bracket 1.375 to 1.380; the [capacity companion note](notes/capacity-threshold-pass.md) supplies the improved certificates and proves uniqueness of the threshold.
+**Sharpness.** Every coefficient strictly above $C_{\mathrm{opt}}$ is achievable with some finite allowance. Whether a single rule achieves $T(L)\le C_{\mathrm{opt}}L+D$ with finite $D$ remains open.
+
+| Certified bounds | Numerical estimate (not certified) |
+| --- | --- |
+| $1.3773 < C_{\mathrm{opt}} < 1.3777$ | $C_{\mathrm{opt}}\approx 1.37752463$ |
+
+In particular, no rule achieves `1.3773 L + D` for any finite `D`, while a rule exists at `1.3777 L + D`.
 
 ### Exact characterization by logarithmic capacity
 
-The central theoretical result for the unrestricted affine problem is an exact geometric characterization of the optimal coefficient, not merely a pair of numerical bounds.
+The optimal coefficient is specified by a **unique root**. For complex $z$ and real $b\ge 0$, define
 
-For a complex variable `z` and a real parameter `b > 0`, define
+$$
+S(z)=|z|+|1-z|,\qquad
+K_b=\{0\}\cup\left\{\frac{1}{z(1-z)}:\min(|z|,|1-z|)S(z)^b\ge1\right\}.
+$$
 
-```text
-S(z) = |z| + |1-z|
-K_b = {0} union {1/[z(1-z)] : min(|z|, |1-z|) S(z)^b >= 1}.
-```
+The [capacity companion note](notes/capacity-threshold-pass.md) proves that the logarithmic capacity of $K_b$ is continuous and strictly increasing from a value below one to infinity. Thus
 
-Write `cap(K_b)` for the logarithmic capacity of this compact set. The theorem states
+$$
+\boxed{C_{\mathrm{opt}}=1+b_*,\qquad \operatorname{cap}(K_{b_*})=1.}
+$$
 
-```text
-C_opt = 1 + inf {b > 0 : cap(K_b) >= 1}.
-```
+Equivalently, let $\Omega_b$ be the image under $s=z(1-z)$ of the domain where $\min(|z|,|1-z|)S(z)^b<1$. Its conformal radius at zero is the reciprocal of $\operatorname{cap}(K_b)$, so the same root is characterized by $r(\Omega_{b_*},0)=1$.
 
-The sets `K_b` are filled Jordan compacta symmetric about the real axis. Their capacity is continuous and strictly increasing, starting below 1 and tending to infinity. Thus there is a unique parameter `b_*` with
+**Series form.** No closed form is known to us. For each $b$, orthonormalize $1,s,s^2,\ldots$ on $\Omega_b$ with respect to ordinary planar area $dA$, obtaining polynomials $P_{n,b}$. The [Bergman kernel formula, Section 2.4.1](https://www.mas.ucy.ac.cy/nickp/lectncm.pdf#page=54) gives the convergent series
 
-```text
-cap(K_(b_*)) = 1,       C_opt = 1 + b_*.
-```
+$$
+\operatorname{cap}(K_b)^2=\pi\sum_{n=0}^{\infty}|P_{n,b}(0)|^2.
+$$
 
-Equivalently, let `Omega_b` be the image under `s = z(1-z)` of the domain where `min(|z|,|1-z|) S(z)^b < 1`. Then `cap(K_b)` is the reciprocal of the conformal radius of `Omega_b` at zero. The critical parameter is exactly where that conformal radius equals 1.
-
-The theorem gives matching necessary and sufficient conditions away from the threshold:
-
-- **Obstruction:** if `cap(K_b) < 1`, no globally fair deterministic extractor admits the affine coefficient `1+b` with any finite additive constant.
-- **Construction:** if `cap(K_b) >= 1`, every coefficient `1+b'` with `b' > b` is achievable with a finite additive constant.
+The polynomials are complete here because $\Omega_b$ is a star-shaped Jordan domain: radial dilations approximate square-integrable holomorphic functions in area norm, and each dilation is uniformly approximable by polynomials on the closure. Setting the right-hand side equal to one gives an implicit equation for $b_*$.
 
 The lower-bound argument combines analytic continuation of signed probability generating functions and parity constraints with Pólya's integer-series rationality theorem, proved directly using Hankel determinants. The polynomial construction is related to Fekete–Szegő; the upper argument then represents an analytic target by real Bernstein packets and rounds them to integer signings while preserving parity, capacity constraints and exact global fairness. The [companion note](notes/capacity-threshold-pass.md#4-conformal-radius-and-the-classical-capacity-theorems) gives precise references and explains the distinction at capacity 1.
 
-In particular, the problem of determining the optimal affine coefficient is reduced to a one-parameter problem in classical potential theory. The characterization concerns the **infimum**: it does not assert that the critical coefficient itself is attained or that the startup allowance can be chosen uniformly as the coefficient approaches the threshold.
-
 ### Certified numerical bounds and remaining questions
 
-The bracket `1.3773 <= C_opt <= 1.3777` is certified using two degree-64 monic rational polynomials and outward-rounded integer interval arithmetic on the full boundary curves. The lower polynomial has maximum modulus strictly below one on `K_(3773/10000)`. The upper polynomial has all 64 roots strictly inside `K_(3777/10000)` and minimum boundary modulus strictly greater than one. These strict inequalities certify the two endpoints. The earlier degree-16 certificates remain available.
+The strict bounds follow from the [degree-64 certificates](notes/capacity-threshold-pass.md#3-certified-numerical-improvement) using two monic rational polynomials and outward-rounded integer interval arithmetic on the full boundary curves. The lower polynomial has maximum modulus strictly below one on `K_(3773/10000)`. The upper polynomial has all 64 roots strictly inside `K_(3777/10000)` and minimum boundary modulus strictly greater than one. These strict inequalities certify the two endpoints. The earlier degree-16 certificates remain available.
 
-An optional floating-point solver gives **`C_opt approximately 1.37752463`**. This estimate is not certified; mesh convergence and reference-shape checks are documented [separately](notes/numerical-capacity.md). It does not replace the rigorous interval.
+The [numerical estimate](notes/numerical-capacity.md) uses a boundary integral equation. Mesh convergence and reference-shape checks support its accuracy but do not certify the quoted digits.
 
 The arithmetic nature of the threshold, affine endpoint attainment, a practical numerical startup allowance, and the optimal second-order stopping-time term remain open. A [regularity and effectivity note](notes/critical-affine-regularity.md) proves that any critical-slope rule with sublinear overhead must have a non-D-finite orientation generating function, and gives a terminating construction of some finite allowance above the threshold. It does not compute a usable allowance. The affine characterization does not resolve the uniform problem in Section 3.
 
