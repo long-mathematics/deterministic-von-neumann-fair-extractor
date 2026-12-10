@@ -54,6 +54,8 @@ jobs:
         run: |
           python3 scripts/capacity_threshold_pass.py > /tmp/capacity_threshold_pass.json
           diff -u scripts/capacity_threshold_pass_verification.json /tmp/capacity_threshold_pass.json
+      - name: Certify the area bound for separately balanced finite groups
+        run: python3 scripts/check_finite_group_gap.py
       - name: Check finite startups and output extensions
         run: |
           python3 scripts/check_uniform_ceiling_pass.py
