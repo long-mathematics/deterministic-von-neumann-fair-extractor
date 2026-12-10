@@ -1,0 +1,8994 @@
+{
+  "bounds": {
+    "J": [
+      "0.7408453366511568082867933262201881097060",
+      "0.7408453366511568082867933262201881097062"
+    ],
+    "b": [
+      "0.3775246297516415785858472570018700196221",
+      "0.3775246297516415785858472570018700196222"
+    ],
+    "beta": [
+      "0.44852830062458345088972473983209719",
+      "0.44852830062458345088972473983209720"
+    ],
+    "area": [
+      "0.4449252795145648371458090516940147695621",
+      "0.4449252795145648371458090516940147695622"
+    ]
+  },
+  "reference_controls": {
+    "dyadic": {
+      "rounded_offset": "0.5979874356654401497450265020",
+      "factors": [
+        "L5",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "relation": [
+        1,
+        0,
+        0,
+        0,
+        -2
+      ]
+    },
+    "grouped": {
+      "rounded_offset": "0.5505201989559363633060895396",
+      "factors": [
+        "LS4",
+        "Lu4",
+        "LS4",
+        "L2",
+        "Lphi"
+      ],
+      "relation": [
+        1,
+        -1,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "unit_circle_turn": "[0.1697834096572822118332094875143826277256 +/- 7.62e-41]",
+  "unit_circle_farey": {
+    "neighbors": [
+      "16552103458895693844/97489522046394799169",
+      "12222021074346130997/71985956101464793593"
+    ],
+    "smallest_denominator": 169475478147859592762
+  },
+  "corner_turn": "[0.33968989890087802472951324055592564189494 +/- 8.97e-42]",
+  "corner_farey": {
+    "neighbors": [
+      "84251643905183268109/248025167006122877323",
+      "30053203986016347673/88472468811284593242"
+    ],
+    "smallest_denominator": 336497635817407470565
+  },
+  "critical_cross_ratio": "[0.5270377458165980094374039512990363221834 +/- 4.46e-41]",
+  "unit_sum": "[2.0765863645702536773485767000167742075024 +/- 3.80e-41]",
+  "source_angles_and_biases": {
+    "punit": {
+      "value": "[0.3654622818510211711838454273591861435600 +/- 5.97e-41]",
+      "neighbors": [
+        "62508724252696052743/171040152040032996550",
+        "16050945277855156668/43919567284916812193"
+      ],
+      "smallest_denominator": 214959719324949808743
+    },
+    "invH_b": {
+      "value": "[0.0731375127487967586307148012417401371101 +/- 4.16e-41]",
+      "neighbors": [
+        "7719369393969287162/105545965453908390315",
+        "11630863342507016363/159027329551870283212"
+      ],
+      "smallest_denominator": 264573295005778673527
+    },
+    "invH_rate": {
+      "value": "[0.2020149988394832332373924439872005774667 +/- 3.02e-41]",
+      "neighbors": [
+        "3788141205245756477/18751781932071944241",
+        "114828211506638374442/568414286891036234173"
+      ],
+      "smallest_denominator": 587166068823108178414
+    },
+    "invH_1-b": {
+      "value": "[0.1551074089921376009581879933331991693074 +/- 5.22e-41]",
+      "neighbors": [
+        "57537690973210379003/370953852862869795087",
+        "1443014165806102139/9303321970127478364"
+      ],
+      "smallest_denominator": 380257174832997273451
+    },
+    "invH_1-rate": {
+      "value": "[0.0471258927613151396840898872741521283182 +/- 1.97e-41]",
+      "neighbors": [
+        "16471857837046369973/349528823156170394573",
+        "6540127328234189846/138779913652964712009"
+      ],
+      "smallest_denominator": 488308736809135106582
+    }
+  },
+  "rows": [
+    {
+      "model": "log-ratio/L2",
+      "basis": [
+        "b*L2",
+        "L2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 44432363364309626459,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L3",
+      "basis": [
+        "b*L3",
+        "L3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 43532844995172681622,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L5",
+      "basis": [
+        "b*L5",
+        "L5"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 34656369183786019235,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/Lphi",
+      "basis": [
+        "b*Lphi",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 40832911287188111409,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/LS4",
+      "basis": [
+        "b*LS4",
+        "LS4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 37826755013116390394,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/Lu4",
+      "basis": [
+        "b*Lu4",
+        "Lu4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 40599701218195000377,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,L3",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3668180705,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,L5",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "L2",
+        "L5"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3395762636,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,Lphi",
+      "basis": [
+        "b*L2",
+        "b*Lphi",
+        "L2",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3375466108,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,LS4",
+      "basis": [
+        "b*L2",
+        "b*LS4",
+        "L2",
+        "LS4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1856794083,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,Lu4",
+      "basis": [
+        "b*L2",
+        "b*Lu4",
+        "L2",
+        "Lu4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2102308275,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L3,L5",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "L3",
+        "L5"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2635155003,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L3,Lphi",
+      "basis": [
+        "b*L3",
+        "b*Lphi",
+        "L3",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2256865773,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L3,LS4",
+      "basis": [
+        "b*L3",
+        "b*LS4",
+        "L3",
+        "LS4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3421799483,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L3,Lu4",
+      "basis": [
+        "b*L3",
+        "b*Lu4",
+        "L3",
+        "Lu4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2803097108,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L5,Lphi",
+      "basis": [
+        "b*L5",
+        "b*Lphi",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2097537962,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L5,LS4",
+      "basis": [
+        "b*L5",
+        "b*LS4",
+        "L5",
+        "LS4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2151663549,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L5,Lu4",
+      "basis": [
+        "b*L5",
+        "b*Lu4",
+        "L5",
+        "Lu4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3323818255,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/Lphi,LS4",
+      "basis": [
+        "b*Lphi",
+        "b*LS4",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2054373592,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/Lphi,Lu4",
+      "basis": [
+        "b*Lphi",
+        "b*Lu4",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1852115719,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/LS4,Lu4",
+      "basis": [
+        "b*LS4",
+        "b*Lu4",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3223708950,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,L3,L5",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "L2",
+        "L3",
+        "L5"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1075710,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4341,
+            -8789,
+            -6186,
+            -4123,
+            -6329,
+            11402
+          ],
+          "residual": "[-5.52187521320e-24 +/- 3.59e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,Lphi",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lphi",
+        "L2",
+        "L3",
+        "Lphi"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1450962,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5934,
+            -40691,
+            29629,
+            35200,
+            -1054,
+            -21184
+          ],
+          "residual": "[1.233954803783e-23 +/- 6.63e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,LS4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*LS4",
+        "L2",
+        "L3",
+        "LS4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 989739,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            10066,
+            -14460,
+            -22720,
+            1374,
+            16241,
+            -11121
+          ],
+          "residual": "[-2.130601396520e-23 +/- 3.39e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1394100,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            7083,
+            -653,
+            -11673,
+            -20249,
+            10968,
+            5342
+          ],
+          "residual": "[-7.25401534792e-25 +/- 7.59e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,Lphi",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*Lphi",
+        "L2",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1249393,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            25164,
+            9256,
+            -19207,
+            -20414,
+            2382,
+            3318
+          ],
+          "residual": "[-1.917945162931e-23 +/- 5.87e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,LS4",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*LS4",
+        "L2",
+        "L5",
+        "LS4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1174677,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            7555,
+            12162,
+            -1540,
+            -13552,
+            -4360,
+            9573
+          ],
+          "residual": "[-6.49487983607e-24 +/- 1.64e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*Lu4",
+        "L2",
+        "L5",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1172478,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -16259,
+            -7957,
+            -25820,
+            9662,
+            4085,
+            50
+          ],
+          "residual": "[6.15827605099e-24 +/- 6.53e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,Lphi,LS4",
+      "basis": [
+        "b*L2",
+        "b*Lphi",
+        "b*LS4",
+        "L2",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1033941,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -37093,
+            -14558,
+            20987,
+            33577,
+            -23338,
+            -7530
+          ],
+          "residual": "[-5.16855571314e-24 +/- 2.85e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,Lphi,Lu4",
+      "basis": [
+        "b*L2",
+        "b*Lphi",
+        "b*Lu4",
+        "L2",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1065325,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            6323,
+            9182,
+            -20920,
+            -3782,
+            10925,
+            -5918
+          ],
+          "residual": "[-8.38875283647e-24 +/- 3.61e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 751944,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -26290,
+            40467,
+            63403,
+            5818,
+            -2289,
+            -40928
+          ],
+          "residual": "[6.98011676257e-24 +/- 5.50e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,Lphi",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 910023,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            14158,
+            36512,
+            3193,
+            -17388,
+            -5706,
+            -729
+          ],
+          "residual": "[-5.69769501999e-24 +/- 4.16e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,LS4",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*LS4",
+        "L3",
+        "L5",
+        "LS4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 999569,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -8534,
+            -7411,
+            20027,
+            -13048,
+            10481,
+            -529
+          ],
+          "residual": "[2.179602644875e-23 +/- 4.48e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,Lu4",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*Lu4",
+        "L3",
+        "L5",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1143590,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4057,
+            2761,
+            -311,
+            -19173,
+            11471,
+            6162
+          ],
+          "residual": "[1.4351373091529e-23 +/- 7.37e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,Lphi,LS4",
+      "basis": [
+        "b*L3",
+        "b*Lphi",
+        "b*LS4",
+        "L3",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1072880,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            5934,
+            -16830,
+            12818,
+            -15158,
+            -5219,
+            20385
+          ],
+          "residual": "[1.166296807811e-23 +/- 5.17e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,Lphi,Lu4",
+      "basis": [
+        "b*L3",
+        "b*Lphi",
+        "b*Lu4",
+        "L3",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 993843,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            9151,
+            -15087,
+            11321,
+            -3243,
+            -4069,
+            6082
+          ],
+          "residual": "[-9.21922102459e-24 +/- 3.69e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,LS4,Lu4",
+      "basis": [
+        "b*L3",
+        "b*LS4",
+        "b*Lu4",
+        "L3",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1101445,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            6378,
+            8861,
+            -17238,
+            3295,
+            16917,
+            -44825
+          ],
+          "residual": "[-3.3663822608e-25 +/- 2.06e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L5,Lphi,LS4",
+      "basis": [
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "L5",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1130073,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            9790,
+            7818,
+            -17089,
+            -6237,
+            1522,
+            8924
+          ],
+          "residual": "[4.49986279291e-24 +/- 5.49e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L5,Lphi,Lu4",
+      "basis": [
+        "b*L5",
+        "b*Lphi",
+        "b*Lu4",
+        "L5",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1122241,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4231,
+            20004,
+            18157,
+            -10850,
+            30753,
+            -3144
+          ],
+          "residual": "[-1.162236840628e-23 +/- 1.55e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L5,LS4,Lu4",
+      "basis": [
+        "b*L5",
+        "b*LS4",
+        "b*Lu4",
+        "L5",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1254136,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -96,
+            14442,
+            -8027,
+            -10186,
+            15959,
+            2285
+          ],
+          "residual": "[2.0424016988205e-23 +/- 9.46e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/Lphi,LS4,Lu4",
+      "basis": [
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1114550,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -3435,
+            3351,
+            15847,
+            4906,
+            -8376,
+            2907
+          ],
+          "residual": "[8.593074279569e-24 +/- 6.92e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,Lphi",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 23944,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            680,
+            -334,
+            1318,
+            152,
+            502,
+            -814,
+            43,
+            -812
+          ],
+          "residual": "[-3.808672763556e-24 +/- 2.67e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,LS4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*LS4",
+        "L2",
+        "L3",
+        "L5",
+        "LS4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 21847,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -336,
+            -1169,
+            2517,
+            -1927,
+            598,
+            -1550,
+            -55,
+            1264
+          ],
+          "residual": "[-7.04997256945e-25 +/- 5.63e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "L5",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 21460,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -559,
+            13,
+            1307,
+            912,
+            -977,
+            -828,
+            360,
+            477
+          ],
+          "residual": "[-2.425647025940e-24 +/- 5.31e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,Lphi,LS4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lphi",
+        "b*LS4",
+        "L2",
+        "L3",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22893,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1729,
+            992,
+            1097,
+            -110,
+            -1347,
+            -916,
+            -1179,
+            1885
+          ],
+          "residual": "[8.5351752477e-26 +/- 4.63e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,Lphi,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lphi",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 19814,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            58,
+            -578,
+            1018,
+            296,
+            -700,
+            567,
+            -45,
+            -289
+          ],
+          "residual": "[2.427294874715e-24 +/- 5.26e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 19003,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -627,
+            76,
+            1576,
+            -126,
+            -144,
+            752,
+            -1106,
+            -401
+          ],
+          "residual": "[6.28743963047e-25 +/- 9.69e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,Lphi,LS4",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "L2",
+        "L5",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 20922,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -206,
+            -1335,
+            343,
+            -439,
+            1451,
+            529,
+            -435,
+            -913
+          ],
+          "residual": "[-1.986262003414e-24 +/- 4.56e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,Lphi,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*Lphi",
+        "b*Lu4",
+        "L2",
+        "L5",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22481,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2044,
+            2724,
+            -148,
+            1678,
+            347,
+            -2513,
+            1030,
+            2022
+          ],
+          "residual": "[-1.346748483812e-24 +/- 5.90e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "L5",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22581,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -352,
+            -1326,
+            -112,
+            -1034,
+            686,
+            -32,
+            -173,
+            1880
+          ],
+          "residual": "[1.980294822422e-24 +/- 2.14e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 18433,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -500,
+            815,
+            64,
+            726,
+            467,
+            -304,
+            -429,
+            10
+          ],
+          "residual": "[-2.3209429145074e-24 +/- 8.58e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,Lphi,LS4",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 18298,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            854,
+            -616,
+            -959,
+            -385,
+            524,
+            -793,
+            1297,
+            491
+          ],
+          "residual": "[7.11367323378e-25 +/- 1.64e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,Lphi,Lu4",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "b*Lu4",
+        "L3",
+        "L5",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22151,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            54,
+            -2847,
+            -2938,
+            648,
+            1801,
+            104,
+            27,
+            -54
+          ],
+          "residual": "[2.936892463065e-24 +/- 6.33e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,LS4,Lu4",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*LS4",
+        "b*Lu4",
+        "L3",
+        "L5",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 20639,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            334,
+            195,
+            534,
+            -889,
+            -135,
+            -442,
+            622,
+            237
+          ],
+          "residual": "[-4.39161356102e-26 +/- 8.92e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L3",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L3",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 20382,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1404,
+            -35,
+            1019,
+            -907,
+            -385,
+            1287,
+            -1040,
+            -258
+          ],
+          "residual": "[-1.403034339802e-24 +/- 1.60e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L5,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 24176,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -1546,
+            400,
+            -810,
+            355,
+            170,
+            956,
+            676,
+            -498
+          ],
+          "residual": "[1.980695050443e-24 +/- 5.32e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,Lphi,LS4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1723,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            84,
+            182,
+            320,
+            457,
+            -979,
+            63,
+            427,
+            -121,
+            -179,
+            -405
+          ],
+          "residual": "[1.375723592818e-25 +/- 9.14e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,Lphi,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "Lu4"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1723,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            190,
+            -111,
+            -341,
+            98,
+            -263,
+            139,
+            -111,
+            115,
+            -267,
+            458
+          ],
+          "residual": "[3.154665959827e-25 +/- 9.34e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "L5",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1862,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2,
+            157,
+            184,
+            229,
+            -91,
+            -20,
+            149,
+            -249,
+            18,
+            15
+          ],
+          "residual": "[-2.947127965121e-25 +/- 4.05e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1893,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -94,
+            110,
+            -164,
+            -104,
+            -95,
+            327,
+            -254,
+            21,
+            46,
+            142
+          ],
+          "residual": "[6.49774702961e-26 +/- 3.80e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 2031,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -143,
+            147,
+            -247,
+            279,
+            -152,
+            125,
+            77,
+            -22,
+            -251,
+            -158
+          ],
+          "residual": "[-2.291808941097e-25 +/- 6.23e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1773,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            179,
+            269,
+            126,
+            -19,
+            230,
+            60,
+            -163,
+            -542,
+            255,
+            -81
+          ],
+          "residual": "[-1.645015093166e-25 +/- 6.75e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*L5",
+        "b*Lphi",
+        "b*LS4",
+        "b*Lu4",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 100,
+      "certified_height": 371,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "log-ratio/L2,L3,Lsilver",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lsilver",
+        "L2",
+        "L3",
+        "Lsilver"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1026758,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4860,
+            12288,
+            -9767,
+            -8436,
+            7044,
+            -2798
+          ],
+          "residual": "[-1.408767944289e-23 +/- 4.08e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-ratio/L2,L5,Lsilver,Lphi",
+      "basis": [
+        "b*L2",
+        "b*L5",
+        "b*Lsilver",
+        "b*Lphi",
+        "L2",
+        "L5",
+        "Lsilver",
+        "Lphi"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 18235,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -705,
+            -502,
+            333,
+            493,
+            656,
+            -389,
+            588,
+            -120
+          ],
+          "residual": "[2.329058849081e-24 +/- 2.02e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "reference-ratio/1,K0/pi,tau0",
+      "basis": [
+        "b*1",
+        "b*K0/pi",
+        "b*tau0",
+        "1",
+        "K0/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1179418,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -13768,
+            -9032,
+            22235,
+            1027,
+            -8487,
+            5477
+          ],
+          "residual": "[-5.9506707153e-25 +/- 5.18e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "reference-ratio/1,Klem/pi,K0/pi,tau0",
+      "basis": [
+        "b*1",
+        "b*Klem/pi",
+        "b*K0/pi",
+        "b*tau0",
+        "1",
+        "Klem/pi",
+        "K0/pi",
+        "tau0"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 21852,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            5994,
+            3542,
+            4617,
+            -4882,
+            5464,
+            -3397,
+            -3425,
+            -4505
+          ],
+          "residual": "[3.45350767306e-25 +/- 9.27e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "reference-ratio/1,Cl3,Catalan,pi",
+      "basis": [
+        "b*1",
+        "b*Cl3",
+        "b*Catalan",
+        "b*pi",
+        "1",
+        "Cl3",
+        "Catalan",
+        "pi"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 23530,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1513,
+            -194,
+            -706,
+            1256,
+            -553,
+            19,
+            -198,
+            -327
+          ],
+          "residual": "[-5.240208505348e-24 +/- 7.60e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "reference-ratio/L2,L3,Lpi,LGthird,LGquarter",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lpi",
+        "b*LGthird",
+        "b*LGquarter",
+        "L2",
+        "L3",
+        "Lpi",
+        "LGthird",
+        "LGquarter"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 2052,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -86,
+            -259,
+            -295,
+            -388,
+            168,
+            -14,
+            144,
+            71,
+            123,
+            -24
+          ],
+          "residual": "[8.1212440520e-26 +/- 2.98e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "reference-ratio/1,pi,Klem/pi",
+      "basis": [
+        "b*1",
+        "b*pi",
+        "b*Klem/pi",
+        "1",
+        "pi",
+        "Klem/pi"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1054334,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -16964,
+            -6299,
+            -8739,
+            -9512,
+            3985,
+            21714
+          ],
+          "residual": "[-1.00380759704e-24 +/- 6.55e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "reference-ratio/1,pi,L2,L3",
+      "basis": [
+        "b*1",
+        "b*pi",
+        "b*L2",
+        "b*L3",
+        "1",
+        "pi",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22540,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1199,
+            272,
+            293,
+            -311,
+            134,
+            77,
+            155,
+            -1098
+          ],
+          "residual": "[5.662318920682e-24 +/- 2.60e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/LB:L2,L3,L5,Lphi",
+      "basis": [
+        "LB",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 36351892,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            245772,
+            218558,
+            211033,
+            -197325,
+            360875
+          ],
+          "residual": "[1.788519311463e-22 +/- 8.09e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/LB:L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "LB",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 153593,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -7902,
+            -1464,
+            -3371,
+            -2617,
+            -494,
+            195,
+            3055
+          ],
+          "residual": "[-1.93007253744e-24 +/- 5.49e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/LB:Lpi,LGthird,LGquarter,L2,L3",
+      "basis": [
+        "LB",
+        "Lpi",
+        "LGthird",
+        "LGquarter",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1434249,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4867,
+            23038,
+            25231,
+            -10844,
+            -4597,
+            -35338
+          ],
+          "residual": "[1.2683352594823e-23 +/- 7.17e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/LC:L2,L3,L5,Lphi",
+      "basis": [
+        "LC",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 35645974,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -158561,
+            -47346,
+            -98366,
+            184541,
+            -218902
+          ],
+          "residual": "[-7.99282129993e-24 +/- 6.62e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/LC:L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "LC",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 135399,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5805,
+            -252,
+            5065,
+            -853,
+            -322,
+            -1124,
+            -2602
+          ],
+          "residual": "[6.74615380438e-25 +/- 6.69e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/LC:Lpi,LGthird,LGquarter,L2,L3",
+      "basis": [
+        "LC",
+        "Lpi",
+        "LGthird",
+        "LGquarter",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1259661,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            9298,
+            24167,
+            -24079,
+            -15373,
+            14812,
+            2384
+          ],
+          "residual": "[-6.289477074137e-24 +/- 8.13e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logV:L2,L3,L5,Lphi",
+      "basis": [
+        "logV",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 49714032,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            68712,
+            -234672,
+            80086,
+            83825,
+            -229508
+          ],
+          "residual": "[7.307325731586e-24 +/- 8.14e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logV:L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "logV",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 171318,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -6176,
+            6290,
+            4323,
+            -3104,
+            -5169,
+            -674,
+            7918
+          ],
+          "residual": "[2.3999779766e-26 +/- 3.13e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logV:Lpi,LGthird,LGquarter,L2,L3",
+      "basis": [
+        "logV",
+        "Lpi",
+        "LGthird",
+        "LGquarter",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 2062155,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -9533,
+            16460,
+            891,
+            -12685,
+            25541,
+            -12852
+          ],
+          "residual": "[8.50354221162e-25 +/- 2.55e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logU:L2,L3,L5,Lphi",
+      "basis": [
+        "logU",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 34919055,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            395281,
+            311474,
+            -533415,
+            1944,
+            33191
+          ],
+          "residual": "[-2.2919133927e-24 +/- 2.02e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logU:L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "logU",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 176910,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            9207,
+            1226,
+            -948,
+            -2591,
+            411,
+            -154,
+            -9023
+          ],
+          "residual": "[-2.34247856189e-25 +/- 6.08e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logU:Lpi,LGthird,LGquarter,L2,L3",
+      "basis": [
+        "logU",
+        "Lpi",
+        "LGthird",
+        "LGquarter",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1375632,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            34999,
+            4646,
+            -50054,
+            -3526,
+            8219,
+            10714
+          ],
+          "residual": "[-1.35642536322e-24 +/- 1.47e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logA:L2,L3,L5,Lphi",
+      "basis": [
+        "logA",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 29131923,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            243789,
+            39633,
+            -234472,
+            58491,
+            27668
+          ],
+          "residual": "[3.249051573804e-23 +/- 8.64e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logA:L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "logA",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 130380,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2992,
+            4443,
+            -2615,
+            5648,
+            -8708,
+            -5360,
+            -5595
+          ],
+          "residual": "[-1.94997602298e-25 +/- 3.01e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logA:Lpi,LGthird,LGquarter,L2,L3",
+      "basis": [
+        "logA",
+        "Lpi",
+        "LGthird",
+        "LGquarter",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1197360,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            56259,
+            28581,
+            9616,
+            -15746,
+            -33620,
+            -24501
+          ],
+          "residual": "[-1.41928448151e-24 +/- 5.09e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logNegPos:L2,L3,L5,Lphi",
+      "basis": [
+        "logNegPos",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26637638,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            56424,
+            27567,
+            168792,
+            -62728,
+            -283763
+          ],
+          "residual": "[4.295041882783e-23 +/- 7.86e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logNegPos:L2,L3,L5,Lphi,LS4,Lu4",
+      "basis": [
+        "logNegPos",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi",
+        "LS4",
+        "Lu4"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 161860,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5122,
+            4923,
+            3481,
+            -4869,
+            6772,
+            4656,
+            -7685
+          ],
+          "residual": "[7.8683733732e-26 +/- 6.58e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "log-linear/logNegPos:Lpi,LGthird,LGquarter,L2,L3",
+      "basis": [
+        "logNegPos",
+        "Lpi",
+        "LGthird",
+        "LGquarter",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1656062,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            10891,
+            -4202,
+            3807,
+            -14153,
+            17345,
+            822
+          ],
+          "residual": "[-1.455431118433e-23 +/- 1.80e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/A:1",
+      "basis": [
+        "A^0",
+        "A^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 66165636847695307305,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/A:2",
+      "basis": [
+        "A^0",
+        "A^1",
+        "A^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 10207392308196,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/A:3",
+      "basis": [
+        "A^0",
+        "A^1",
+        "A^2",
+        "A^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2470923158,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/A:4",
+      "basis": [
+        "A^0",
+        "A^1",
+        "A^2",
+        "A^3",
+        "A^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 29055434,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -33008,
+            -115100,
+            14829,
+            -141610,
+            110046
+          ],
+          "residual": "[-4.50610946191e-22 +/- 2.25e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/A:6",
+      "basis": [
+        "A^0",
+        "A^1",
+        "A^2",
+        "A^3",
+        "A^4",
+        "A^5",
+        "A^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 128676,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -2729,
+            3849,
+            1528,
+            1767,
+            -4243,
+            -2857,
+            2506
+          ],
+          "residual": "[-5.96414037066e-23 +/- 2.64e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/A:8",
+      "basis": [
+        "A^0",
+        "A^1",
+        "A^2",
+        "A^3",
+        "A^4",
+        "A^5",
+        "A^6",
+        "A^7",
+        "A^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5809,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            341,
+            235,
+            -115,
+            -177,
+            -391,
+            344,
+            -413,
+            321,
+            -60
+          ],
+          "residual": "[1.913154995021e-23 +/- 6.23e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/U:1",
+      "basis": [
+        "U^0",
+        "U^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 82853830588586834923,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/U:2",
+      "basis": [
+        "U^0",
+        "U^1",
+        "U^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 9071737263281,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/U:3",
+      "basis": [
+        "U^0",
+        "U^1",
+        "U^2",
+        "U^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3422703888,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/U:4",
+      "basis": [
+        "U^0",
+        "U^1",
+        "U^2",
+        "U^3",
+        "U^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 27665595,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            122221,
+            -27009,
+            -98343,
+            1347,
+            14474
+          ],
+          "residual": "[-1.4894027195744e-21 +/- 8.22e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/U:6",
+      "basis": [
+        "U^0",
+        "U^1",
+        "U^2",
+        "U^3",
+        "U^4",
+        "U^5",
+        "U^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 103505,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2561,
+            3177,
+            972,
+            3987,
+            -1851,
+            1227,
+            -547
+          ],
+          "residual": "[1.805763402108e-22 +/- 8.51e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/U:8",
+      "basis": [
+        "U^0",
+        "U^1",
+        "U^2",
+        "U^3",
+        "U^4",
+        "U^5",
+        "U^6",
+        "U^7",
+        "U^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4899,
+      "scale_exponent": 36,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -40,
+            -545,
+            -483,
+            815,
+            -36,
+            -4,
+            -333,
+            -441,
+            233
+          ],
+          "residual": "[6.5179063162e-23 +/- 3.36e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/V:1",
+      "basis": [
+        "V^0",
+        "V^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 147787456783208449292,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/V:2",
+      "basis": [
+        "V^0",
+        "V^1",
+        "V^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 14113061502056,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/V:3",
+      "basis": [
+        "V^0",
+        "V^1",
+        "V^2",
+        "V^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3169526027,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/V:4",
+      "basis": [
+        "V^0",
+        "V^1",
+        "V^2",
+        "V^3",
+        "V^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26462799,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            66643,
+            -157537,
+            90783,
+            49984,
+            -31114
+          ],
+          "residual": "[1.722490695265e-21 +/- 1.97e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/V:6",
+      "basis": [
+        "V^0",
+        "V^1",
+        "V^2",
+        "V^3",
+        "V^4",
+        "V^5",
+        "V^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 124890,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -1602,
+            4125,
+            3185,
+            -3967,
+            2226,
+            -1826,
+            548
+          ],
+          "residual": "[3.12395853421e-23 +/- 4.60e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/V:8",
+      "basis": [
+        "V^0",
+        "V^1",
+        "V^2",
+        "V^3",
+        "V^4",
+        "V^5",
+        "V^6",
+        "V^7",
+        "V^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5714,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -7,
+            -159,
+            132,
+            438,
+            250,
+            39,
+            659,
+            -74,
+            -147
+          ],
+          "residual": "[8.73199050454e-23 +/- 2.63e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/splus:1",
+      "basis": [
+        "splus^0",
+        "splus^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 45777859365583771333,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/splus:2",
+      "basis": [
+        "splus^0",
+        "splus^1",
+        "splus^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 7532803931713,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/splus:3",
+      "basis": [
+        "splus^0",
+        "splus^1",
+        "splus^2",
+        "splus^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2545644609,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/splus:4",
+      "basis": [
+        "splus^0",
+        "splus^1",
+        "splus^2",
+        "splus^3",
+        "splus^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26236066,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -38412,
+            92096,
+            -255327,
+            157132,
+            203803
+          ],
+          "residual": "[-9.74018878583e-23 +/- 6.39e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/splus:6",
+      "basis": [
+        "splus^0",
+        "splus^1",
+        "splus^2",
+        "splus^3",
+        "splus^4",
+        "splus^5",
+        "splus^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 103557,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -1467,
+            -2660,
+            3087,
+            4771,
+            -1251,
+            1272,
+            3904
+          ],
+          "residual": "[-2.61575567238e-24 +/- 4.94e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/splus:8",
+      "basis": [
+        "splus^0",
+        "splus^1",
+        "splus^2",
+        "splus^3",
+        "splus^4",
+        "splus^5",
+        "splus^6",
+        "splus^7",
+        "splus^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5154,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -314,
+            867,
+            -450,
+            -445,
+            261,
+            -161,
+            537,
+            -444,
+            355
+          ],
+          "residual": "[3.5886466108e-26 +/- 1.63e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/sminus:1",
+      "basis": [
+        "sminus^0",
+        "sminus^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 52855171007396765520,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/sminus:2",
+      "basis": [
+        "sminus^0",
+        "sminus^1",
+        "sminus^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3204893432456,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/sminus:3",
+      "basis": [
+        "sminus^0",
+        "sminus^1",
+        "sminus^2",
+        "sminus^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1609031542,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/sminus:4",
+      "basis": [
+        "sminus^0",
+        "sminus^1",
+        "sminus^2",
+        "sminus^3",
+        "sminus^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 21957310,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            387675,
+            -79626,
+            -82791,
+            -19241,
+            -175059
+          ],
+          "residual": "[1.161728467935e-21 +/- 1.59e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/sminus:6",
+      "basis": [
+        "sminus^0",
+        "sminus^1",
+        "sminus^2",
+        "sminus^3",
+        "sminus^4",
+        "sminus^5",
+        "sminus^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 85219,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1206,
+            -420,
+            -1117,
+            -2676,
+            2922,
+            5256,
+            881
+          ],
+          "residual": "[-1.859918726608e-23 +/- 7.74e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/sminus:8",
+      "basis": [
+        "sminus^0",
+        "sminus^1",
+        "sminus^2",
+        "sminus^3",
+        "sminus^4",
+        "sminus^5",
+        "sminus^6",
+        "sminus^7",
+        "sminus^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5419,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -99,
+            -493,
+            -309,
+            -539,
+            -346,
+            -158,
+            -501,
+            -573,
+            -269
+          ],
+          "residual": "[-8.51056506730e-24 +/- 2.57e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/cornerTurn:1",
+      "basis": [
+        "cornerTurn^0",
+        "cornerTurn^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 189324906814951831526,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/cornerTurn:2",
+      "basis": [
+        "cornerTurn^0",
+        "cornerTurn^1",
+        "cornerTurn^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 19226219226266,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/cornerTurn:3",
+      "basis": [
+        "cornerTurn^0",
+        "cornerTurn^1",
+        "cornerTurn^2",
+        "cornerTurn^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 5132582443,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/cornerTurn:4",
+      "basis": [
+        "cornerTurn^0",
+        "cornerTurn^1",
+        "cornerTurn^2",
+        "cornerTurn^3",
+        "cornerTurn^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 30732881,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            83958,
+            -164115,
+            -148636,
+            -330374,
+            142003
+          ],
+          "residual": "[-2.854170117183e-23 +/- 5.30e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/cornerTurn:6",
+      "basis": [
+        "cornerTurn^0",
+        "cornerTurn^1",
+        "cornerTurn^2",
+        "cornerTurn^3",
+        "cornerTurn^4",
+        "cornerTurn^5",
+        "cornerTurn^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 139872,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2595,
+            -5469,
+            -7016,
+            1395,
+            1657,
+            -957,
+            -51
+          ],
+          "residual": "[-1.5361056941e-26 +/- 5.18e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/cornerTurn:8",
+      "basis": [
+        "cornerTurn^0",
+        "cornerTurn^1",
+        "cornerTurn^2",
+        "cornerTurn^3",
+        "cornerTurn^4",
+        "cornerTurn^5",
+        "cornerTurn^6",
+        "cornerTurn^7",
+        "cornerTurn^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 7108,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            126,
+            -272,
+            -237,
+            28,
+            -254,
+            -696,
+            -516,
+            98,
+            -469
+          ],
+          "residual": "[2.608357499703e-26 +/- 7.27e-39]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/angleExponent:1",
+      "basis": [
+        "angleExponent^0",
+        "angleExponent^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 110846098478168691797,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/angleExponent:2",
+      "basis": [
+        "angleExponent^0",
+        "angleExponent^1",
+        "angleExponent^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 12768071593200,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/angleExponent:3",
+      "basis": [
+        "angleExponent^0",
+        "angleExponent^1",
+        "angleExponent^2",
+        "angleExponent^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4377969107,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/angleExponent:4",
+      "basis": [
+        "angleExponent^0",
+        "angleExponent^1",
+        "angleExponent^2",
+        "angleExponent^3",
+        "angleExponent^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 39805741,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            42689,
+            -239637,
+            388665,
+            -275661,
+            108286
+          ],
+          "residual": "[-3.1967180319e-24 +/- 5.52e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/angleExponent:6",
+      "basis": [
+        "angleExponent^0",
+        "angleExponent^1",
+        "angleExponent^2",
+        "angleExponent^3",
+        "angleExponent^4",
+        "angleExponent^5",
+        "angleExponent^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 140838,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            4378,
+            -1530,
+            -1316,
+            -843,
+            -3790,
+            -2059,
+            -1805
+          ],
+          "residual": "[1.315152992520e-24 +/- 3.91e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/angleExponent:8",
+      "basis": [
+        "angleExponent^0",
+        "angleExponent^1",
+        "angleExponent^2",
+        "angleExponent^3",
+        "angleExponent^4",
+        "angleExponent^5",
+        "angleExponent^6",
+        "angleExponent^7",
+        "angleExponent^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 6683,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -573,
+            627,
+            36,
+            423,
+            290,
+            -292,
+            -580,
+            -363,
+            300
+          ],
+          "residual": "[-2.237616453666e-25 +/- 6.88e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/unitTurn:1",
+      "basis": [
+        "unitTurn^0",
+        "unitTurn^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 81826534832369027792,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/unitTurn:2",
+      "basis": [
+        "unitTurn^0",
+        "unitTurn^1",
+        "unitTurn^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 8139747893024,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/unitTurn:3",
+      "basis": [
+        "unitTurn^0",
+        "unitTurn^1",
+        "unitTurn^2",
+        "unitTurn^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2484437719,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/unitTurn:4",
+      "basis": [
+        "unitTurn^0",
+        "unitTurn^1",
+        "unitTurn^2",
+        "unitTurn^3",
+        "unitTurn^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 21996234,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            24647,
+            -124522,
+            -119997,
+            -5378,
+            -23860
+          ],
+          "residual": "[-8.09822353413e-23 +/- 1.09e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/unitTurn:6",
+      "basis": [
+        "unitTurn^0",
+        "unitTurn^1",
+        "unitTurn^2",
+        "unitTurn^3",
+        "unitTurn^4",
+        "unitTurn^5",
+        "unitTurn^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 135429,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            294,
+            -1411,
+            -1139,
+            -4260,
+            -1505,
+            2971,
+            3281
+          ],
+          "residual": "[1.515803768743e-25 +/- 8.52e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/unitTurn:8",
+      "basis": [
+        "unitTurn^0",
+        "unitTurn^1",
+        "unitTurn^2",
+        "unitTurn^3",
+        "unitTurn^4",
+        "unitTurn^5",
+        "unitTurn^6",
+        "unitTurn^7",
+        "unitTurn^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 6072,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -39,
+            407,
+            -979,
+            -228,
+            -966,
+            317,
+            -275,
+            -167,
+            498
+          ],
+          "residual": "[8.99080093593e-26 +/- 2.60e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/unitTrace:1",
+      "basis": [
+        "unitTrace^0",
+        "unitTrace^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1810214370343364767,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/unitTrace:2",
+      "basis": [
+        "unitTrace^0",
+        "unitTrace^1",
+        "unitTrace^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4172756810501,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/unitTrace:3",
+      "basis": [
+        "unitTrace^0",
+        "unitTrace^1",
+        "unitTrace^2",
+        "unitTrace^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1616797910,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/unitTrace:4",
+      "basis": [
+        "unitTrace^0",
+        "unitTrace^1",
+        "unitTrace^2",
+        "unitTrace^3",
+        "unitTrace^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 9516767,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2488,
+            -49686,
+            23328,
+            -85306,
+            115593
+          ],
+          "residual": "[4.286346790288e-21 +/- 4.50e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/unitTrace:6",
+      "basis": [
+        "unitTrace^0",
+        "unitTrace^1",
+        "unitTrace^2",
+        "unitTrace^3",
+        "unitTrace^4",
+        "unitTrace^5",
+        "unitTrace^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 73423,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2868,
+            -360,
+            -1192,
+            -2042,
+            351,
+            1519,
+            -1417
+          ],
+          "residual": "[6.7999775691e-24 +/- 2.91e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/unitTrace:8",
+      "basis": [
+        "unitTrace^0",
+        "unitTrace^1",
+        "unitTrace^2",
+        "unitTrace^3",
+        "unitTrace^4",
+        "unitTrace^5",
+        "unitTrace^6",
+        "unitTrace^7",
+        "unitTrace^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 3758,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            343,
+            -445,
+            -417,
+            806,
+            -279,
+            19,
+            -156,
+            144,
+            -13
+          ],
+          "residual": "[4.78430786177e-24 +/- 6.13e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/cornerTrace:1",
+      "basis": [
+        "cornerTrace^0",
+        "cornerTrace^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 69909168379670047433,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/cornerTrace:2",
+      "basis": [
+        "cornerTrace^0",
+        "cornerTrace^1",
+        "cornerTrace^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 7302870127531,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/cornerTrace:3",
+      "basis": [
+        "cornerTrace^0",
+        "cornerTrace^1",
+        "cornerTrace^2",
+        "cornerTrace^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2898910882,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/cornerTrace:4",
+      "basis": [
+        "cornerTrace^0",
+        "cornerTrace^1",
+        "cornerTrace^2",
+        "cornerTrace^3",
+        "cornerTrace^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 17814917,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -26845,
+            -6580,
+            73362,
+            37491,
+            -13972
+          ],
+          "residual": "[-2.1008927886025e-21 +/- 3.79e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/cornerTrace:6",
+      "basis": [
+        "cornerTrace^0",
+        "cornerTrace^1",
+        "cornerTrace^2",
+        "cornerTrace^3",
+        "cornerTrace^4",
+        "cornerTrace^5",
+        "cornerTrace^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 75713,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            312,
+            -4003,
+            -389,
+            4185,
+            -56,
+            -129,
+            573
+          ],
+          "residual": "[-3.378189742218e-23 +/- 5.14e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/cornerTrace:8",
+      "basis": [
+        "cornerTrace^0",
+        "cornerTrace^1",
+        "cornerTrace^2",
+        "cornerTrace^3",
+        "cornerTrace^4",
+        "cornerTrace^5",
+        "cornerTrace^6",
+        "cornerTrace^7",
+        "cornerTrace^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 3409,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -268,
+            207,
+            258,
+            -293,
+            -85,
+            83,
+            -242,
+            -367,
+            -94
+          ],
+          "residual": "[3.90812009843e-24 +/- 5.75e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/m:1",
+      "basis": [
+        "m^0",
+        "m^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 89945950774925638932,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/m:2",
+      "basis": [
+        "m^0",
+        "m^1",
+        "m^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 8493020306145,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/m:3",
+      "basis": [
+        "m^0",
+        "m^1",
+        "m^2",
+        "m^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2842357160,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/m:4",
+      "basis": [
+        "m^0",
+        "m^1",
+        "m^2",
+        "m^3",
+        "m^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 18643609,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            46890,
+            -14327,
+            -133292,
+            -62626,
+            88825
+          ],
+          "residual": "[-5.743134612275e-23 +/- 8.61e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/m:6",
+      "basis": [
+        "m^0",
+        "m^1",
+        "m^2",
+        "m^3",
+        "m^4",
+        "m^5",
+        "m^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 154218,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -3983,
+            1617,
+            6295,
+            7543,
+            3125,
+            654,
+            479
+          ],
+          "residual": "[-4.3509374325e-26 +/- 3.27e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/m:8",
+      "basis": [
+        "m^0",
+        "m^1",
+        "m^2",
+        "m^3",
+        "m^4",
+        "m^5",
+        "m^6",
+        "m^7",
+        "m^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 6619,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -24,
+            69,
+            43,
+            11,
+            -422,
+            151,
+            -233,
+            110,
+            714
+          ],
+          "residual": "[-1.089797089758e-25 +/- 3.68e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/tau:1",
+      "basis": [
+        "tau^0",
+        "tau^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 136369146137306663121,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/tau:2",
+      "basis": [
+        "tau^0",
+        "tau^1",
+        "tau^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 10168018020318,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/tau:3",
+      "basis": [
+        "tau^0",
+        "tau^1",
+        "tau^2",
+        "tau^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3571996478,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/tau:4",
+      "basis": [
+        "tau^0",
+        "tau^1",
+        "tau^2",
+        "tau^3",
+        "tau^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 27559991,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            748677,
+            -35740,
+            -877197,
+            187955,
+            -59016
+          ],
+          "residual": "[2.651507781143e-22 +/- 8.26e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/tau:6",
+      "basis": [
+        "tau^0",
+        "tau^1",
+        "tau^2",
+        "tau^3",
+        "tau^4",
+        "tau^5",
+        "tau^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 115888,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5317,
+            2939,
+            -1923,
+            2098,
+            4972,
+            1674,
+            -4235
+          ],
+          "residual": "[4.940898766541e-24 +/- 8.64e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/tau:8",
+      "basis": [
+        "tau^0",
+        "tau^1",
+        "tau^2",
+        "tau^3",
+        "tau^4",
+        "tau^5",
+        "tau^6",
+        "tau^7",
+        "tau^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4568,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            116,
+            730,
+            873,
+            -12,
+            -905,
+            -69,
+            -158,
+            -558,
+            -197
+          ],
+          "residual": "[4.74095506214e-25 +/- 5.51e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/tauSq:1",
+      "basis": [
+        "tauSq^0",
+        "tauSq^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 70175721991257685695,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/tauSq:2",
+      "basis": [
+        "tauSq^0",
+        "tauSq^1",
+        "tauSq^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 9478543603249,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/tauSq:3",
+      "basis": [
+        "tauSq^0",
+        "tauSq^1",
+        "tauSq^2",
+        "tauSq^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2964516449,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/tauSq:4",
+      "basis": [
+        "tauSq^0",
+        "tauSq^1",
+        "tauSq^2",
+        "tauSq^3",
+        "tauSq^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 11884901,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -59560,
+            26162,
+            85104,
+            -119245,
+            73581
+          ],
+          "residual": "[-4.269739898796e-22 +/- 2.93e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/tauSq:6",
+      "basis": [
+        "tauSq^0",
+        "tauSq^1",
+        "tauSq^2",
+        "tauSq^3",
+        "tauSq^4",
+        "tauSq^5",
+        "tauSq^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 120352,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5338,
+            6836,
+            -5549,
+            -3203,
+            -1310,
+            1079,
+            9219
+          ],
+          "residual": "[-5.75088231233e-24 +/- 5.09e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/tauSq:8",
+      "basis": [
+        "tauSq^0",
+        "tauSq^1",
+        "tauSq^2",
+        "tauSq^3",
+        "tauSq^4",
+        "tauSq^5",
+        "tauSq^6",
+        "tauSq^7",
+        "tauSq^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5660,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            491,
+            -814,
+            -470,
+            -144,
+            -540,
+            913,
+            398,
+            -258,
+            669
+          ],
+          "residual": "[1.17071469577e-25 +/- 5.22e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/nome:1",
+      "basis": [
+        "nome^0",
+        "nome^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 168137165546978100100,
+      "scale_exponent": 42,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/nome:2",
+      "basis": [
+        "nome^0",
+        "nome^1",
+        "nome^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 20865641720073,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/nome:3",
+      "basis": [
+        "nome^0",
+        "nome^1",
+        "nome^2",
+        "nome^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 6097736701,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/nome:4",
+      "basis": [
+        "nome^0",
+        "nome^1",
+        "nome^2",
+        "nome^3",
+        "nome^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 37849067,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            9919,
+            -218098,
+            115060,
+            88079,
+            -399242
+          ],
+          "residual": "[1.269740026306e-24 +/- 8.47e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/nome:6",
+      "basis": [
+        "nome^0",
+        "nome^1",
+        "nome^2",
+        "nome^3",
+        "nome^4",
+        "nome^5",
+        "nome^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 184659,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            116,
+            -2324,
+            -3563,
+            1743,
+            4331,
+            -5362,
+            -751
+          ],
+          "residual": "[2.461310384515e-26 +/- 8.63e-39]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/nome:8",
+      "basis": [
+        "nome^0",
+        "nome^1",
+        "nome^2",
+        "nome^3",
+        "nome^4",
+        "nome^5",
+        "nome^6",
+        "nome^7",
+        "nome^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 8062,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -7,
+            158,
+            -189,
+            426,
+            -891,
+            310,
+            813,
+            -79,
+            339
+          ],
+          "residual": "[-2.745986376168e-27 +/- 5.49e-40]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/UAlogRatio:1",
+      "basis": [
+        "UAlogRatio^0",
+        "UAlogRatio^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 44474708354715382325,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/UAlogRatio:2",
+      "basis": [
+        "UAlogRatio^0",
+        "UAlogRatio^1",
+        "UAlogRatio^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4943437597488,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/UAlogRatio:3",
+      "basis": [
+        "UAlogRatio^0",
+        "UAlogRatio^1",
+        "UAlogRatio^2",
+        "UAlogRatio^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2125929756,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/UAlogRatio:4",
+      "basis": [
+        "UAlogRatio^0",
+        "UAlogRatio^1",
+        "UAlogRatio^2",
+        "UAlogRatio^3",
+        "UAlogRatio^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 19134358,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -138829,
+            529108,
+            128282,
+            -35440,
+            -103056
+          ],
+          "residual": "[3.956108496230e-21 +/- 6.52e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/UAlogRatio:6",
+      "basis": [
+        "UAlogRatio^0",
+        "UAlogRatio^1",
+        "UAlogRatio^2",
+        "UAlogRatio^3",
+        "UAlogRatio^4",
+        "UAlogRatio^5",
+        "UAlogRatio^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 28775,
+      "scale_exponent": 36,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            5282,
+            -1714,
+            -4075,
+            -2263,
+            6004,
+            -1833,
+            -132
+          ],
+          "residual": "[2.725174858527e-22 +/- 7.82e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/UAlogRatio:8",
+      "basis": [
+        "UAlogRatio^0",
+        "UAlogRatio^1",
+        "UAlogRatio^2",
+        "UAlogRatio^3",
+        "UAlogRatio^4",
+        "UAlogRatio^5",
+        "UAlogRatio^6",
+        "UAlogRatio^7",
+        "UAlogRatio^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4762,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -388,
+            14,
+            91,
+            209,
+            406,
+            -66,
+            312,
+            -576,
+            185
+          ],
+          "residual": "[-1.062241005145e-22 +/- 4.90e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/expb:1",
+      "basis": [
+        "expb^0",
+        "expb^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 70426169091137030731,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/expb:2",
+      "basis": [
+        "expb^0",
+        "expb^1",
+        "expb^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 6718063284350,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/expb:3",
+      "basis": [
+        "expb^0",
+        "expb^1",
+        "expb^2",
+        "expb^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2384780736,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/expb:4",
+      "basis": [
+        "expb^0",
+        "expb^1",
+        "expb^2",
+        "expb^3",
+        "expb^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 16346149,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            87048,
+            12858,
+            17421,
+            31918,
+            -53440
+          ],
+          "residual": "[2.5203826875727e-21 +/- 7.52e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/expb:6",
+      "basis": [
+        "expb^0",
+        "expb^1",
+        "expb^2",
+        "expb^3",
+        "expb^4",
+        "expb^5",
+        "expb^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 80659,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            624,
+            2090,
+            2441,
+            -94,
+            -2855,
+            -1166,
+            1251
+          ],
+          "residual": "[8.34000998330e-23 +/- 1.55e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/expb:8",
+      "basis": [
+        "expb^0",
+        "expb^1",
+        "expb^2",
+        "expb^3",
+        "expb^4",
+        "expb^5",
+        "expb^6",
+        "expb^7",
+        "expb^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4555,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            616,
+            -135,
+            -428,
+            36,
+            -594,
+            322,
+            212,
+            107,
+            -127
+          ],
+          "residual": "[2.369005897863e-23 +/- 5.89e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow2b:1",
+      "basis": [
+        "pow2b^0",
+        "pow2b^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 53585356931993876228,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow2b:2",
+      "basis": [
+        "pow2b^0",
+        "pow2b^1",
+        "pow2b^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2604803636040,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow2b:3",
+      "basis": [
+        "pow2b^0",
+        "pow2b^1",
+        "pow2b^2",
+        "pow2b^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2231300270,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow2b:4",
+      "basis": [
+        "pow2b^0",
+        "pow2b^1",
+        "pow2b^2",
+        "pow2b^3",
+        "pow2b^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26046863,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -71109,
+            38840,
+            -70278,
+            46985,
+            12725
+          ],
+          "residual": "[-2.070948211185e-22 +/- 3.00e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow2b:6",
+      "basis": [
+        "pow2b^0",
+        "pow2b^1",
+        "pow2b^2",
+        "pow2b^3",
+        "pow2b^4",
+        "pow2b^5",
+        "pow2b^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 108439,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            6005,
+            -2506,
+            2640,
+            -3624,
+            -2804,
+            1874,
+            373
+          ],
+          "residual": "[-2.815463628699e-23 +/- 7.41e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow2b:8",
+      "basis": [
+        "pow2b^0",
+        "pow2b^1",
+        "pow2b^2",
+        "pow2b^3",
+        "pow2b^4",
+        "pow2b^5",
+        "pow2b^6",
+        "pow2b^7",
+        "pow2b^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5168,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            475,
+            -750,
+            -303,
+            48,
+            553,
+            207,
+            278,
+            29,
+            -364
+          ],
+          "residual": "[-5.07594613284e-24 +/- 1.58e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow3b:1",
+      "basis": [
+        "pow3b^0",
+        "pow3b^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 69705268107044606290,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow3b:2",
+      "basis": [
+        "pow3b^0",
+        "pow3b^1",
+        "pow3b^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 6878202272700,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow3b:3",
+      "basis": [
+        "pow3b^0",
+        "pow3b^1",
+        "pow3b^2",
+        "pow3b^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1287733697,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow3b:4",
+      "basis": [
+        "pow3b^0",
+        "pow3b^1",
+        "pow3b^2",
+        "pow3b^3",
+        "pow3b^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 20764513,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            76911,
+            140893,
+            75274,
+            -142804,
+            6246
+          ],
+          "residual": "[2.416475136618e-21 +/- 5.30e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow3b:6",
+      "basis": [
+        "pow3b^0",
+        "pow3b^1",
+        "pow3b^2",
+        "pow3b^3",
+        "pow3b^4",
+        "pow3b^5",
+        "pow3b^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 97551,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            4903,
+            3917,
+            -649,
+            -1525,
+            -157,
+            2283,
+            -1776
+          ],
+          "residual": "[-1.554883323934e-22 +/- 4.98e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow3b:8",
+      "basis": [
+        "pow3b^0",
+        "pow3b^1",
+        "pow3b^2",
+        "pow3b^3",
+        "pow3b^4",
+        "pow3b^5",
+        "pow3b^6",
+        "pow3b^7",
+        "pow3b^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4412,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            262,
+            4,
+            128,
+            39,
+            -571,
+            -907,
+            -153,
+            -358,
+            648
+          ],
+          "residual": "[8.6878465433e-24 +/- 6.29e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow5b:1",
+      "basis": [
+        "pow5b^0",
+        "pow5b^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 28634725514425596049,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow5b:2",
+      "basis": [
+        "pow5b^0",
+        "pow5b^1",
+        "pow5b^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4129980652701,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow5b:3",
+      "basis": [
+        "pow5b^0",
+        "pow5b^1",
+        "pow5b^2",
+        "pow5b^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2132862286,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/pow5b:4",
+      "basis": [
+        "pow5b^0",
+        "pow5b^1",
+        "pow5b^2",
+        "pow5b^3",
+        "pow5b^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 14062354,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            124148,
+            63077,
+            -41895,
+            7268,
+            -12647
+          ],
+          "residual": "[-1.0058384223807e-20 +/- 4.61e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow5b:6",
+      "basis": [
+        "pow5b^0",
+        "pow5b^1",
+        "pow5b^2",
+        "pow5b^3",
+        "pow5b^4",
+        "pow5b^5",
+        "pow5b^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 81600,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2087,
+            339,
+            -3579,
+            -423,
+            -763,
+            3066,
+            -1131
+          ],
+          "residual": "[3.23715178361e-23 +/- 6.24e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/pow5b:8",
+      "basis": [
+        "pow5b^0",
+        "pow5b^1",
+        "pow5b^2",
+        "pow5b^3",
+        "pow5b^4",
+        "pow5b^5",
+        "pow5b^6",
+        "pow5b^7",
+        "pow5b^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4105,
+      "scale_exponent": 36,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            411,
+            -332,
+            296,
+            594,
+            888,
+            -208,
+            -260,
+            200,
+            -111
+          ],
+          "residual": "[-7.01566091944e-23 +/- 4.41e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/powPhib:1",
+      "basis": [
+        "powPhib^0",
+        "powPhib^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 105172929245612338845,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/powPhib:2",
+      "basis": [
+        "powPhib^0",
+        "powPhib^1",
+        "powPhib^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4805977985301,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/powPhib:3",
+      "basis": [
+        "powPhib^0",
+        "powPhib^1",
+        "powPhib^2",
+        "powPhib^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3341910420,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/powPhib:4",
+      "basis": [
+        "powPhib^0",
+        "powPhib^1",
+        "powPhib^2",
+        "powPhib^3",
+        "powPhib^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 21268097,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            23884,
+            -48238,
+            -34356,
+            7859,
+            33758
+          ],
+          "residual": "[8.76610864698e-23 +/- 6.11e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/powPhib:6",
+      "basis": [
+        "powPhib^0",
+        "powPhib^1",
+        "powPhib^2",
+        "powPhib^3",
+        "powPhib^4",
+        "powPhib^5",
+        "powPhib^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 63660,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -2435,
+            -4253,
+            1031,
+            1475,
+            2995,
+            806,
+            -1575
+          ],
+          "residual": "[8.07452503291e-24 +/- 2.27e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/powPhib:8",
+      "basis": [
+        "powPhib^0",
+        "powPhib^1",
+        "powPhib^2",
+        "powPhib^3",
+        "powPhib^4",
+        "powPhib^5",
+        "powPhib^6",
+        "powPhib^7",
+        "powPhib^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4310,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            334,
+            728,
+            871,
+            -209,
+            -422,
+            -297,
+            -86,
+            -682,
+            514
+          ],
+          "residual": "[5.05027609728e-24 +/- 1.71e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/powS4b:1",
+      "basis": [
+        "powS4b^0",
+        "powS4b^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 77273179231080492327,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/powS4b:2",
+      "basis": [
+        "powS4b^0",
+        "powS4b^1",
+        "powS4b^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2179742232687,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/powS4b:3",
+      "basis": [
+        "powS4b^0",
+        "powS4b^1",
+        "powS4b^2",
+        "powS4b^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3142507327,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "polynomial/powS4b:4",
+      "basis": [
+        "powS4b^0",
+        "powS4b^1",
+        "powS4b^2",
+        "powS4b^3",
+        "powS4b^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 19496309,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -61808,
+            -56404,
+            -43769,
+            22555,
+            49607
+          ],
+          "residual": "[6.12386117529e-23 +/- 5.05e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/powS4b:6",
+      "basis": [
+        "powS4b^0",
+        "powS4b^1",
+        "powS4b^2",
+        "powS4b^3",
+        "powS4b^4",
+        "powS4b^5",
+        "powS4b^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 83351,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            3531,
+            2648,
+            3397,
+            -4763,
+            -4916,
+            -1384,
+            3469
+          ],
+          "residual": "[-5.29492761591e-23 +/- 5.74e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "polynomial/powS4b:8",
+      "basis": [
+        "powS4b^0",
+        "powS4b^1",
+        "powS4b^2",
+        "powS4b^3",
+        "powS4b^4",
+        "powS4b^5",
+        "powS4b^6",
+        "powS4b^7",
+        "powS4b^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4597,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -242,
+            -94,
+            138,
+            -26,
+            -633,
+            159,
+            382,
+            23,
+            -83
+          ],
+          "residual": "[-1.597837524041e-23 +/- 4.17e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/tau0:1,2",
+      "basis": [
+        "b^0*tau0^0",
+        "b^0*tau0^1",
+        "b^0*tau0^2",
+        "b^1*tau0^0",
+        "b^1*tau0^1",
+        "b^1*tau0^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1209570,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -6215,
+            -9809,
+            10116,
+            18501,
+            4447,
+            -4387
+          ],
+          "residual": "[-1.528141318578e-23 +/- 2.02e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/tau0:2,2",
+      "basis": [
+        "b^0*tau0^0",
+        "b^0*tau0^1",
+        "b^0*tau0^2",
+        "b^1*tau0^0",
+        "b^1*tau0^1",
+        "b^1*tau0^2",
+        "b^2*tau0^0",
+        "b^2*tau0^1",
+        "b^2*tau0^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5936,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -186,
+            177,
+            125,
+            -581,
+            -502,
+            627,
+            108,
+            836,
+            333
+          ],
+          "residual": "[1.46552982671e-25 +/- 1.62e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/K0/pi:1,2",
+      "basis": [
+        "b^0*K0/pi^0",
+        "b^0*K0/pi^1",
+        "b^0*K0/pi^2",
+        "b^1*K0/pi^0",
+        "b^1*K0/pi^1",
+        "b^1*K0/pi^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 995678,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2263,
+            -2234,
+            1015,
+            -2080,
+            1416,
+            -5103
+          ],
+          "residual": "[1.2097850014520e-23 +/- 6.19e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/K0/pi:2,2",
+      "basis": [
+        "b^0*K0/pi^0",
+        "b^0*K0/pi^1",
+        "b^0*K0/pi^2",
+        "b^1*K0/pi^0",
+        "b^1*K0/pi^1",
+        "b^1*K0/pi^2",
+        "b^2*K0/pi^0",
+        "b^2*K0/pi^1",
+        "b^2*K0/pi^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5810,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -663,
+            927,
+            -666,
+            -88,
+            985,
+            542,
+            267,
+            -190,
+            492
+          ],
+          "residual": "[-1.221450096117e-25 +/- 8.52e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/Klem/pi:1,2",
+      "basis": [
+        "b^0*Klem/pi^0",
+        "b^0*Klem/pi^1",
+        "b^0*Klem/pi^2",
+        "b^1*Klem/pi^0",
+        "b^1*Klem/pi^1",
+        "b^1*Klem/pi^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 976785,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -9583,
+            23254,
+            -6491,
+            5560,
+            -25383,
+            12749
+          ],
+          "residual": "[-6.31024017620e-24 +/- 2.05e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/Klem/pi:2,2",
+      "basis": [
+        "b^0*Klem/pi^0",
+        "b^0*Klem/pi^1",
+        "b^0*Klem/pi^2",
+        "b^1*Klem/pi^0",
+        "b^1*Klem/pi^1",
+        "b^1*Klem/pi^2",
+        "b^2*Klem/pi^0",
+        "b^2*Klem/pi^1",
+        "b^2*Klem/pi^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5752,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -66,
+            -86,
+            -128,
+            612,
+            34,
+            -428,
+            9,
+            -419,
+            261
+          ],
+          "residual": "[-6.5923810794e-27 +/- 5.90e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/m:1,2",
+      "basis": [
+        "b^0*m^0",
+        "b^0*m^1",
+        "b^0*m^2",
+        "b^1*m^0",
+        "b^1*m^1",
+        "b^1*m^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 775543,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -7659,
+            16626,
+            -14641,
+            2817,
+            11270,
+            -3267
+          ],
+          "residual": "[-2.27268777711e-24 +/- 3.70e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/m:2,2",
+      "basis": [
+        "b^0*m^0",
+        "b^0*m^1",
+        "b^0*m^2",
+        "b^1*m^0",
+        "b^1*m^1",
+        "b^1*m^2",
+        "b^2*m^0",
+        "b^2*m^1",
+        "b^2*m^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4584,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -673,
+            276,
+            666,
+            636,
+            -134,
+            336,
+            445,
+            712,
+            -582
+          ],
+          "residual": "[-2.14083041225e-25 +/- 1.39e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/tau:1,2",
+      "basis": [
+        "b^0*tau^0",
+        "b^0*tau^1",
+        "b^0*tau^2",
+        "b^1*tau^0",
+        "b^1*tau^1",
+        "b^1*tau^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1076020,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            4173,
+            -4428,
+            -2000,
+            19589,
+            -47323,
+            33632
+          ],
+          "residual": "[4.88709933896e-24 +/- 7.50e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/tau:2,2",
+      "basis": [
+        "b^0*tau^0",
+        "b^0*tau^1",
+        "b^0*tau^2",
+        "b^1*tau^0",
+        "b^1*tau^1",
+        "b^1*tau^2",
+        "b^2*tau^0",
+        "b^2*tau^1",
+        "b^2*tau^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5459,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            430,
+            -515,
+            120,
+            -504,
+            402,
+            438,
+            -640,
+            -703,
+            236
+          ],
+          "residual": "[-3.62841178342e-25 +/- 3.31e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/Kcrit/pi:1,2",
+      "basis": [
+        "b^0*Kcrit/pi^0",
+        "b^0*Kcrit/pi^1",
+        "b^0*Kcrit/pi^2",
+        "b^1*Kcrit/pi^0",
+        "b^1*Kcrit/pi^1",
+        "b^1*Kcrit/pi^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1095122,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4294,
+            8726,
+            3079,
+            -14258,
+            11090,
+            6370
+          ],
+          "residual": "[1.667228791435e-23 +/- 5.71e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/Kcrit/pi:2,2",
+      "basis": [
+        "b^0*Kcrit/pi^0",
+        "b^0*Kcrit/pi^1",
+        "b^0*Kcrit/pi^2",
+        "b^1*Kcrit/pi^0",
+        "b^1*Kcrit/pi^1",
+        "b^1*Kcrit/pi^2",
+        "b^2*Kcrit/pi^0",
+        "b^2*Kcrit/pi^1",
+        "b^2*Kcrit/pi^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4079,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -220,
+            346,
+            157,
+            -272,
+            -352,
+            677,
+            404,
+            164,
+            -464
+          ],
+          "residual": "[2.700814751890e-25 +/- 8.56e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/unitTurn:1,2",
+      "basis": [
+        "b^0*unitTurn^0",
+        "b^0*unitTurn^1",
+        "b^0*unitTurn^2",
+        "b^1*unitTurn^0",
+        "b^1*unitTurn^1",
+        "b^1*unitTurn^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 854000,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            6653,
+            76122,
+            -70112,
+            -45260,
+            -1028,
+            -37079
+          ],
+          "residual": "[-1.47473770355e-23 +/- 2.11e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/unitTurn:2,2",
+      "basis": [
+        "b^0*unitTurn^0",
+        "b^0*unitTurn^1",
+        "b^0*unitTurn^2",
+        "b^1*unitTurn^0",
+        "b^1*unitTurn^1",
+        "b^1*unitTurn^2",
+        "b^2*unitTurn^0",
+        "b^2*unitTurn^1",
+        "b^2*unitTurn^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5480,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            139,
+            -306,
+            -264,
+            20,
+            -678,
+            601,
+            -237,
+            -707,
+            199
+          ],
+          "residual": "[2.769135514526e-25 +/- 6.99e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/cornerTurn:1,2",
+      "basis": [
+        "b^0*cornerTurn^0",
+        "b^0*cornerTurn^1",
+        "b^0*cornerTurn^2",
+        "b^1*cornerTurn^0",
+        "b^1*cornerTurn^1",
+        "b^1*cornerTurn^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1112652,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -2384,
+            -6315,
+            -6202,
+            19430,
+            -10079,
+            -18318
+          ],
+          "residual": "[-8.82686556419e-24 +/- 5.48e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/cornerTurn:2,2",
+      "basis": [
+        "b^0*cornerTurn^0",
+        "b^0*cornerTurn^1",
+        "b^0*cornerTurn^2",
+        "b^1*cornerTurn^0",
+        "b^1*cornerTurn^1",
+        "b^1*cornerTurn^2",
+        "b^2*cornerTurn^0",
+        "b^2*cornerTurn^1",
+        "b^2*cornerTurn^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5769,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -236,
+            121,
+            10,
+            190,
+            517,
+            158,
+            290,
+            215,
+            -177
+          ],
+          "residual": "[-3.65628289742e-26 +/- 8.28e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/UAlogRatio:1,2",
+      "basis": [
+        "b^0*UAlogRatio^0",
+        "b^0*UAlogRatio^1",
+        "b^0*UAlogRatio^2",
+        "b^1*UAlogRatio^0",
+        "b^1*UAlogRatio^1",
+        "b^1*UAlogRatio^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 838928,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5906,
+            -17694,
+            3120,
+            8897,
+            -8139,
+            25071
+          ],
+          "residual": "[1.03136716781e-23 +/- 4.20e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/UAlogRatio:2,2",
+      "basis": [
+        "b^0*UAlogRatio^0",
+        "b^0*UAlogRatio^1",
+        "b^0*UAlogRatio^2",
+        "b^1*UAlogRatio^0",
+        "b^1*UAlogRatio^1",
+        "b^1*UAlogRatio^2",
+        "b^2*UAlogRatio^0",
+        "b^2*UAlogRatio^1",
+        "b^2*UAlogRatio^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5734,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            4,
+            -225,
+            83,
+            595,
+            -662,
+            177,
+            -530,
+            16,
+            483
+          ],
+          "residual": "[-1.542097499106e-24 +/- 6.37e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/beta:1,2",
+      "basis": [
+        "b^0*beta^0",
+        "b^0*beta^1",
+        "b^0*beta^2",
+        "b^1*beta^0",
+        "b^1*beta^1",
+        "b^1*beta^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 164395,
+      "scale_exponent": 34,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -829,
+            -8680,
+            -9651,
+            18292,
+            5290,
+            -14979
+          ],
+          "residual": "[-6.069251e-24 +/- 5.22e-31]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/beta:2,2",
+      "basis": [
+        "b^0*beta^0",
+        "b^0*beta^1",
+        "b^0*beta^2",
+        "b^1*beta^0",
+        "b^1*beta^1",
+        "b^1*beta^2",
+        "b^2*beta^0",
+        "b^2*beta^1",
+        "b^2*beta^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1644,
+      "scale_exponent": 35,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            188,
+            -236,
+            310,
+            -438,
+            381,
+            -16,
+            -26,
+            -477,
+            -288
+          ],
+          "residual": "[1.9409528e-25 +/- 4.44e-33]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/b0:1,2",
+      "basis": [
+        "b^0*b0^0",
+        "b^0*b0^1",
+        "b^0*b0^2",
+        "b^1*b0^0",
+        "b^1*b0^1",
+        "b^1*b0^2"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 811329,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1860,
+            -5128,
+            1340,
+            6830,
+            -14249,
+            -385
+          ],
+          "residual": "[-1.467810516015e-23 +/- 4.25e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bivariate/b0:2,2",
+      "basis": [
+        "b^0*b0^0",
+        "b^0*b0^1",
+        "b^0*b0^2",
+        "b^1*b0^0",
+        "b^1*b0^1",
+        "b^1*b0^2",
+        "b^2*b0^0",
+        "b^2*b0^1",
+        "b^2*b0^2"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 5290,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            221,
+            237,
+            -119,
+            -491,
+            -415,
+            -79,
+            -272,
+            -83,
+            75
+          ],
+          "residual": "[-5.244464141569e-25 +/- 7.58e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "thresholds/affine",
+      "basis": [
+        "1",
+        "b",
+        "beta",
+        "b0"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 145462835,
+      "scale_exponent": 35,
+      "candidates": []
+    },
+    {
+      "model": "thresholds/mixed",
+      "basis": [
+        "1",
+        "b",
+        "beta",
+        "b0",
+        "b*beta",
+        "b*b0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 217683,
+      "scale_exponent": 35,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            10191,
+            -26479,
+            -17491,
+            11633,
+            -1116,
+            15859
+          ],
+          "residual": "[-9.0192957e-24 +/- 9.19e-32]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "periods/b",
+      "basis": [
+        "b",
+        "1",
+        "pi",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1591134,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            28763,
+            -14474,
+            11295,
+            -12614,
+            -13445,
+            -18474
+          ],
+          "residual": "[8.14427177134e-24 +/- 3.87e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "periods/cornerTurn",
+      "basis": [
+        "cornerTurn",
+        "1",
+        "pi",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1626002,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -36779,
+            21458,
+            18886,
+            31977,
+            -13920,
+            -94471
+          ],
+          "residual": "[-8.39551285631e-25 +/- 5.75e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "periods/unitTurn",
+      "basis": [
+        "unitTurn",
+        "1",
+        "pi",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1578220,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            3301,
+            14753,
+            -9908,
+            12182,
+            30339,
+            -11654
+          ],
+          "residual": "[5.125736927675e-24 +/- 5.54e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "periods/m",
+      "basis": [
+        "m",
+        "1",
+        "pi",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1748336,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            36190,
+            -28163,
+            12802,
+            -18120,
+            -32413,
+            -348
+          ],
+          "residual": "[-2.435739360540e-24 +/- 8.62e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "periods/tau",
+      "basis": [
+        "tau",
+        "1",
+        "pi",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 2271113,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            31976,
+            -33746,
+            7439,
+            -76780,
+            -61703,
+            76275
+          ],
+          "residual": "[-2.165231437821e-24 +/- 8.24e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "periods/UAlogRatio",
+      "basis": [
+        "UAlogRatio",
+        "1",
+        "pi",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1481514,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -9949,
+            23908,
+            12176,
+            -13982,
+            -15550,
+            -30886
+          ],
+          "residual": "[5.30987210361e-24 +/- 2.53e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "angle-logs/b",
+      "basis": [
+        "b*pi",
+        "pi",
+        "L2",
+        "L3",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 33416578,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -51849,
+            106976,
+            -237226,
+            -70514,
+            -67913
+          ],
+          "residual": "[2.229765271818e-22 +/- 2.09e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "angle-logs/cornerTurn",
+      "basis": [
+        "cornerTurn*pi",
+        "pi",
+        "L2",
+        "L3",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 45398327,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            186451,
+            31733,
+            -217384,
+            -88879,
+            -104619
+          ],
+          "residual": "[4.362841004e-26 +/- 7.82e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "angle-logs/unitTurn",
+      "basis": [
+        "unitTurn*pi",
+        "pi",
+        "L2",
+        "L3",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 31376801,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -41390,
+            779,
+            39576,
+            21385,
+            -65036
+          ],
+          "residual": "[-4.468437347470e-23 +/- 5.67e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/punit:1",
+      "basis": [
+        "punit^0",
+        "punit^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 132642737252131105707,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/punit:2",
+      "basis": [
+        "punit^0",
+        "punit^1",
+        "punit^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 8224154956598,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/punit:3",
+      "basis": [
+        "punit^0",
+        "punit^1",
+        "punit^2",
+        "punit^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3530756472,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/punit:4",
+      "basis": [
+        "punit^0",
+        "punit^1",
+        "punit^2",
+        "punit^3",
+        "punit^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 24495275,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            56404,
+            -107003,
+            -71928,
+            -136651,
+            -57252
+          ],
+          "residual": "[6.418046773226e-23 +/- 8.80e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/punit:6",
+      "basis": [
+        "punit^0",
+        "punit^1",
+        "punit^2",
+        "punit^3",
+        "punit^4",
+        "punit^5",
+        "punit^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 127816,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -33,
+            -1156,
+            4822,
+            -4334,
+            2248,
+            -1614,
+            -2767
+          ],
+          "residual": "[8.40805402075e-25 +/- 4.67e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/punit:8",
+      "basis": [
+        "punit^0",
+        "punit^1",
+        "punit^2",
+        "punit^3",
+        "punit^4",
+        "punit^5",
+        "punit^6",
+        "punit^7",
+        "punit^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 7367,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            101,
+            -475,
+            726,
+            -412,
+            -103,
+            -378,
+            -69,
+            202,
+            91
+          ],
+          "residual": "[-1.95395859257e-26 +/- 4.09e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/hunit:1",
+      "basis": [
+        "hunit^0",
+        "hunit^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 42602200563479083943,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/hunit:2",
+      "basis": [
+        "hunit^0",
+        "hunit^1",
+        "hunit^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2622271363273,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/hunit:3",
+      "basis": [
+        "hunit^0",
+        "hunit^1",
+        "hunit^2",
+        "hunit^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2642054203,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/hunit:4",
+      "basis": [
+        "hunit^0",
+        "hunit^1",
+        "hunit^2",
+        "hunit^3",
+        "hunit^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 15411356,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -183215,
+            -10556,
+            -111899,
+            200132,
+            153546
+          ],
+          "residual": "[-8.32399784329e-22 +/- 2.83e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/hunit:6",
+      "basis": [
+        "hunit^0",
+        "hunit^1",
+        "hunit^2",
+        "hunit^3",
+        "hunit^4",
+        "hunit^5",
+        "hunit^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 88646,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -2366,
+            2197,
+            -2058,
+            696,
+            -337,
+            1004,
+            1449
+          ],
+          "residual": "[1.171215203800e-23 +/- 5.13e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/hunit:8",
+      "basis": [
+        "hunit^0",
+        "hunit^1",
+        "hunit^2",
+        "hunit^3",
+        "hunit^4",
+        "hunit^5",
+        "hunit^6",
+        "hunit^7",
+        "hunit^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4347,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            102,
+            265,
+            -152,
+            -213,
+            157,
+            -252,
+            -26,
+            437,
+            -386
+          ],
+          "residual": "[-2.43561088851e-24 +/- 1.33e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/hminus:1",
+      "basis": [
+        "hminus^0",
+        "hminus^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 39040402966672342351,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/hminus:2",
+      "basis": [
+        "hminus^0",
+        "hminus^1",
+        "hminus^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 5148508295740,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/hminus:3",
+      "basis": [
+        "hminus^0",
+        "hminus^1",
+        "hminus^2",
+        "hminus^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1440277303,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/hminus:4",
+      "basis": [
+        "hminus^0",
+        "hminus^1",
+        "hminus^2",
+        "hminus^3",
+        "hminus^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 18489759,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -9031,
+            60056,
+            -52491,
+            44489,
+            -56640
+          ],
+          "residual": "[-4.521095930828e-22 +/- 3.99e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/hminus:6",
+      "basis": [
+        "hminus^0",
+        "hminus^1",
+        "hminus^2",
+        "hminus^3",
+        "hminus^4",
+        "hminus^5",
+        "hminus^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 88628,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -405,
+            3086,
+            575,
+            -2790,
+            -4870,
+            716,
+            3608
+          ],
+          "residual": "[-1.160922395586e-23 +/- 5.99e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/hminus:8",
+      "basis": [
+        "hminus^0",
+        "hminus^1",
+        "hminus^2",
+        "hminus^3",
+        "hminus^4",
+        "hminus^5",
+        "hminus^6",
+        "hminus^7",
+        "hminus^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4911,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -333,
+            66,
+            32,
+            -114,
+            -10,
+            334,
+            326,
+            -219,
+            300
+          ],
+          "residual": "[-2.745889960248e-24 +/- 5.01e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/muRatio:1",
+      "basis": [
+        "muRatio^0",
+        "muRatio^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 80674065719185042348,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/muRatio:2",
+      "basis": [
+        "muRatio^0",
+        "muRatio^1",
+        "muRatio^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 6671709196307,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/muRatio:3",
+      "basis": [
+        "muRatio^0",
+        "muRatio^1",
+        "muRatio^2",
+        "muRatio^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3272148312,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/muRatio:4",
+      "basis": [
+        "muRatio^0",
+        "muRatio^1",
+        "muRatio^2",
+        "muRatio^3",
+        "muRatio^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 20904287,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            76283,
+            48776,
+            -64197,
+            -62158,
+            39679
+          ],
+          "residual": "[-1.6437443644277e-21 +/- 8.99e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/muRatio:6",
+      "basis": [
+        "muRatio^0",
+        "muRatio^1",
+        "muRatio^2",
+        "muRatio^3",
+        "muRatio^4",
+        "muRatio^5",
+        "muRatio^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 97217,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -1782,
+            2169,
+            2102,
+            3400,
+            -455,
+            -629,
+            -1231
+          ],
+          "residual": "[5.420550684810e-23 +/- 7.67e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/muRatio:8",
+      "basis": [
+        "muRatio^0",
+        "muRatio^1",
+        "muRatio^2",
+        "muRatio^3",
+        "muRatio^4",
+        "muRatio^5",
+        "muRatio^6",
+        "muRatio^7",
+        "muRatio^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4304,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -752,
+            218,
+            -518,
+            -637,
+            -582,
+            738,
+            -501,
+            -338,
+            584
+          ],
+          "residual": "[1.5497064295e-24 +/- 1.07e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_b:1",
+      "basis": [
+        "invH_b^0",
+        "invH_b^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 146209245715025949925,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_b:2",
+      "basis": [
+        "invH_b^0",
+        "invH_b^1",
+        "invH_b^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 12102510583507,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_b:3",
+      "basis": [
+        "invH_b^0",
+        "invH_b^1",
+        "invH_b^2",
+        "invH_b^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4380011051,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_b:4",
+      "basis": [
+        "invH_b^0",
+        "invH_b^1",
+        "invH_b^2",
+        "invH_b^3",
+        "invH_b^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 31703633,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -17012,
+            231623,
+            11887,
+            35011,
+            -196129
+          ],
+          "residual": "[5.46001903114e-24 +/- 4.49e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_b:6",
+      "basis": [
+        "invH_b^0",
+        "invH_b^1",
+        "invH_b^2",
+        "invH_b^3",
+        "invH_b^4",
+        "invH_b^5",
+        "invH_b^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 162785,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -331,
+            4571,
+            -431,
+            -2632,
+            587,
+            3331,
+            -1222
+          ],
+          "residual": "[3.148565378602e-25 +/- 8.47e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_b:8",
+      "basis": [
+        "invH_b^0",
+        "invH_b^1",
+        "invH_b^2",
+        "invH_b^3",
+        "invH_b^4",
+        "invH_b^5",
+        "invH_b^6",
+        "invH_b^7",
+        "invH_b^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 7334,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            4,
+            -91,
+            552,
+            -725,
+            -524,
+            702,
+            -132,
+            -725,
+            -782
+          ],
+          "residual": "[2.818992294773e-26 +/- 4.89e-39]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_rate:1",
+      "basis": [
+        "invH_rate^0",
+        "invH_rate^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 67421302701249421910,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_rate:2",
+      "basis": [
+        "invH_rate^0",
+        "invH_rate^1",
+        "invH_rate^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 10904094037611,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_rate:3",
+      "basis": [
+        "invH_rate^0",
+        "invH_rate^1",
+        "invH_rate^2",
+        "invH_rate^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 5177883668,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_rate:4",
+      "basis": [
+        "invH_rate^0",
+        "invH_rate^1",
+        "invH_rate^2",
+        "invH_rate^3",
+        "invH_rate^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 40226505,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -35758,
+            175607,
+            -14269,
+            7915,
+            480238
+          ],
+          "residual": "[-2.588547050114e-23 +/- 3.26e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_rate:6",
+      "basis": [
+        "invH_rate^0",
+        "invH_rate^1",
+        "invH_rate^2",
+        "invH_rate^3",
+        "invH_rate^4",
+        "invH_rate^5",
+        "invH_rate^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 155145,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            213,
+            -704,
+            -1869,
+            367,
+            1606,
+            -352,
+            -1315
+          ],
+          "residual": "[4.33181285625e-26 +/- 4.58e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_rate:8",
+      "basis": [
+        "invH_rate^0",
+        "invH_rate^1",
+        "invH_rate^2",
+        "invH_rate^3",
+        "invH_rate^4",
+        "invH_rate^5",
+        "invH_rate^6",
+        "invH_rate^7",
+        "invH_rate^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 7239,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2,
+            -74,
+            248,
+            469,
+            -582,
+            -279,
+            336,
+            97,
+            239
+          ],
+          "residual": "[-4.105007502347e-26 +/- 7.31e-39]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_1-b:1",
+      "basis": [
+        "invH_1-b^0",
+        "invH_1-b^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 92883746673842297290,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_1-b:2",
+      "basis": [
+        "invH_1-b^0",
+        "invH_1-b^1",
+        "invH_1-b^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 9090197123634,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_1-b:3",
+      "basis": [
+        "invH_1-b^0",
+        "invH_1-b^1",
+        "invH_1-b^2",
+        "invH_1-b^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3818834089,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_1-b:4",
+      "basis": [
+        "invH_1-b^0",
+        "invH_1-b^1",
+        "invH_1-b^2",
+        "invH_1-b^3",
+        "invH_1-b^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 29271548,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -16782,
+            129925,
+            -120467,
+            -144683,
+            117146
+          ],
+          "residual": "[5.142798872700e-23 +/- 7.95e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_1-b:6",
+      "basis": [
+        "invH_1-b^0",
+        "invH_1-b^1",
+        "invH_1-b^2",
+        "invH_1-b^3",
+        "invH_1-b^4",
+        "invH_1-b^5",
+        "invH_1-b^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 164607,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -110,
+            1417,
+            -3501,
+            -6599,
+            -1906,
+            1859,
+            159
+          ],
+          "residual": "[3.84953909742e-25 +/- 5.31e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_1-b:8",
+      "basis": [
+        "invH_1-b^0",
+        "invH_1-b^1",
+        "invH_1-b^2",
+        "invH_1-b^3",
+        "invH_1-b^4",
+        "invH_1-b^5",
+        "invH_1-b^6",
+        "invH_1-b^7",
+        "invH_1-b^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 6676,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            83,
+            -454,
+            -471,
+            -280,
+            -329,
+            -153,
+            -38,
+            -69,
+            -236
+          ],
+          "residual": "[-1.39699229578e-26 +/- 2.56e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_1-rate:1",
+      "basis": [
+        "invH_1-rate^0",
+        "invH_1-rate^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 115587716432270864391,
+      "scale_exponent": 42,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_1-rate:2",
+      "basis": [
+        "invH_1-rate^0",
+        "invH_1-rate^1",
+        "invH_1-rate^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 11442082460096,
+      "scale_exponent": 42,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_1-rate:3",
+      "basis": [
+        "invH_1-rate^0",
+        "invH_1-rate^1",
+        "invH_1-rate^2",
+        "invH_1-rate^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4950738628,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-polynomial/invH_1-rate:4",
+      "basis": [
+        "invH_1-rate^0",
+        "invH_1-rate^1",
+        "invH_1-rate^2",
+        "invH_1-rate^3",
+        "invH_1-rate^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 36255290,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -13933,
+            286202,
+            196790,
+            71515,
+            192509
+          ],
+          "residual": "[-3.75889245299e-24 +/- 5.50e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_1-rate:6",
+      "basis": [
+        "invH_1-rate^0",
+        "invH_1-rate^1",
+        "invH_1-rate^2",
+        "invH_1-rate^3",
+        "invH_1-rate^4",
+        "invH_1-rate^5",
+        "invH_1-rate^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 188839,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -91,
+            1599,
+            6890,
+            3223,
+            1286,
+            1805,
+            -3415
+          ],
+          "residual": "[-8.88946415136e-26 +/- 3.67e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-polynomial/invH_1-rate:8",
+      "basis": [
+        "invH_1-rate^0",
+        "invH_1-rate^1",
+        "invH_1-rate^2",
+        "invH_1-rate^3",
+        "invH_1-rate^4",
+        "invH_1-rate^5",
+        "invH_1-rate^6",
+        "invH_1-rate^7",
+        "invH_1-rate^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 7625,
+      "scale_exponent": 41,
+      "candidates": []
+    },
+    {
+      "model": "source-linear/b:1,L2,L3,L5,Lphi",
+      "basis": [
+        "b",
+        "1",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1738008,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -8326,
+            -34596,
+            19563,
+            -9812,
+            25356,
+            -12157
+          ],
+          "residual": "[8.388083071643e-24 +/- 8.94e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/b:1,H1/3,H1/5,H1/8",
+      "basis": [
+        "b",
+        "1",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 24007618,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            77781,
+            -169677,
+            52494,
+            4100,
+            164006
+          ],
+          "residual": "[-8.031755662362e-23 +/- 5.16e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/b:1,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "b",
+        "1",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 862366,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -26719,
+            -1648,
+            19289,
+            4022,
+            9919,
+            -7196
+          ],
+          "residual": "[-6.20628072064e-24 +/- 3.81e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/b:1,Mtriangle,Mfour,Mgrid,Llehmer",
+      "basis": [
+        "b",
+        "1",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid",
+        "Llehmer"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1159392,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -21968,
+            4288,
+            -10197,
+            -2536,
+            6597,
+            4232
+          ],
+          "residual": "[-5.58299316428e-24 +/- 5.60e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/b:1,muLow,muHigh,Lbronze,Lsilver",
+      "basis": [
+        "b",
+        "1",
+        "muLow",
+        "muHigh",
+        "Lbronze",
+        "Lsilver"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1232774,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -855,
+            8160,
+            10314,
+            -7862,
+            -7262,
+            2915
+          ],
+          "residual": "[-1.3710459935509e-23 +/- 8.23e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/b:1,H1/3,H1/5,H1/8",
+      "basis": [
+        "b*1",
+        "b*H1/3",
+        "b*H1/5",
+        "b*H1/8",
+        "1",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22420,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -2069,
+            15,
+            1822,
+            298,
+            639,
+            -384,
+            349,
+            -589
+          ],
+          "residual": "[-2.705680791799e-24 +/- 2.76e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/b:L2,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "b*L2",
+        "b*Lphi",
+        "b*Lplastic",
+        "b*Ltrib",
+        "b*Ltetr",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1801,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            472,
+            319,
+            -122,
+            -61,
+            -440,
+            -521,
+            120,
+            786,
+            -367,
+            397
+          ],
+          "residual": "[-1.904918938560e-25 +/- 6.88e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/b:L2,Mtriangle,Mfour,Mgrid,Llehmer",
+      "basis": [
+        "b*L2",
+        "b*Mtriangle",
+        "b*Mfour",
+        "b*Mgrid",
+        "b*Llehmer",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid",
+        "Llehmer"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 1856,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            306,
+            -256,
+            -399,
+            -225,
+            258,
+            -241,
+            241,
+            268,
+            44,
+            137
+          ],
+          "residual": "[-1.043094914878e-25 +/- 5.09e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/b:L2,L3,Lsilver,Lbronze",
+      "basis": [
+        "b*L2",
+        "b*L3",
+        "b*Lsilver",
+        "b*Lbronze",
+        "L2",
+        "L3",
+        "Lsilver",
+        "Lbronze"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 19416,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            184,
+            333,
+            -553,
+            563,
+            -1011,
+            431,
+            637,
+            -468
+          ],
+          "residual": "[1.207046653802e-24 +/- 3.62e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bit-entropies/b:Lphi,Lplastic,Ltrib",
+      "basis": [
+        "b*L2",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 35695225,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            93728,
+            -77904,
+            138801,
+            -116921,
+            -7290
+          ],
+          "residual": "[3.653756649274e-23 +/- 7.41e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bit-entropies/b:Mtriangle,Mfour,Mgrid",
+      "basis": [
+        "b*L2",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 30428358,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            160342,
+            -91082,
+            -6592,
+            -206617,
+            95504
+          ],
+          "residual": "[5.332951185291e-23 +/- 5.76e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bit-entropies/b:Llehmer,Lphi,Lplastic",
+      "basis": [
+        "b*L2",
+        "L2",
+        "Llehmer",
+        "Lphi",
+        "Lplastic"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26500667,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            96644,
+            267594,
+            3845,
+            -211766,
+            -389374
+          ],
+          "residual": "[8.64378564136e-24 +/- 7.38e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/rate:1,L2,L3,L5,Lphi",
+      "basis": [
+        "rate",
+        "1",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1717744,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5045,
+            -11931,
+            -1694,
+            133,
+            9223,
+            3694
+          ],
+          "residual": "[4.790603655787e-24 +/- 5.02e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/rate:1,H1/3,H1/5,H1/8",
+      "basis": [
+        "rate",
+        "1",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 33637208,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -78170,
+            -240155,
+            237220,
+            -85495,
+            259003
+          ],
+          "residual": "[4.49865996889e-24 +/- 6.74e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/rate:1,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "rate",
+        "1",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1608050,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            13430,
+            -6342,
+            7615,
+            -25688,
+            -4705,
+            4600
+          ],
+          "residual": "[1.25418549753e-25 +/- 5.81e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/rate:1,Mtriangle,Mfour,Mgrid,Llehmer",
+      "basis": [
+        "rate",
+        "1",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid",
+        "Llehmer"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1709619,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -32271,
+            35676,
+            -1001,
+            -7684,
+            -5695,
+            -12371
+          ],
+          "residual": "[-6.82949092739e-25 +/- 8.66e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-linear/rate:1,muLow,muHigh,Lbronze,Lsilver",
+      "basis": [
+        "rate",
+        "1",
+        "muLow",
+        "muHigh",
+        "Lbronze",
+        "Lsilver"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1669581,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -27490,
+            21170,
+            -23372,
+            -559,
+            12419,
+            9919
+          ],
+          "residual": "[1.137941792178e-23 +/- 2.65e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/rate:1,H1/3,H1/5,H1/8",
+      "basis": [
+        "rate*1",
+        "rate*H1/3",
+        "rate*H1/5",
+        "rate*H1/8",
+        "1",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 28934,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            656,
+            -215,
+            -3048,
+            4075,
+            797,
+            3396,
+            -3911,
+            -2641
+          ],
+          "residual": "[5.44475830128e-25 +/- 1.90e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/rate:L2,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "rate*L2",
+        "rate*Lphi",
+        "rate*Lplastic",
+        "rate*Ltrib",
+        "rate*Ltetr",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 2225,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -276,
+            -86,
+            -6,
+            108,
+            -70,
+            259,
+            129,
+            139,
+            174,
+            -352
+          ],
+          "residual": "[-3.05428469874e-26 +/- 5.30e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/rate:L2,Mtriangle,Mfour,Mgrid,Llehmer",
+      "basis": [
+        "rate*L2",
+        "rate*Mtriangle",
+        "rate*Mfour",
+        "rate*Mgrid",
+        "rate*Llehmer",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid",
+        "Llehmer"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 2176,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            37,
+            -331,
+            -44,
+            490,
+            85,
+            -541,
+            -244,
+            130,
+            62,
+            -161
+          ],
+          "residual": "[9.56920475539e-26 +/- 5.22e-38]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "source-ratio/rate:L2,L3,Lsilver,Lbronze",
+      "basis": [
+        "rate*L2",
+        "rate*L3",
+        "rate*Lsilver",
+        "rate*Lbronze",
+        "L2",
+        "L3",
+        "Lsilver",
+        "Lbronze"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 22946,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            628,
+            592,
+            -1205,
+            -626,
+            934,
+            1290,
+            403,
+            -1396
+          ],
+          "residual": "[-9.2155852232e-26 +/- 3.38e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bit-entropies/rate:Lphi,Lplastic,Ltrib",
+      "basis": [
+        "rate*L2",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 31034215,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -5879,
+            105446,
+            -100467,
+            142785,
+            -101639
+          ],
+          "residual": "[-4.633823671604e-24 +/- 4.55e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bit-entropies/rate:Mtriangle,Mfour,Mgrid",
+      "basis": [
+        "rate*L2",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 39574560,
+      "scale_exponent": 41,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -44534,
+            38784,
+            113525,
+            187830,
+            -103939
+          ],
+          "residual": "[-2.252880340790e-23 +/- 4.33e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "bit-entropies/rate:Llehmer,Lphi,Lplastic",
+      "basis": [
+        "rate*L2",
+        "L2",
+        "Llehmer",
+        "Lphi",
+        "Lplastic"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 18557251,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            73035,
+            -107685,
+            109553,
+            73433,
+            -54168
+          ],
+          "residual": "[-1.350540441674e-23 +/- 5.20e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "entropy-geometry/punit",
+      "basis": [
+        "punit",
+        "1",
+        "b",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 948947,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            17407,
+            3599,
+            -45327,
+            3063,
+            -21613,
+            36687
+          ],
+          "residual": "[-6.94809185014e-24 +/- 7.07e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "entropy-geometry/hunit",
+      "basis": [
+        "hunit",
+        "1",
+        "b",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1198839,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            14660,
+            -2846,
+            -2970,
+            -8344,
+            -3371,
+            328
+          ],
+          "residual": "[-2.671003760063e-23 +/- 5.16e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "entropy-geometry/hminus",
+      "basis": [
+        "hminus",
+        "1",
+        "b",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1187123,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2640,
+            -2432,
+            -8545,
+            -6786,
+            6633,
+            8818
+          ],
+          "residual": "[1.6189555846590e-23 +/- 6.93e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "entropy-geometry/muRatio",
+      "basis": [
+        "muRatio",
+        "1",
+        "b",
+        "H1/3",
+        "H1/5",
+        "H1/8"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 969314,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            1573,
+            -15029,
+            -7069,
+            -6728,
+            4293,
+            34142
+          ],
+          "residual": "[-8.501422180371e-24 +/- 6.71e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "code-log-pair/L2,Lphi",
+      "basis": [
+        "b*L2",
+        "b*Lphi",
+        "L2",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3375466108,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Lplastic",
+      "basis": [
+        "b*L2",
+        "b*Lplastic",
+        "L2",
+        "Lplastic"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2205057239,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Ltrib",
+      "basis": [
+        "b*L2",
+        "b*Ltrib",
+        "L2",
+        "Ltrib"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3321845803,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Ltetr",
+      "basis": [
+        "b*L2",
+        "b*Ltetr",
+        "L2",
+        "Ltetr"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2835769228,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Llehmer",
+      "basis": [
+        "b*L2",
+        "b*Llehmer",
+        "L2",
+        "Llehmer"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3078572333,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Mtriangle",
+      "basis": [
+        "b*L2",
+        "b*Mtriangle",
+        "L2",
+        "Mtriangle"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3072928498,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Mfour",
+      "basis": [
+        "b*L2",
+        "b*Mfour",
+        "L2",
+        "Mfour"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3530459734,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "code-log-pair/L2,Mgrid",
+      "basis": [
+        "b*L2",
+        "b*Mgrid",
+        "L2",
+        "Mgrid"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 3870166126,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-mean/J:L2,L3,L5,Lphi",
+      "basis": [
+        "J",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 12408876,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            286727,
+            301438,
+            -249058,
+            13255,
+            -351355
+          ],
+          "residual": "[-6.5105526376e-24 +/- 3.07e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/J:L2,Mtriangle,Mfour,Mgrid",
+      "basis": [
+        "J",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 29298925,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -53178,
+            250702,
+            -276001,
+            -129518,
+            8575
+          ],
+          "residual": "[-5.722706524631e-23 +/- 6.10e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/J:1,K0/pi,Klem/pi,tau0",
+      "basis": [
+        "J",
+        "1",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 30944508,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -116866,
+            127653,
+            18438,
+            -177874,
+            60842
+          ],
+          "residual": "[-5.46940258032e-23 +/- 6.11e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/J:Lpi,LGquarter,LGthird,L2,L3",
+      "basis": [
+        "J",
+        "Lpi",
+        "LGquarter",
+        "LGthird",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1605603,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            22771,
+            -10,
+            -10759,
+            2033,
+            9049,
+            -10264
+          ],
+          "residual": "[4.00086591355e-24 +/- 4.02e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/J:L2,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "J",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 771987,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            4579,
+            4088,
+            20466,
+            -17350,
+            -17922,
+            -418
+          ],
+          "residual": "[-8.674170480115e-24 +/- 8.73e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(J):1",
+      "basis": [
+        "exp(J)^0",
+        "exp(J)^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 41943087498934010906,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(J):2",
+      "basis": [
+        "exp(J)^0",
+        "exp(J)^1",
+        "exp(J)^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 6616622587820,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(J):3",
+      "basis": [
+        "exp(J)^0",
+        "exp(J)^1",
+        "exp(J)^2",
+        "exp(J)^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1810884090,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(J):4",
+      "basis": [
+        "exp(J)^0",
+        "exp(J)^1",
+        "exp(J)^2",
+        "exp(J)^3",
+        "exp(J)^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 20854578,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -61213,
+            -22142,
+            -69389,
+            -66485,
+            53023
+          ],
+          "residual": "[-9.308885123984e-21 +/- 8.07e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(J):6",
+      "basis": [
+        "exp(J)^0",
+        "exp(J)^1",
+        "exp(J)^2",
+        "exp(J)^3",
+        "exp(J)^4",
+        "exp(J)^5",
+        "exp(J)^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 83199,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4676,
+            2330,
+            2771,
+            1812,
+            -379,
+            1922,
+            -1172
+          ],
+          "residual": "[7.18897517240e-22 +/- 1.82e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(J):8",
+      "basis": [
+        "exp(J)^0",
+        "exp(J)^1",
+        "exp(J)^2",
+        "exp(J)^3",
+        "exp(J)^4",
+        "exp(J)^5",
+        "exp(J)^6",
+        "exp(J)^7",
+        "exp(J)^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 4776,
+      "scale_exponent": 36,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -652,
+            -135,
+            173,
+            -367,
+            -321,
+            153,
+            -230,
+            -76,
+            98
+          ],
+          "residual": "[4.87173702675e-23 +/- 5.97e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossSmall:L2,L3,L5,Lphi",
+      "basis": [
+        "lossSmall",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26167955,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -39718,
+            -129722,
+            110293,
+            17809,
+            -40277
+          ],
+          "residual": "[-2.0637638063942e-22 +/- 8.21e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossSmall:L2,Mtriangle,Mfour,Mgrid",
+      "basis": [
+        "lossSmall",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 27881046,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            32019,
+            -79870,
+            -9429,
+            -398246,
+            167628
+          ],
+          "residual": "[3.72846516905e-23 +/- 2.16e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossSmall:1,K0/pi,Klem/pi,tau0",
+      "basis": [
+        "lossSmall",
+        "1",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 20024790,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            2146,
+            -58712,
+            -37368,
+            72607,
+            44238
+          ],
+          "residual": "[1.29832320807008e-22 +/- 5.02e-37]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossSmall:Lpi,LGquarter,LGthird,L2,L3",
+      "basis": [
+        "lossSmall",
+        "Lpi",
+        "LGquarter",
+        "LGthird",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1119545,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            8101,
+            3166,
+            -4373,
+            -3622,
+            -6854,
+            1876
+          ],
+          "residual": "[1.074115734675e-23 +/- 2.25e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossSmall:L2,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "lossSmall",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1077731,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -8450,
+            -1263,
+            -2484,
+            -2830,
+            -4963,
+            22117
+          ],
+          "residual": "[-1.539011025637e-23 +/- 6.29e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(lossSmall):1",
+      "basis": [
+        "exp(lossSmall)^0",
+        "exp(lossSmall)^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 27774796501869999603,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(lossSmall):2",
+      "basis": [
+        "exp(lossSmall)^0",
+        "exp(lossSmall)^1",
+        "exp(lossSmall)^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 4775632345997,
+      "scale_exponent": 38,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(lossSmall):3",
+      "basis": [
+        "exp(lossSmall)^0",
+        "exp(lossSmall)^1",
+        "exp(lossSmall)^2",
+        "exp(lossSmall)^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1656851742,
+      "scale_exponent": 38,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(lossSmall):4",
+      "basis": [
+        "exp(lossSmall)^0",
+        "exp(lossSmall)^1",
+        "exp(lossSmall)^2",
+        "exp(lossSmall)^3",
+        "exp(lossSmall)^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 11725522,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -4627,
+            -28130,
+            -27316,
+            -40230,
+            19442
+          ],
+          "residual": "[-4.013308103395e-20 +/- 5.24e-33]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(lossSmall):6",
+      "basis": [
+        "exp(lossSmall)^0",
+        "exp(lossSmall)^1",
+        "exp(lossSmall)^2",
+        "exp(lossSmall)^3",
+        "exp(lossSmall)^4",
+        "exp(lossSmall)^5",
+        "exp(lossSmall)^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 69590,
+      "scale_exponent": 36,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            949,
+            -2798,
+            762,
+            768,
+            -2540,
+            -1870,
+            970
+          ],
+          "residual": "[-4.80261772241e-21 +/- 1.36e-33]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(lossSmall):8",
+      "basis": [
+        "exp(lossSmall)^0",
+        "exp(lossSmall)^1",
+        "exp(lossSmall)^2",
+        "exp(lossSmall)^3",
+        "exp(lossSmall)^4",
+        "exp(lossSmall)^5",
+        "exp(lossSmall)^6",
+        "exp(lossSmall)^7",
+        "exp(lossSmall)^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 3932,
+      "scale_exponent": 35,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            33,
+            -124,
+            -142,
+            24,
+            -392,
+            -162,
+            351,
+            -547,
+            166
+          ],
+          "residual": "[7.58596931565e-21 +/- 3.38e-33]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossLarge:L2,L3,L5,Lphi",
+      "basis": [
+        "lossLarge",
+        "L2",
+        "L3",
+        "L5",
+        "Lphi"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 39228247,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            8960,
+            -150022,
+            -181126,
+            178089,
+            25393
+          ],
+          "residual": "[-4.279957727189e-23 +/- 4.42e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossLarge:L2,Mtriangle,Mfour,Mgrid",
+      "basis": [
+        "lossLarge",
+        "L2",
+        "Mtriangle",
+        "Mfour",
+        "Mgrid"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 23832088,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -484722,
+            222909,
+            200734,
+            -938089,
+            346464
+          ],
+          "residual": "[-5.66489000448e-23 +/- 8.48e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossLarge:1,K0/pi,Klem/pi,tau0",
+      "basis": [
+        "lossLarge",
+        "1",
+        "K0/pi",
+        "Klem/pi",
+        "tau0"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 34022402,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            101850,
+            -48445,
+            131318,
+            -68214,
+            -50406
+          ],
+          "residual": "[-8.4954049294e-24 +/- 4.59e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossLarge:Lpi,LGquarter,LGthird,L2,L3",
+      "basis": [
+        "lossLarge",
+        "Lpi",
+        "LGquarter",
+        "LGthird",
+        "L2",
+        "L3"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 1159973,
+      "scale_exponent": 40,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            10715,
+            -30474,
+            10757,
+            -20527,
+            75246,
+            -14419
+          ],
+          "residual": "[1.332260724482e-23 +/- 5.25e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-mean/lossLarge:L2,Lphi,Lplastic,Ltrib,Ltetr",
+      "basis": [
+        "lossLarge",
+        "L2",
+        "Lphi",
+        "Lplastic",
+        "Ltrib",
+        "Ltetr"
+      ],
+      "pslq_height": 100000,
+      "certified_height": 739300,
+      "scale_exponent": 39,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -14309,
+            -20714,
+            12388,
+            3763,
+            13168,
+            9010
+          ],
+          "residual": "[2.20773545467e-24 +/- 3.54e-36]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(lossLarge):1",
+      "basis": [
+        "exp(lossLarge)^0",
+        "exp(lossLarge)^1"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 26092419085118742724,
+      "scale_exponent": 39,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(lossLarge):2",
+      "basis": [
+        "exp(lossLarge)^0",
+        "exp(lossLarge)^1",
+        "exp(lossLarge)^2"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 2978111173493,
+      "scale_exponent": 40,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(lossLarge):3",
+      "basis": [
+        "exp(lossLarge)^0",
+        "exp(lossLarge)^1",
+        "exp(lossLarge)^2",
+        "exp(lossLarge)^3"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 1882515428,
+      "scale_exponent": 38,
+      "candidates": []
+    },
+    {
+      "model": "harmonic-growth/exp(lossLarge):4",
+      "basis": [
+        "exp(lossLarge)^0",
+        "exp(lossLarge)^1",
+        "exp(lossLarge)^2",
+        "exp(lossLarge)^3",
+        "exp(lossLarge)^4"
+      ],
+      "pslq_height": 1000000,
+      "certified_height": 17047671,
+      "scale_exponent": 38,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            379341,
+            36808,
+            120826,
+            -17354,
+            -106293
+          ],
+          "residual": "[-1.022813133740e-21 +/- 6.60e-34]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(lossLarge):6",
+      "basis": [
+        "exp(lossLarge)^0",
+        "exp(lossLarge)^1",
+        "exp(lossLarge)^2",
+        "exp(lossLarge)^3",
+        "exp(lossLarge)^4",
+        "exp(lossLarge)^5",
+        "exp(lossLarge)^6"
+      ],
+      "pslq_height": 10000,
+      "certified_height": 76588,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            -576,
+            -213,
+            104,
+            2554,
+            2823,
+            -3192,
+            291
+          ],
+          "residual": "[-2.4250495496e-24 +/- 4.62e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    },
+    {
+      "model": "harmonic-growth/exp(lossLarge):8",
+      "basis": [
+        "exp(lossLarge)^0",
+        "exp(lossLarge)^1",
+        "exp(lossLarge)^2",
+        "exp(lossLarge)^3",
+        "exp(lossLarge)^4",
+        "exp(lossLarge)^5",
+        "exp(lossLarge)^6",
+        "exp(lossLarge)^7",
+        "exp(lossLarge)^8"
+      ],
+      "pslq_height": 1000,
+      "certified_height": 3875,
+      "scale_exponent": 37,
+      "candidates": [
+        {
+          "stage": "28 places",
+          "relation": [
+            152,
+            -189,
+            59,
+            -71,
+            -128,
+            115,
+            -156,
+            -272,
+            232
+          ],
+          "residual": "[7.07097440930e-23 +/- 1.52e-35]",
+          "zero_in_interval": false
+        }
+      ]
+    }
+  ],
+  "spectral_radius_exclusions": {
+    "pow2b": {
+      "8": {
+        "scale_exponent": 37,
+        "enumeration_nodes": 0
+      },
+      "9": {
+        "scale_exponent": 37,
+        "enumeration_nodes": 0
+      },
+      "10": {
+        "scale_exponent": 36,
+        "enumeration_nodes": 0
+      },
+      "11": {
+        "scale_exponent": 36,
+        "enumeration_nodes": 0
+      },
+      "12": {
+        "scale_exponent": 38,
+        "enumeration_nodes": 910
+      }
+    },
+    "A": {
+      "8": {
+        "scale_exponent": 36,
+        "enumeration_nodes": 0
+      },
+      "9": {
+        "scale_exponent": 36,
+        "enumeration_nodes": 0
+      },
+      "10": {
+        "scale_exponent": 36,
+        "enumeration_nodes": 0
+      },
+      "11": {
+        "scale_exponent": 38,
+        "enumeration_nodes": 957
+      }
+    }
+  }
+}

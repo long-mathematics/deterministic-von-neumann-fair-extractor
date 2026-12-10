@@ -80,6 +80,8 @@ jobs:
     name: Verify capacity intervals and arithmetic exclusions
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      SAGE_IMAGE: sagemath/sagemath@sha256:e068670ae5863b54b2550e72437ec637b0283acb0dc712c8584c124dbf44e667
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -87,8 +89,16 @@ jobs:
       - name: Check harmonic witnesses, area quadrature and exact arithmetic
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" \
-            sagemath/sagemath@sha256:e068670ae5863b54b2550e72437ec637b0283acb0dc712c8584c124dbf44e667 \
+            "$SAGE_IMAGE" \
             sage -python /repo/scripts/verified_constants/run_checks.py
+      - name: Verify entropy witnesses and reproduce the PSLQ report
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo/scripts/verified_constants "$SAGE_IMAGE" \
+            sh -ec '
+              sage -python check_entropy_mean.py
+              sage -python entropy_pslq.py --output /tmp/entropy_pslq_results.json
+              diff -u entropy_pslq_results.json /tmp/entropy_pslq_results.json
+            '
 
   paper:
     name: Build manuscript

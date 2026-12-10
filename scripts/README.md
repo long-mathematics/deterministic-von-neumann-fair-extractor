@@ -22,6 +22,8 @@ The [validated harmonic witnesses](verified_constants/README.md) enclose the unr
 sage -python scripts/verified_constants/run_checks.py
 ```
 
+The [entropy verification guide](verified_constants/README.md#entropy-and-pslq) gives the commands for the harmonic-measure witnesses and the two-pass PSLQ search. The [recorded search](verified_constants/entropy_pslq_results.json) contains all 365 model results.
+
 ### Critical splicing and uniform ceilings
 
 ```sh
