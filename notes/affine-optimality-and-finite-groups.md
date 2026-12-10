@@ -8,7 +8,7 @@ Let the input be iid binary with unknown probability $p\in(0,1)$ of zero and $q=
 
 The [unrestricted affine manuscript](global-affine-constant.tex) and [threshold geometry](capacity-threshold-pass.md) determine the infimum $C_{\rm opt}$ of the coefficients for which $T(L)\le CL+D$ for every $L$, with a finite constant $D$ independent of $L$, the bias and the input. This note studies two further questions.
 
-* **Can one rule attain the optimal limsup?** Section 3 constructs one with $T(L)\le C_{\rm opt}L+O(\log(L+1))$. Whether the excess can be bounded by a constant remains open.
+* **Can one rule attain the optimal limsup?** Section 3 constructs one with $T(L)\le C_{\rm opt}L+O(\log(L+1))$. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) strengthens this to a logarithmic saving.
 * **Can finite groups attain the same efficiency if each must balance separately?** Section 2 proves a uniform gap, even for groups of unbounded finite size and nonconsecutive lengths. The obstruction uses the capacity of the closure of the domain in the $s$-plane. The unrestricted problem uses capacity after inversion.
 
 Section 1 gives a convergent sequence of scalar equations for the optimum. The [guide to classical potential theory](potential-theory.md) explains the ingredients and gives references.
@@ -120,7 +120,7 @@ $$
 T(L)\le C_{\rm opt}L+O(\log(L+1)).
 $$
 
-In particular the minimum, over algorithms, of the limsup ratio is $C_{\rm opt}$. The proof leaves open whether the excess over the critical linear term can be bounded uniformly.
+In particular the minimum, over algorithms, of the limsup ratio is $C_{\rm opt}$. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves bounded excess by a different choice of contour factors and Taylor digits.
 
 Here and below put $b=b_*$, $D_0=D_{0,b}$, $D=D_b$, $\Omega=\Omega_b$. The proof adapts the real Bernstein decomposition and integer kernel rounding of the [affine manuscript](global-affine-constant.tex). The crucial difference is that the new target need not extend through the critical boundary. A fixed interior contour defines the identity. We deform only an analytically continued part of its integrand to estimate individual rows.
 
@@ -255,4 +255,4 @@ The proof gives an algorithm without a running-time estimate. Sufficiently large
 
 ### Interpretation
 
-The universal lower bound, combined with this single-rule construction, identifies the optimum of the limsup objective. The bounded-additive-constant endpoint asks whether $\sup_L[T(L)-C_{\rm opt}L]$ can be finite. The uniform $3/2$ ceiling for every run length also remains open. The gap in Section 2 concerns separate fairness on finite groups and does not restrict an algorithm merely for using dyadic data internally.
+The universal lower bound, combined with this single-rule construction, identifies the optimum of the limsup objective. The [capacity manuscript](../logarithmic_capacity_fair_extraction.pdf) proves the bounded-additive-constant endpoint and a negative logarithmic correction. The uniform $3/2$ ceiling for every run length also remains open. The gap in Section 2 concerns separate fairness on finite groups and does not restrict an algorithm merely for using dyadic data internally.

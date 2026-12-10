@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying research draft."
-title: "A Critical Linear Bound with Logarithmic Savings for Glazer's Time-Limited Fair-Coin Problem"
+message: "Please cite the accompanying capacity manuscript."
+title: "Logarithmic Capacity and Optimal Pathwise Deadlines for Deterministic Fair-Coin Extraction"
 type: article
 authors:
   - family-names: Long
     given-names: Christopher D.
-date-released: 2026-09-20
-url: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor
+    orcid: "https://orcid.org/0009-0002-7614-381X"
+date-released: 2026-12-10
+url: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor/blob/main/logarithmic_capacity_fair_extraction.pdf
 repository-code: https://github.com/long-mathematics/deterministic-von-neumann-fair-extractor
-license: MIT
+license: CC-BY-4.0
