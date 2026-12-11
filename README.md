@@ -41,6 +41,10 @@ The red curve also bounds the [executable version](scripts/fast/README.md), whic
 
 [Full graph with total flips](figures/fair-bit-comparison.png) · [Interactive calculator (download HTML)](figures/fair-bit-calculator.html) · [Proof and exact checks](scripts/fast/README.md#verification)
 
+### Ongoing research
+
+[Bayesian optimization at the critical slope](notes/ongoing-research.md) studies whether the optimal deadline slope can be retained without increasing the infimal expected cost for a specified prior. The finite-prefix approximation argument and fixed-allowance attainment result support this conjecture, and an [exact prior-dependent improvement](scripts/bayesian/verify_branch.py) preserves the fast rule's deadline. Equality of the full expected-cost infima remains open.
+
 ### Why logarithmic capacity determines the slope
 
 **Why integers appear.** Give the two outputs signs $+1$ and $-1$. Extend each early decision to the deadline for its run length, keeping its sign. Words with the same numbers of zeros and ones have the same probability. If seven of ten such words give heads, their signed contribution is $7-3=4$ times that probability. This gives integer coefficients for every deterministic decision tree.
