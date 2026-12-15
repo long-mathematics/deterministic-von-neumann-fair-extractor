@@ -43,6 +43,8 @@ The red curve also bounds the [executable version](scripts/fast/README.md), whic
 
 ### Ongoing research
 
+[An isolated mode in the affine deadline problem](notes/deadline-mode.md) studies the boundary operator at the optimal slope. A computer-assisted estimate places about **79.71% of the correction to uniform angular measure** in one reflection-even mode. The [spectral derivation](notes/deadline-spectrum.md) and [interval checks](scripts/deadline_spectrum/README.md) accompany the research draft. This concerns the capacity calculation and leaves the extraction guarantees unchanged.
+
 [Bayesian optimization at the critical slope](notes/ongoing-research.md) studies whether the optimal deadline slope can be retained without increasing the infimal expected cost for a specified prior. The finite-prefix approximation argument and fixed-allowance attainment result support this conjecture, and an [exact prior-dependent improvement](scripts/bayesian/verify_branch.py) preserves the fast rule's deadline. Equality of the full expected-cost infima remains open.
 
 ### Why logarithmic capacity determines the slope
