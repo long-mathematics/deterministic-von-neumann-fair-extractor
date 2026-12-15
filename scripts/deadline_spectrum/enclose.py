@@ -64,4 +64,9 @@ within(share*F,'.0171699863048','.0171699863050')
 within(nu,'0.1364830561436252','0.1364830561436256')
 within(amp,'.2953500','.2953505')
 assert dist<R('1.58e-12') and eps<R('5.1e-15')
+within(F,'.0215406058320911','.0215406058320916')
+assert a-dist*R('.158')>0
+cancel=(share*F/lam).sqrt()*amp
+within(cancel,'.03879694','.03879702')
+print('cancellation magnitude',cancel.str(style='brackets'))
 print("Verified isolated-mode enclosures")

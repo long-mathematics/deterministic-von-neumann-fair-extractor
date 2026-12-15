@@ -161,3 +161,38 @@ $$
 $$
 
 It is integrable but not square-integrable in the polar angle. A finite Fourier cutoff in that angle has to resolve a genuine singularity. The charge lies in the energy completion used throughout.
+
+## 5. A cancellation in the remaining modes
+
+Although it accounts for most of the correction, the lowest mode alone gives the wrong leading power for harmonic measure. There is an exact cancellation with the **aggregate** orthogonal complement.
+
+Let $\omega$ denote harmonic measure at zero and $z_0$ the positive corner. The primitive corresponding to the charge $\omega-d\sigma$ is
+
+$$
+ w(X)=\sqrt2\left(\omega\{z_t:0<t<\theta(X)\}-\frac{\theta(X)}{2\pi}\right).
+$$
+
+The factor follows from our upper-arc convention. The endpoint limits vanish by symmetry and the absence of atoms. For any $0<s<\alpha=1/(1+2\beta/\pi)$,
+
+$$
+ \omega(B(z_0,r))=O(r^s).
+$$
+
+Indeed near the corner the domain lies strictly inside a sector of opening slightly larger than $\pi+2\beta$, with half-opening less than $\pi/(2s)$. In coordinates centered there and measured from the sector bisector, $r^s\cos(s\phi)$ is positive with a uniform angular margin. Compare the Green function with pole at zero to a sufficiently large multiple of this barrier on a small truncated sector intersected with the domain. Extend the Green function by zero outside. Its distributional Laplacian divided by $2\pi$ is $\omega-\delta_0$, by Green representation, so locally it is subharmonic. Jensen's formula on the disk of radius $2r$ bounds $(\log 2)\,\omega(B(z_0,r))$ by the circular mean of the extension. This proves the asserted estimate. Since $\alpha>3/4$ and arc distance from the tip is $O(\theta)$, it follows that $w(X)=O(e^{3X/4})$ on the left.
+
+Decompose $w=c_0u+w_\perp$ in the primitive energy metric. From $Tw=g$ in the charge realization,
+
+$$
+ c_0=\frac{\langle g,e_0\rangle_S}{\lambda_0}>0,\qquad
+ c_0^2=\frac{F_0}{\lambda_0}\,
+ \frac{|\langle g,e_0\rangle_S|^2}{\lambda_0 F_0}.
+$$
+
+The sign follows from the positive trial overlap and the error bound. Using $0.0215406058320911<F_0<0.0215406058320916$ from the quadrature with allowances gives
+
+$$
+ \boxed{\lim_{X\to-\infty} e^{-\nu X}w_\perp(X)=-c_0 A_0,\qquad
+ 0.03879694<c_0 A_0<0.03879702.}
+$$
+
+This is a statement about the complement as a single vector. It requires no interchange of a pointwise boundary limit with a continuous spectral integral.
