@@ -73,6 +73,8 @@ $$
 
 A RIES search recovered the known dyadic formula below. For the unrestricted slope the closest reported level-5 candidate misses the interval by about $1.93\times10^{-13}$. Its arithmetic nature remains open. The [certificate and arithmetic checks](scripts/verified_constants/README.md) also rule out rational denominators below 60,705,787,766,937,833,811.
 
+[Boundary arithmetic](notes/boundary-arithmetic.md) gives necessary conditions for algebraicity using Schanuel’s theorem and exact minimum polynomial heights through degree eight for the certified interval of the slope itself.
+
 A different extractor in the capacity manuscript achieves $T(L)\le C_{\mathrm{opt}}L-\kappa\log(L+1)+D_{\log}$ with $\kappa\approx0.28152$ and its own finite allowance. The logarithmic order is optimal. The best coefficient is open.
 
 ### Entropy characterization and PSLQ search
