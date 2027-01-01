@@ -63,15 +63,14 @@ $$
 
 the normalized conformal map $u$ in the variable $s=p(1-p)$ satisfies $u(s)=s+O(s^2)$. Consequently $u(s)^n$ starts with $s^n$. We can adjust the coefficient of degree $n$ to an integer of the required parity without changing earlier coefficients. The proof then turns these coefficients into counts of words assigned to each output, preserving exact fairness and the deadline.
 
-A [conformal-radius calculation](notes/radius-rigidity.md) sharpens the [original certificate](notes/verified-constants.md) to an interval of width $6.5\times10^{-45}$.
+A [boundary integral and energy estimate](notes/specialization.md) sharpens the [previous radius bound](notes/radius-rigidity.md) to an interval of width $9.3\times10^{-79}$. The [certificate](scripts/verified_constants/specialization.txt) gives these lower and upper bounds for the optimal slope.
 
-$$
-1.3775246297516415785858472570018700196221204852
-< C_{\mathrm{opt}} <
-1.3775246297516415785858472570018700196221204917.
-$$
+```text
+1.37752462975164157858584725700187001962212048846493039476132881867739752370737665
+1.37752462975164157858584725700187001962212048846493039476132881867739752370737758
+```
 
-A RIES search recovered the known dyadic formula below. For the unrestricted slope the closest reported level-5 candidate misses the interval by about $1.93\times10^{-13}$. Its arithmetic nature remains open. The [radius checker](scripts/verified_constants/radius.py) rules out rational denominators below 44,336,781,070,541,471,163,475.
+A RIES search recovered the known dyadic formula below. For the unrestricted slope the closest reported level-5 candidate misses the interval by about $1.93\times10^{-13}$. Its arithmetic nature remains open. The [specialization checker](scripts/verified_constants/specialization.py) rules out rational denominators below 1,550,485,147,719,164,629,708,176,035,971,893,907,651.
 
 [Boundary arithmetic](notes/boundary-arithmetic.md) gives necessary conditions for algebraicity using Schanuel’s theorem and exact minimum polynomial heights through degree eight for the original 40-place interval of the slope itself.
 
